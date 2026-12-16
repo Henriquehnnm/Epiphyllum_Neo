@@ -13,10 +13,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 ## Current position
 
 - Phase: N1 — Technical foundation and tooling
-- Action: none after `N1.A1`
-- Microaction: N1.A1.M4 — Add CI, build documentation and close the action
-- Stop point: `N1.A1.M4` concluded, committed and pushed to `origin/master`
-  without `--force`. The next action is `N1.A2`.
+- Action: N1.A2 — Observability: logging, metrics and differential harness
+- Microaction: N1.A2.M1 — Open the action and fix observability scope
+- Stop point: `N1.A2.M1` in progress. The telemetry and differential harness
+  crates are the first new foundations of this action.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -28,13 +28,14 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: none after `N1.A1`; phase `N1` remains open for `N1.A2`.
+- Active action: `N1.A2` — observability: logging, metrics and differential
+  harness.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
 - Architecture closed: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash` and
   `cpal`; decoupled frontends for future mobile and libretro.
-- No code commit yet: the Rust foundation starts in `N1`.
+- Code foundation started in `N1`: `neo-core`, workspace, CI and validation set.
 - Phase `N0` was initially closed locally without a push because no remote was
   configured. After the remote was configured, history was pushed without
   `--force`.
@@ -259,6 +260,12 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 | N1.A1 | M3 | First `neo-core` crate created with shared error, result and frame types; five unit tests pass and all quality gates pass | `b2c0b03` |
 | N1.A1 | M4 | CI, build documentation and complete validation added; formatting, Clippy warnings, tests and locked offline build pass | `51ff54e` |
 
+## N1.A2 history
+
+| Microaction | Result | Commit |
+|---|---|---|
+| N1.A2.M1 | Action opened; telemetry and differential harness scope recorded | this commit |
+
 ## N0.A4 history
 
 | Microaction | Result | Commit |
@@ -293,6 +300,5 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
 ## Exact stop point
 
-`N1.A1` is concluded, committed and pushed to `origin/master`. The active action
-is none; the next action is `N1.A2` — observability: logging, metrics and
-differential harness.
+`N1.A1` is concluded and pushed. The active action is `N1.A2`. The current
+microaction is `N1.A2.M2`: create the telemetry crate.
