@@ -11,8 +11,9 @@ migração de dados documentada.
 ## Estado
 
 Governança inicializada em 2026-12-16 (fase `N0`). Nenhum código ainda: a
-proveniência está fechada em clean-room, mas a licença (`N0.A2`) e a
-arquitetura (`N0.A3`) continuam pendentes antes da primeira linha de emulação.
+proveniência está fechada em clean-room e a licença está fechada em
+`MIT OR Apache-2.0`; a arquitetura (`N0.A3`) continua pendente antes da
+primeira linha de emulação.
 
 ## Documentos de governança
 

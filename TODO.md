@@ -46,11 +46,12 @@ e licença e desenhar a vertical slice que define o que "substituir" significa.
   - Apresentar o charter; proveniência decidida em **clean-room** em
     2026-12-16.
 
-- [ ] **N0.A2 — Escolher a licença do Neo**
+- [x] **N0.A2 — Escolher a licença do Neo**
   - Definir a licença com o clean-room já fechado (ex.: MIT, Apache-2.0 ou
     dual), e as atribuições de pesquisa de terceiros.
   - Registrar o impacto em distribuição, empacotamento e integrações.
-  - **Requer decisão explícita do desenvolvedor.**
+  - Licença escolhida: **`MIT OR Apache-2.0`**, titularidade `N0.A2`.
+  - Auditoria do AMD FSR SDK registrada em `docs/fsr3_license_audit.md`.
 
 - [ ] **N0.A3 — Definir a arquitetura-alvo e a vertical slice**
   - Escolher backends gráficos, frontend, áudio e a divisão em crates.
