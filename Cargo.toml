@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = []
+members = ["crates/neo-core"]
 
 [workspace.package]
 version = "0.1.0"
@@ -21,10 +21,10 @@ unsafe_code = "forbid"
 all = { level = "deny", priority = -1 }
 correctness = "deny"
 suspicious = "deny"
-style = "warn"
-complexity = "warn"
-perf = "warn"
-pedantic = "warn"
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
 unwrap_used = "deny"
 panic = "deny"
 todo = "deny"
