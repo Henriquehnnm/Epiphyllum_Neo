@@ -4,257 +4,286 @@ This file records the actual state, decisions, validations and exact resume
 point. It does not replace the roadmap in `TODO.md` nor the rules in
 `AGENTS.md`.
 
-## 2026-12-16 — Repository language rule
+## Repository language rule
 
 - All repository files must be written in international English.
 - Chat output remains in Brazilian Portuguese.
-- `N0.A4` is active; the historical Portuguese prose below is being migrated
-  in this action and will be fully replaced before its closure.
+- Details and exceptions: [`docs/language_policy.md`](docs/language_policy.md).
 
 ## Current position
 
 - Phase: N0 — Governance, charter and target architecture
 - Action: N0.A4 — Migrate repository documentation to English
-- Microaction: N0.A4.M3 — Migrate the state record
-- Stop point: `N0.A4.M2` concluded and committed; `N0.A4.M3` in progress.
-  Governance documents are in international English; the state record is next.
+- Microaction: N0.A4.M4 — Migrate the technical documentation
+- Stop point: `N0.A4.M3` concluded and committed; `N0.A4.M4` in progress.
+  Governance and state records are in international English; technical
+  documentation is next.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16; current history pushed without `--force`.
 
-## Progresso
+## Progress
 
-- Repositório criado em `~/Projetos/Rust/Epiphyllum_Neo`.
-- Governança criada no modelo do Epiphyllum C++ (`AGENTS.md`, `TODO.md`,
-  `STATE.md`, `.local_todo.md`), adaptada a um projeto greenfield em Rust.
-- Proveniência decidida: **clean-room**; teste diferencial por execução do
-  binário C++.
-- Ação ativa: `N1.A1` — Cargo workspace e build reproduzível.
-- Fase `N0` fechada localmente sem push, por ausência de remote.
-- Licença fechada: `MIT OR Apache-2.0`; titularidade `N0.A2`.
-- Arquivos legais criados: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` e
+- Repository created in `~/Projetos/Rust/Epiphyllum_Neo`.
+- Governance was created following the Epiphyllum C++ model (`AGENTS.md`,
+  `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
+- Provenance decided: **clean-room**; differential testing by running the C++
+  binary.
+- Active action: `N0.A4` — repository documentation migration to English.
+- License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
+- Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
-- Arquitetura fechada: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash` e
-  `cpal`; frontends desacoplados para mobile e libretro.
-- Nenhum commit de código: a fundação Rust começa na `N1`.
-- Fechamento da `N0`: validado localmente; push substituído por registro
-  enquanto não houver remote.
+- Architecture closed: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash` and
+  `cpal`; decoupled frontends for future mobile and libretro.
+- No code commit yet: the Rust foundation starts in `N1`.
+- Phase `N0` was initially closed locally without a push because no remote was
+  configured. After the remote was configured, history was pushed without
+  `--force`.
 
-## Ambiente
+## Environment
 
-- Mesma máquina do projeto C++: Intel Core i5-1135G7 (4C/8T), Intel Iris Xe
-  (GT2), 7,4 GiB de RAM, Fedora Linux 45.
-- Toolchain Rust disponível: `rustc 1.100.1 (20ddd0171 2026-11-25)` no PATH.
-- Builds seguem a regra da máquina: `CARGO_BUILD_JOBS=2`, `nice`, sem trabalho
-  pesado em paralelo com outras cargas.
-- Repositório C++ do Epiphyllum: `~/Projetos/C++/Epiphyllum` — é o oráculo de
-  teste diferencial e o produto que continua em distribuição.
+- Same machine as the C++ project: Intel Core i5-1135G7 (4C/8T), Intel Iris Xe
+  (GT2), 7.4 GiB of RAM, Fedora Linux 45.
+- Available Rust toolchain: `rustc 1.100.1 (20ddd0171 2026-11-25)` in PATH.
+- Builds follow the machine rule: `CARGO_BUILD_JOBS=2`, `nice`, with no heavy
+  parallel work alongside other loads.
+- Epiphyllum C++ repository: `~/Projetos/C++/Epiphyllum` — the differential test
+  oracle and the product that remains in distribution.
 
-## Decisões registradas
+## Recorded decisions
 
-### 2026-12-16 — Criação do Epiphyllum Neo (desenvolvedor)
+### 2026-12-16 — Creation of Epiphyllum Neo (developer)
 
-O desenvolvedor autorizou a criação do Neo: rewrite moderno em Rust do
-emulador, mantido em paralelo — o Epiphyllum em C++ **não** é abandonado e
-segue como produto de distribuição nos próximos 5 anos. O Neo roda no próprio
-ritmo, "devagar e sempre", até que um dia funcione o suficiente para
-substituir a codebase atual.
+The developer authorized the creation of Neo: a modern Rust rewrite of the
+emulator, maintained in parallel — the Epiphyllum C++ emulator is **not**
+abandoned and remains a distribution product for the next 5 years. Neo runs at
+its own pace, "slowly and steadily", until one day it works well enough to
+replace the current codebase.
 
-Consequências registradas:
+Recorded consequences:
 
-- O Neo não bloqueia nenhuma fase do C++ (F6/F7 e seguintes).
-- Ganho estratégico principal: liberdade de evolução e proveniência própria,
-  sem o lastro de compatibilidade obrigatória com o Azahar/Citra.
-- O desenvolvimento do Neo acontece em sessão própria; o repositório C++
-  registra a decisão em seu `STATE.md`.
+- Neo does not block any C++ phase (F6/F7 and beyond).
+- Main strategic gain: freedom of evolution and own provenance, without the
+  burden of mandatory compatibility with Azahar/Citra.
+- Neo development happens in its own session; the C++ repository records the
+  decision in its `STATE.md`.
 
-### 2026-12-16 — Proveniência do Neo: clean-room (fechada)
+### 2026-12-16 — Neo provenance: clean-room (closed)
 
-Decisão do desenvolvedor, em resposta à `N0.A1.M2`. O Neo é escrito **sem ler
-o código do emulador C++/Citra/Azahar**. Consequências permanentes:
+Developer decision, in response to `N0.A1.M2`. Neo is written **without reading
+the code of the C++/Citra/Azahar emulators**. Permanent consequences:
 
-- fontes de conhecimento: documentação pública (hardware, formatos,
-  serviços), pesquisa publicada e testes;
-- o binário do Epiphyllum C++ é usado **apenas** como oráculo de execução em
-  teste diferencial (mesma ROM, mesma entrada, comparação de frames e áudio);
-  ler o código do C++ para escrever módulos do Neo é proibido;
-- a licença fica em aberto e pertence à `N0.A2`: com clean-room, licença
-  própria (ex.: MIT/Apache-2.0) é possível; a escolha é explícita do
-  desenvolvedor.
-- atribuição: pesquisa de terceiros usada no desenvolvimento continua
-  documentada e preservada, mesmo em clean-room.
+- knowledge sources: public documentation (hardware, formats, services),
+  published research and tests;
+- the Epiphyllum C++ binary is used **only** as a differential execution oracle
+  (same ROM, same input, comparing frames and audio); reading C++ code to write
+  Neo modules is forbidden;
+- the license remained open and belonged to `N0.A2`: with clean-room, an own
+  license (for example, MIT/Apache-2.0) became possible; the choice was explicit
+  from the developer;
+- attribution: third-party research used in development continues documented and
+  preserved, even in clean-room.
 
-### 2026-12-16 — Vulkan e FSR 3 são requisitos permanentes (desenvolvedor)
+### 2026-12-16 — Vulkan and FSR 3 are permanent requirements (developer)
 
-Decisão do desenvolvedor, aplicada como emenda à governança em 2026-12-16:
+Developer decision, applied as an amendment to governance on 2026-12-16:
 
-- **Vulkan é cidadão de primeira classe** no Neo: paridade de features, testes
-  e validação com OpenGL. Divergência deliberada em relação ao Legacy, onde os
-  cenários Vulkan foram adiados ao RC.
-- **Frame generation da linha FSR 3 é requisito do primeiro alpha**, entregue
-  por um interposer de apresentação moderno e limpo. Justificativa do
-  desenvolvedor: a feature é extremamente atrelada ao código (apresentação,
-  pacing, filas, jitter, dados de câmera, composição de UI, contagem de
-  imagens) e encaixá-la depois significaria refazer a apresentação.
-- Regras permanentes em `AGENTS.md` §7; pesquisa em
-  `docs/fsr3_frame_generation.md`; roadmap ajustado (`N0.A3`, `N1.A4`,
-  `N4.A5`, `N6.A1` e a definição do Neo Alpha/Beta 1).
+- **Vulkan is a first-class citizen** in Neo: feature, test and validation
+  parity with OpenGL. Deliberate divergence from Legacy, where Vulkan scenarios
+  were postponed to the RC.
+- **FSR 3 line frame generation is a requirement of the first alpha**, delivered
+  through a modern and clean presentation interposer. Developer justification:
+  the feature is extremely tied to the code (presentation, pacing, queues,
+  jitter, camera data, UI composition, image count) and fitting it later would
+  mean redoing presentation.
+- Permanent rules in `AGENTS.md` §7; research in
+  `docs/fsr3_frame_generation.md`; roadmap adjusted (`N0.A3`, `N1.A4`,
+  `N4.A5`, `N6.A1` and the Neo Alpha/Beta 1 definition).
 
-### 2026-12-16 — Pesquisa web: linha FSR 3 em dezembro de 2026
+### 2026-12-16 — Web research: FSR 3 line in December 2026
 
-Etapa 2 do fluxo de dúvida (`AGENTS.md` §4). Fontes completas em
-`docs/fsr3_frame_generation.md`. Resumo do que foi apurado:
+Step 2 of the doubt flow (`AGENTS.md` §4). Full sources are in
+`docs/fsr3_frame_generation.md`. Summary of findings:
 
-- "FSR 3" é hoje uma família dentro do **AMD FSR SDK 2.4** ("Redstone",
-  28/10/2026): Upscaling 4.1.2 (ML), Frame Generation 4.0.2 (ML, exige RDNA 4 e
-  Windows 11) e a linha analítica **3.1.6/3.1.7** como fallback universal; a
-  API escolhe o caminho sozinha.
-- **Vulkan alcançou paridade de features com DX12 no SDK 2.4**; a integração em
-  Vulkan é por binários/SDK integrados à aplicação, não por melhoria de driver.
-- O mecanismo moderno é a **substituição de `VkSwapchainKHR`** com ponteiros
-  de substituição (`vkGetSwapchainImagesKHR`, `vkAcquireNextImageKHR`,
-  `vkQueuePresentKHR`, `vkSetHdrMetadataEXT`, `create/destroy FFXAPI`,
-  `getLastPresentCount`), **quatro filas explícitas** (jogo, compute assíncrono,
-  apresentação, aquisição de imagem), duas threads internas de pacing/UI e
-  composição de UI atribuída a uma fila.
-- Requisitos de dados: ordem de chamada obrigatória (`ffxConfigure` →
-  PrepareV2 → dispatch) e **dados de câmera obrigatórios** no PrepareV2.
-- Frame rate mínimo de entrada: 60 FPS (analítica) e 30 FPS (ML); abaixo disso
-  há artefatos — registrado como reforço de que frame generation não substitui
-  corrigir desempenho.
-- **Licença:** os fontes dos efeitos são MIT; os binários assinados do SDK
-  (`Kits/FidelityFX/signedbin/`) têm licença AMD mais restritiva (redistribuição
-  binária, sem reverse engineering). Há divergência pública de leitura sobre os
-  binários; a auditoria entra na `N0.A2`.
-- **Linux/Android:** sem suporte oficial (issue #85 aberta desde 2024). Caminhos
-  não oficiais documentados: fork Linux (frame interpolation por swapchain
-  explicitamente não suportada), patch macOS/MoltenVK e uma camada Vulkan
-  genérica de interposição (MIT) que prova o caminho "interposer".
-- Consequência para o Neo: em Linux/Android, compilar os **fontes MIT** do SDK
-  e escrever a própria camada de substituição de swapchain, usando a API da AMD
-  como especificação.
+- "FSR 3" is now a family inside **AMD FSR SDK 2.4** ("Redstone", 28/10/2026):
+  Upscaling 4.1.2 (ML), Frame Generation 4.0.2 (ML, requires RDNA 4 and
+  Windows 11) and the analytical **3.1.6/3.1.7** line as universal fallback;
+  the API chooses the path itself.
+- **Vulkan reached feature parity with DX12 in SDK 2.4**; Vulkan integration is
+  through binaries/SDK integrated into the application, not through a driver
+  improvement.
+- The modern mechanism is **replacement of `VkSwapchainKHR`** with replacement
+  pointers (`vkGetSwapchainImagesKHR`, `vkAcquireNextImageKHR`,
+  `vkQueuePresentKHR`, `vkSetHdrMetadataEXT`, create/destroy FFXAPI,
+  getLastPresentCount), **four explicit queues** (game, asynchronous compute,
+  presentation, image acquisition), two internal pacing/UI threads and UI
+  composition assigned to a queue.
+- Data requirements: mandatory call order (`ffxConfigure` →
+  PrepareV2 → dispatch) and **mandatory camera data** in PrepareV2.
+- Minimum input frame rate: 60 FPS (analytical) and 30 FPS (ML); below that
+  there are artifacts — recorded as reinforcement that frame generation does not
+  replace fixing performance.
+- **License:** effect sources are MIT; the signed SDK binaries
+  (`Kits/FidelityFX/signedbin/`) have a more restrictive AMD license
+  (binary redistribution, no reverse engineering). There is public divergence in
+  reading the binaries; the audit entered `N0.A2`.
+- **Linux/Android:** no official support (issue #85 open since 2024).
+  Documented unofficial paths: Linux fork (frame interpolation through
+  swapchain explicitly unsupported), macOS/MoltenVK patch and a generic Vulkan
+  interposition layer (MIT) that proves the "interposer" path.
+- Consequence for Neo: on Linux/Android, compile the **MIT sources** of the SDK
+  and write the own swapchain replacement layer, using the AMD API as the
+  specification.
 
-### 2026-12-16 — Licença do Neo: `MIT OR Apache-2.0` (fechada)
+### 2026-12-16 — Neo license: `MIT OR Apache-2.0` (closed)
 
-Decisão do desenvolvedor ao autorizar a `N0.A2`. O Neo é licenciado como
-**`MIT OR Apache-2.0`**, titularidade declarada `N0.A2`.
+Developer decision when authorizing `N0.A2`. Neo is licensed as
+**`MIT OR Apache-2.0`**, with declared ownership `N0.A2`.
 
-Consequências permanentes:
+Permanent consequences:
 
-- arquivos `LICENSE-MIT`, `LICENSE-APACHE` e `NOTICE` passam a integrar o
-  repositório;
-- política de contribuição: salvo declaração contrária, contribuições ficam
-  sob os mesmos termos duplos;
-- arquivos Rust devem usar `SPDX-License-Identifier: MIT OR Apache-2.0`
-  quando possível, sem sobrescrever avisos de terceiros;
-- artefatos de terceiros, notadamente AMD FSR SDK, não são relicenciados por
-  esta escolha; a auditoria está em `docs/fsr3_license_audit.md`;
-- enquanto `N0.A3` não for fechada, a licença autoriza código próprio, mas a
-  governança ainda limita o trabalho permitido a governança, arquitetura e
-  ferramental de teste.
+- `LICENSE-MIT`, `LICENSE-APACHE` and `NOTICE` are part of the repository;
+- contribution policy: unless stated otherwise, contributions remain under the
+  same dual terms;
+- Rust files must use `SPDX-License-Identifier: MIT OR Apache-2.0` when
+  possible, without overwriting third-party notices;
+- third-party artifacts, notably the AMD FSR SDK, are not relicensed by this
+  choice; the audit is in `docs/fsr3_license_audit.md`;
+- while `N0.A3` was not closed, the license allowed own code but governance
+  still limited work to governance, architecture and test tooling.
 
-### 2026-12-16 — Arquitetura-alvo do Neo (fechada)
+### 2026-12-16 — Neo target architecture (closed)
 
-Decisão do desenvolvedor ao autorizar a `N0.A3`.
+Developer decision when authorizing `N0.A3`.
 
-- Janela e eventos: **`winit`**.
-- GUI: **`egui`** e **`egui-winit`**, sem usar `eframe` como controlador
-  principal.
+- Window and events: **`winit`**.
+- GUI: **`egui`** and **`egui-winit`**, without using `eframe` as the main
+  controller.
 - OpenGL: **`glutin`** + **`glow`**.
-- Vulkan: **`ash`**, para controle de swapchain e filas exigidas pelo AMD FSR.
-- Áudio: **`cpal`**.
-- Plataforma: frontends desacoplados para mobile futuro e libretro.
-- Documentos normativos: `docs/architecture.md`, `docs/presentation.md`,
-  `docs/testing.md` e `docs/migration.md`.
+- Vulkan: **`ash`**, for swapchain control and the queues required by AMD FSR.
+- Audio: **`cpal`**.
+- Platform: decoupled frontends for future mobile and libretro.
+- Normative documents: `docs/architecture.md`, `docs/presentation.md`,
+  `docs/testing.md` and `docs/migration.md`.
 
-Consequência permanente: a apresentação é camada própria e o núcleo não depende
-de host, GUI, Vulkan, OpenGL ou Android.
+Permanent consequence: presentation is its own layer and the core does not
+depend on host, GUI, Vulkan, OpenGL or Android.
 
-### 2026-12-16 — Legacy como base absoluta e fluxo de dúvida
+### 2026-12-16 — Legacy as absolute base and doubt flow
 
-Decisão do desenvolvedor, aplicada como emenda à `N0.A1` (governança). O
-repositório Legacy (Epiphyllum C++, `~/Projetos/C++/Epiphyllum`) é a base
-filosófica e técnica **absoluta** do Neo. Em qualquer dúvida, o fluxo
-obrigatório é, nesta ordem:
+Developer decision, applied as an amendment to `N0.A1` (governance). The Legacy
+repository (Epiphyllum C++, `~/Projetos/C++/Epiphyllum`) is the **absolute**
+philosophical and technical base of Neo. When in doubt, the mandatory flow is,
+in this order:
 
-1. pesquisar no repositório Legacy (`STATE.md`, `TODO.md`, `docs/`, testes,
-   chaves de configuração, histórico de commits);
-2. pesquisar na Web (documentação pública, pesquisa publicada, projetos de
-   referência);
-3. perguntar ao desenvolvedor.
+1. research in the Legacy repository (`STATE.md`, `TODO.md`, `docs/`, tests,
+   configuration keys, commit history);
+2. research on the Web (public documentation, published research, reference
+   projects);
+3. ask the developer.
 
-A emenda convive com o clean-room porque a pesquisa no Legacy é de
-**conhecimento**: ler documentação, decisões, testes, especificações e
-comportamento observado é permitido e obrigatório; transcrever código-fonte
-continua proibido. Dúvida que só se resolva lendo código-fonte vai direto para
-a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
+The amendment coexists with clean-room because Legacy research is **knowledge**:
+reading documentation, decisions, tests, specifications and observed behavior is
+allowed and mandatory; transcribing source code remains forbidden. A doubt that
+can only be resolved by reading source code goes directly to step 3. Recorded in
+`AGENTS.md` §4 and in `README.md`.
 
-## Histórico da ação N0.A1
+### 2026-12-16 — Repository language migration to English (developer)
 
-| Microação | Resultado | Commit |
+Developer decision when reopening phase `N0` as `N0.A4`:
+
+- migrate all repository files to international English;
+- adopt international English for all future files;
+- keep chat output in Brazilian Portuguese;
+- complete the migration before resuming `N1.A1`.
+
+Policy: [`docs/language_policy.md`](docs/language_policy.md).
+
+## N0.A1 history
+
+| Microaction | Result | Commit |
 |---|---|---|
-| N0.A1.M1 | Estrutura de governança criada e repositório inicializado | `9b6aeb9` |
-| N0.A1.M2 | Charter apresentado; proveniência decidida em clean-room; licença mantida em aberto para a `N0.A2` | `f55debb` |
-| N0.A1.M3 | Coerência `AGENTS.md` ↔ `TODO.md` ↔ `STATE.md` ↔ `.local_todo.md` verificada | `f55debb` |
-| N0.A1 (emenda 1) | Legacy definido como base filosófica e técnica absoluta; fluxo de dúvida Legacy → Web → desenvolvedor | `860ae04` |
-| N0.A1 (emenda 2) | Vulkan e frame generation (linha FSR 3) definidos como requisitos permanentes; pesquisa web registrada em `docs/fsr3_frame_generation.md`; roadmap ajustado | `0bd8021` |
-| N0.A1.M4 | Registros corrigidos: commit da emenda 2, status do README e intenção de licença para `N0.A2` | neste commit |
+| N0.A1.M1 | Governance structure created and repository initialized | `9b6aeb9` |
+| N0.A1.M2 | Charter presented; provenance decided as clean-room; license kept open for `N0.A2` | `f55debb` |
+| N0.A1.M3 | Coherence `AGENTS.md` ↔ `TODO.md` ↔ `STATE.md` ↔ `.local_todo.md` verified | `f55debb` |
+| N0.A1 (amendment 1) | Legacy defined as the absolute philosophical and technical base; doubt flow Legacy → Web → developer | `860ae04` |
+| N0.A1 (amendment 2) | Vulkan and FSR 3 line frame generation defined as permanent requirements; web research recorded in `docs/fsr3_frame_generation.md`; roadmap adjusted | `0bd8021` |
+| N0.A1.M4 | Records corrected: amendment 2 commit, README status and license intention for `N0.A2` | `3b0f8da` |
 
-### Validação da N0.A1
+### N0.A1 validation
 
-- `grep` de conferência: apenas uma ação ativa por vez nos documentos; a fase
-  `N0` tem exatamente as ações declaradas em `TODO.md`; nenhuma referência a
-  ação ou microação inexistente; numeração `N0.A1.M*` sem colisão com o
-  roadmap C++.
-- Regra de push condicionada ao remote, e o registro local de fechamento
-  aceito enquanto não há remote.
-- Nenhum código criado, coerente com o charter ainda incompleto (licença).
-- `N0.A1.M4`: `git diff --check` limpo; apenas `.local_todo.md`, `README.md` e
-  `STATE.md` alterados; `N0.A2` não iniciada; a licença `Dual MIT OR
-  Apache-2.0` permanece apenas como intenção registrada.
+- grep check: only one active action in the documents; phase `N0` has exactly
+  the actions declared in `TODO.md`; no reference to a nonexistent action or
+  microaction; `N0.A1.M*` numbering with no collision with the C++ roadmap.
+- Push rule conditioned on the remote, and the local closing record accepted
+  while there was no remote.
+- No code created, consistent with the charter still incomplete (license).
+- `N0.A1.M4`: `git diff --check` clean; only `.local_todo.md`, `README.md` and
+  `STATE.md` changed; `N0.A2` not started; the `Dual MIT OR Apache-2.0` license
+  remained only a recorded intention.
 
-## Histórico da ação N0.A2
+## N0.A2 history
 
-| Microação | Resultado | Commit |
+| Microaction | Result | Commit |
 |---|---|---|
-| N0.A2.M1 | Ação aberta; licença `MIT OR Apache-2.0` e titularidade `N0.A2` registradas; auditoria obrigatória definida | `a6f43ec` |
-| N0.A2.M2 | Auditoria do AMD FSR SDK registrada; fontes MIT, DLLs assinadas e obrigação do loader separadas; impacto em Linux/Android documentado | `e1c887d` |
-| N0.A2.M3 | Licença materializada: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `docs/licenses.md` e seção de licença no README | `2c27dde` |
-| N0.A2.M4 | Validação final e conclusão da ação: roadmap, documentos e arquivos legais coerentes; nenhum código criado | `71f3ecf` |
+| N0.A2.M1 | Action opened; license `MIT OR Apache-2.0` and ownership `N0.A2` recorded; mandatory audit defined | `a6f43ec` |
+| N0.A2.M2 | AMD FSR SDK audit recorded; MIT sources, signed DLLs and loader obligation separated; Linux/Android impact documented | `e1c887d` |
+| N0.A2.M3 | License materialized: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `docs/licenses.md` and README license section | `2c27dde` |
+| N0.A2.M4 | Final validation and action conclusion: roadmap, documents and legal files coherent; no code created | `71f3ecf` |
 
-## Histórico da ação N0.A3
+## N0.A3 history
 
-| Microação | Resultado | Commit |
-| N0.A3.M1 | Ação aberta; escopo arquitetural e decisões obrigatórias registradas | `71021e2` |
-| N0.A3.M2 | Pesquisa de stack registrada em `docs/architecture_research.md`; `wgpu` avaliado como insuficiente para o controle de swapchain exigido pelo interposer | `8ecec97` |
-| N0.A3.M3 | Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`, `cpal`; frontends desacoplados para mobile e libretro | `5f24022` |
-| N0.A3.M4 | Mapa de crates alvo e regras de dependência registrados em `docs/architecture.md`; nenhum crate criado | `b381a7f` |
-| N0.A3.M5 | Apresentação, filas explícitas, interposer AMD FSR, captura, fallback e métricas definidos em `docs/presentation.md` | `0bf16ce` |
-| N0.A3.M6 | Vertical slice, manifesto diferencial, métricas, artefatos proibidos e gates de qualidade definidos em `docs/testing.md` | `d947c88` |
-| N0.A3.M7 | Contrato de migração, convivência, save states, cache de shader e critério de cutover definidos em `docs/migration.md` | `cc80d96` |
-| N0.A3.M8 | Validação final e conclusão da ação: roadmap, README e documentos arquiteturais coerentes; nenhum código criado | neste commit |
+| Microaction | Result | Commit |
+|---|---|---|
+| N0.A3.M1 | Action opened; architectural scope and mandatory decisions recorded | `71021e2` |
+| N0.A3.M2 | Stack research recorded in `docs/architecture_research.md`; `wgpu` assessed as insufficient for the swapchain control required by the interposer | `8ecec97` |
+| N0.A3.M3 | Chosen stack: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`, `cpal`; decoupled frontends for mobile and libretro | `5f24022` |
+| N0.A3.M4 | Target crate map and dependency rules recorded in `docs/architecture.md`; no crate created | `b381a7f` |
+| N0.A3.M5 | Presentation, explicit queues, AMD FSR interposer, capture, fallback and metrics defined in `docs/presentation.md` | `0bf16ce` |
+| N0.A3.M6 | Vertical slice, differential manifest, metrics, forbidden artifacts and quality gates defined in `docs/testing.md` | `d947c88` |
+| N0.A3.M7 | Migration contract, coexistence, save states, shader cache and cutover criterion defined in `docs/migration.md` | `cc80d96` |
+| N0.A3.M8 | Final validation and action conclusion: roadmap, README and architecture documents coherent; no code created | `d9650f1` |
 
-## Histórico da fase N1
+## N0 closure
 
-| Ação | Microação | Resultado | Commit |
+| Step | Result | Commit |
+|---|---|---|
+| N0.CLOSE | Actions `N0.A1`–`N0.A3` validated; no push because no remote was configured; local record accepted | `b2ae117` |
+
+## N1.A1 history
+
+| Action | Microaction | Result | Commit |
 |---|---|---|---|
-| N1.A1 | M1 | Ação aberta; escopo do workspace e restrições de build registradas | neste commit |
+| N1.A1 | M1 | Action opened; workspace scope and build restrictions recorded | `472da4f` |
 
-## Pendências e riscos
+## N0.A4 history
 
-- **Paridade nunca fecha:** risco clássico de rewrite. Mitigação já registrada
-  em `AGENTS.md`: teste diferencial contra o C++ como oráculo, ledger de
-  compatibilidade por título e vertical slice demonstrável em prazo curto
-  (boot → homescreen → um jogo jogável).
-- **Drift de ritmo:** sem cadência mínima, o projeto paralelo morre. Um
-  trimestre sem microação concluída é sinal de drift e deve ser registrado.
-- **Contaminação de proveniência:** escolher proveniência no meio do caminho é
-  o pior caso; a decisão é binária e precisa ser explícita.
-- **Migração de dados:** config, ajustes por jogo, cache de shaders, save
-  states e `EMU_DATA_DIR` precisam de contrato definido cedo (`N0.A3`).
+| Microaction | Result | Commit |
+|---|---|---|
+| N0.A4.M1 | Action opened; language policy recorded in `docs/language_policy.md`; `TODO.md` and state updated | `21cf435` |
+| N0.A4.M2 | Governance documents migrated to international English: `AGENTS.md`, `README.md` and `TODO.md` | `2eb5885` |
+| N0.A4.M3 | State record being migrated to international English | this commit |
 
-## Ponto exato de parada
+## Pending items and risks
 
-A fase `N0` está fechada localmente. A ação ativa é `N1.A1`: construir o
-workspace Rust, fixar toolchain e lint, criar o primeiro crate mínimo e fechar
-a ação com validação completa.
+- **Parity never closes:** classic rewrite risk. Mitigation already recorded in
+  `AGENTS.md`: differential testing against C++ as an oracle, per-title
+  compatibility ledger and a demonstrable vertical slice in a short window
+  (boot → homescreen → one playable game).
+- **Cadence drift:** without minimum cadence, the parallel project dies. A
+  quarter without a completed microaction is a sign of drift and must be
+  recorded.
+- **Provenance contamination:** choosing provenance in the middle of the project
+  is the worst case; the decision is binary and must be explicit.
+- **Data migration:** config, per-game adjustments, shader cache, save states
+  and `EMU_DATA_DIR` need an early contract (`N0.A3`).
+- **Language migration:** the translation must preserve legal terms, roadmap
+  decisions, source URLs and history without losing meaning.
+
+## Exact stop point
+
+`N0.A4` is active. The state record is being migrated to international English.
+The next steps are `N0.A4.M4` — migrate the technical documentation — and
+`N0.A4.M5` — validate the migration and close the action. After that, `N1.A1`
+may resume.
+</content>
