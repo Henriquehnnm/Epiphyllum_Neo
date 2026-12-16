@@ -7,23 +7,25 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 ## Posição atual
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
-- Ação: N0.A1 — Inicializar a governança do Neo
-- Microação: N0.A1.M1 — Criar a estrutura de governança (concluída nesta
-  sessão)
-- Ponto de parada: as decisões do charter (`N0.A2`) dependem do desenvolvedor:
-  proveniência (clean-room ou port) e licença consequente. Até essa decisão,
-  nenhuma linha de código de emulação deve ser escrita.
+- Ação: N0.A1 — Inicializar a governança do Neo (concluída nesta sessão,
+  aguardando confirmação do desenvolvedor)
+- Microação: N0.A1.M3 — Validar a coerência da governança
+- Ponto de parada: `N0.A1` concluída e commitada. A próxima ação é `N0.A2`
+  (licença do Neo), que exige decisão explícita do desenvolvedor; a `N0.A3`
+  (arquitetura e vertical slice) vem depois, também nesta fase.
 - Branch: `master` (local; **sem remote configurado**)
-- Situação: repositório recém-criado em 2026-12-16, governança inicializada,
-  nenhum código ainda.
+- Situação: repositório criado em 2026-12-16, governança inicializada e
+  coerente, proveniência fechada em clean-room, nenhum código ainda.
 
 ## Progresso
 
 - Repositório criado em `~/Projetos/Rust/Epiphyllum_Neo`.
 - Governança criada no modelo do Epiphyllum C++ (`AGENTS.md`, `TODO.md`,
   `STATE.md`, `.local_todo.md`), adaptada a um projeto greenfield em Rust.
-- Ação ativa: N0.A1.
-- Nenhum commit de código: o charter não está fechado.
+- Proveniência decidida: **clean-room**; teste diferencial por execução do
+  binário C++.
+- Ação ativa: nenhuma — `N0.A1` concluída, aguardando confirmação.
+- Nenhum commit de código: a licença (`N0.A2`) ainda não foi escolhida.
 
 ## Ambiente
 
@@ -53,21 +55,46 @@ Consequências registradas:
 - O desenvolvimento do Neo acontece em sessão própria; o repositório C++
   registra a decisão em seu `STATE.md`.
 
-### 2026-12-16 — Pendentes do charter (bloqueiam código de emulação)
+### 2026-12-16 — Proveniência do Neo: clean-room (fechada)
 
-1. **Proveniência:** clean-room (sem ler o código do emulador C++/Citra, usando
-   documentação, pesquisa publicada e testes) ou port diretamente do código
-   existente.
-2. **Licença:** consequência da proveniência. Clean-room permite licença
-   própria (ex.: MIT/Apache-2.0); port de código GPL mantém a derivação GPL.
-3. **Escopo:** confirmado 3DS apenas, sem outros consoles no Neo.
-4. **Backends gráficos e frontend:** entram na `N0.A3`, depois do charter.
+Decisão do desenvolvedor, em resposta à `N0.A1.M2`. O Neo é escrito **sem ler
+o código do emulador C++/Citra/Azahar**. Consequências permanentes:
+
+- fontes de conhecimento: documentação pública (hardware, formatos,
+  serviços), pesquisa publicada e testes;
+- o binário do Epiphyllum C++ é usado **apenas** como oráculo de execução em
+  teste diferencial (mesma ROM, mesma entrada, comparação de frames e áudio);
+  ler o código do C++ para escrever módulos do Neo é proibido;
+- a licença fica em aberto e pertence à `N0.A2`: com clean-room, licença
+  própria (ex.: MIT/Apache-2.0) é possível; a escolha é explícita do
+  desenvolvedor.
+- atribuição: pesquisa de terceiros usada no desenvolvimento continua
+  documentada e preservada, mesmo em clean-room.
+
+### 2026-12-16 — Licença do Neo: aberta (`N0.A2`)
+
+O desenvolvedor optou por decidir a licença depois, já com o clean-room
+fechado. Enquanto a licença não for escolhida, o trabalho permitido continua
+sendo governança, documentação, arquitetura e ferramental de teste — nunca
+código de emulação publicável.
 
 ## Histórico da ação N0.A1
 
 | Microação | Resultado | Commit |
 |---|---|---|
-| N0.A1.M1 | `AGENTS.md`, `TODO.md`, `STATE.md`, `.local_todo.md`, `README.md` e `.gitignore` criados; repositório inicializado | pendente |
+| N0.A1.M1 | Estrutura de governança criada e repositório inicializado | `9b6aeb9` |
+| N0.A1.M2 | Charter apresentado; proveniência decidida em clean-room; licença mantida em aberto para a `N0.A2` | pendente |
+| N0.A1.M3 | Coerência `AGENTS.md` ↔ `TODO.md` ↔ `STATE.md` ↔ `.local_todo.md` verificada | pendente |
+
+### Validação da N0.A1
+
+- `grep` de conferência: apenas uma ação ativa por vez nos documentos; a fase
+  `N0` tem exatamente as ações declaradas em `TODO.md`; nenhuma referência a
+  ação ou microação inexistente; numeração `N0.A1.M*` sem colisão com o
+  roadmap C++.
+- Regra de push condicionada ao remote, e o registro local de fechamento
+  aceito enquanto não há remote.
+- Nenhum código criado, coerente com o charter ainda incompleto (licença).
 
 ## Pendências e riscos
 
@@ -84,7 +111,8 @@ Consequências registradas:
 
 ## Ponto exato de parada
 
-Governança do Neo criada e confirmada. O próximo passo é a decisão do
-desenvolvedor sobre o charter (`N0.A2`): proveniência e licença. Com a
-resposta, `N0.A1` é concluída, marcada em `TODO.md` e a `N0.A3` (arquitetura e
-vertical slice) é iniciada com `.local_todo.md` reescrito.
+`N0.A1` concluída e commitada; `TODO.md` marcado. Aguardando confirmação do
+desenvolvedor para seguir. Próxima ação: `N0.A2` — escolher a licença do Neo,
+já com o clean-room fechado. Depois dela, `N0.A3` — arquitetura (backends,
+frontend, áudio, divisão em crates), vertical slice (boot → homescreen → um
+jogo jogável) e o contrato de migração de dados.

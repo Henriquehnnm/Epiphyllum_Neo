@@ -114,14 +114,15 @@ Não inclua alterações não relacionadas na mesma microação.
 Estas decisões são do desenvolvedor e ficam registradas em `STATE.md`; nenhuma
 delas pode ser "decidida" pelo assistente sozinho:
 
-- **Proveniência:** clean-room (sem ler código do emulador C++/Citra/Azahar,
-  apenas documentação, pesquisa publicada e testes) versus port diretamente do
-  código existente.
-- **Licença:** consequência direta da proveniência. Clean-room permite licença
-  própria (por exemplo MIT/Apache-2.0); port de código GPL mantém a derivação
-  GPL. A escolha precisa ser explícita antes da primeira linha de emulação.
+- **Proveniência:** fechada em 2026-12-16 — **clean-room**. Não ler código do
+  emulador C++/Citra/Azahar ao escrever módulos do Neo. Fontes permitidas:
+  documentação pública de hardware e software, pesquisa publicada e testes.
+  O binário do C++ é usado apenas como oráculo de teste diferencial (comparar
+  frames e áudio), nunca como base de código.
+- **Licença:** aberta, pertence à `N0.A2`. A escolha precisa ser explícita
+  antes da primeira linha de emulação publicável.
 - **Escopo:** 3DS apenas, sem estender para outros consoles no Neo.
-- **Backends gráficos e frontend:** definidos nas ações de fundação.
+- **Backends gráficos e frontend:** definidos na `N0.A3`.
 
 Enquanto essas decisões não estiverem fechadas, o trabalho permitido é
 governança, documentação, arquitetura e ferramental de teste — nunca código de
@@ -137,7 +138,8 @@ emulação.
   vetores de teste conhecidos quando existirem (ARM, tradução de shader).
 - **Teste diferencial é obrigatório** onde houver oráculo disponível: o
   binário do Epiphyllum C++ é o oráculo de referência para comparar frames,
-  comandos e saída de áudio nas mesmas ROMs e na mesma entrada.
+  comandos e saída de áudio nas mesmas ROMs e na mesma entrada. A comparação é
+  feita por execução dos dois binários, sem ler o código do C++.
 - **Ledger de compatibilidade por título** desde o primeiro jogo executável:
   cada jogo, cada quirk, cada workaround fica registrado em
   `docs/compatibility.md`, sem depender de memória de conversa.

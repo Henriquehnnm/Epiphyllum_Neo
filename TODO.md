@@ -36,15 +36,18 @@ e licença e desenhar a vertical slice que define o que "substituir" significa.
 
 **Estado da fase:** em andamento.
 
-- [ ] **N0.A1 — Inicializar a governança do Neo**
+- [x] **N0.A1 — Inicializar a governança do Neo**
   - Criar `AGENTS.md`, `TODO.md`, `.local_todo.md` e `STATE.md`.
   - Definir hierarquia Fases → Ações → Microações, regras de commit e o ritmo
     "devagar e sempre".
   - Registrar a decisão do desenvolvedor de criar o Neo em paralelo.
+  - Apresentar o charter; proveniência decidida em **clean-room** em
+    2026-12-16.
 
-- [ ] **N0.A2 — Fechar o charter de proveniência e licença**
-  - Decidir clean-room versus port, e a licença consequente.
-  - Registrar o impacto em ferramental, testes e atribuições.
+- [ ] **N0.A2 — Escolher a licença do Neo**
+  - Definir a licença com o clean-room já fechado (ex.: MIT, Apache-2.0 ou
+    dual), e as atribuições de pesquisa de terceiros.
+  - Registrar o impacto em distribuição, empacotamento e integrações.
   - **Requer decisão explícita do desenvolvedor.**
 
 - [ ] **N0.A3 — Definir a arquitetura-alvo e a vertical slice**
