@@ -7,13 +7,13 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 ## Posição atual
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
-- Ação: N0.A1 — Inicializar a governança do Neo (correção documental autorizada
-  pelo desenvolvedor)
-- Microação: N0.A1.M4 — Saneamento dos registros da governança (concluída)
-- Ponto de parada: `N0.A1.M4` concluída e pronta para commit atômico. `N0.A1`
-  permanece concluída, aguardando confirmação do desenvolvedor. A próxima ação
-  é `N0.A2` (licença do Neo), que exige decisão explícita do desenvolvedor; a
-  `N0.A3` (arquitetura e vertical slice) vem depois, também nesta fase.
+- Ação: N0.A2 — Escolher a licença do Neo
+- Microação: N0.A2.M2 — Auditar a proveniência e as restrições de
+  redistribuição
+- Ponto de parada: `N0.A2.M1` concluída e commitada; `N0.A2.M2` em execução. A
+  licença escolhida é **`MIT OR Apache-2.0`**, mas os arquivos legais só serão
+  criados depois da auditoria de terceiros. `N0.A3` continua pendente nesta
+  fase.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -25,10 +25,12 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
   `STATE.md`, `.local_todo.md`), adaptada a um projeto greenfield em Rust.
 - Proveniência decidida: **clean-room**; teste diferencial por execução do
   binário C++.
-- Ação ativa: `N0.A1.M4` — saneamento documental autorizado em 2026-12-16.
-- A `N0.A2` não foi iniciada: a licença `Dual MIT OR Apache-2.0` está
-  registrada apenas como intenção do desenvolvedor.
-- Nenhum commit de código: a licença (`N0.A2`) ainda não foi escolhida.
+- Ação ativa: `N0.A2` — licença do Neo, autorizada em 2026-12-16.
+- Titularidade declarada: `N0.A2`; expressão SPDX escolhida:
+  `MIT OR Apache-2.0`.
+- `N0.A1` permanece concluída; `N0.A3` continua pendente.
+- Nenhum commit de código: a licença está escolhida, mas os arquivos legais só
+  serão criados após a auditoria de terceiros.
 
 ## Ambiente
 
@@ -179,6 +181,12 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
   `STATE.md` alterados; `N0.A2` não iniciada; a licença `Dual MIT OR
   Apache-2.0` permanece apenas como intenção registrada.
 
+## Histórico da ação N0.A2
+
+| Microação | Resultado | Commit |
+|---|---|---|
+| N0.A2.M1 | Ação aberta; licença `MIT OR Apache-2.0` e titularidade `N0.A2` registradas; auditoria obrigatória definida | neste commit |
+
 ## Pendências e riscos
 
 - **Paridade nunca fecha:** risco clássico de rewrite. Mitigação já registrada
@@ -194,9 +202,9 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 
 ## Ponto exato de parada
 
-Governança fechada para os requisitos permanentes (Legacy como base absoluta,
-clean-room, Vulkan e FSR 3). Próxima ação: `N0.A2` — escolher a licença do Neo,
-que agora inclui a **auditoria do SDK AMD FSR** (fontes MIT dos efeitos,
-binários assinados sob licença restritiva). Depois dela, `N0.A3` — arquitetura
-(backends, frontend, áudio, crates, **interposer de apresentação com frame
-generation**), vertical slice e contrato de migração de dados.
+A `N0.A1` está concluída. A ação ativa é `N0.A2` — licença do Neo, escolhida
+como `MIT OR Apache-2.0`. A microação atual é `N0.A2.M2`: auditar o SDK AMD FSR
+e registrar as restrições de redistribuição antes de materializar a licença.
+Depois vem `N0.A3` — arquitetura (backends, frontend, áudio, crates,
+**interposer de apresentação com frame generation**), vertical slice e
+contrato de migração de dados.
