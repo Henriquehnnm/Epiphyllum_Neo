@@ -8,10 +8,10 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
 - Ação: N0.A3 — Definir a arquitetura-alvo e a vertical slice
-- Microação: N0.A3.M7 — Definir migração de dados e critério de substituição
-- Ponto de parada: `N0.A3.M6` concluída e commitada; `N0.A3.M7` em execução. A
-  vertical slice, o teste diferencial, as métricas e os gates de qualidade
-  estão definidos em `docs/testing.md`.
+- Microação: N0.A3.M8 — Validar e concluir a ação
+- Ponto de parada: `N0.A3.M7` concluída e commitada; `N0.A3.M8` em execução. O
+  contrato de migração, convivência e cutover está definido em
+  `docs/migration.md`.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -205,7 +205,8 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | N0.A3.M3 | Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`, `cpal`; frontends desacoplados para mobile e libretro | `5f24022` |
 | N0.A3.M4 | Mapa de crates alvo e regras de dependência registrados em `docs/architecture.md`; nenhum crate criado | `b381a7f` |
 | N0.A3.M5 | Apresentação, filas explícitas, interposer AMD FSR, captura, fallback e métricas definidos em `docs/presentation.md` | `0bf16ce` |
-| N0.A3.M6 | Vertical slice, manifesto diferencial, métricas, artefatos proibidos e gates de qualidade definidos em `docs/testing.md` | neste commit |
+| N0.A3.M6 | Vertical slice, manifesto diferencial, métricas, artefatos proibidos e gates de qualidade definidos em `docs/testing.md` | `d947c88` |
+| N0.A3.M7 | Contrato de migração, convivência, save states, cache de shader e critério de cutover definidos em `docs/migration.md` | neste commit |
 
 ## Pendências e riscos
 
