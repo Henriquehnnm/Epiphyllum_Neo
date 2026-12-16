@@ -1,0 +1,20 @@
+Epiphyllum Neo
+Copyright (c) 2026 N0.A2
+
+This product is distributed under the terms of the MIT license or the Apache
+License, Version 2.0, at the recipient's option. The full texts are provided
+in LICENSE-MIT and LICENSE-APACHE.
+
+Third-party material that retains its own license is not relicensed by this
+project. Before redistribution, consult docs/licenses.md and any license files
+shipped with the affected artifact. The AMD FSR SDK materials referenced in
+docs/fsr3_license_audit.md use separate MIT and AMD binary-distribution terms.
+
+Unless explicitly stated otherwise, any contribution intentionally submitted
+for inclusion in the Epiphyllum Neo work is licensed under the same dual
+license, without additional terms or conditions.
+
+Epiphyllum Neo is written under a clean-room policy. No source code from the
+Epiphyllum C++ emulator or from Citra/Azahar is included here.
+
+Epiphyllum Neo is not affiliated with, endorsed by, or authorized by Nintendo.

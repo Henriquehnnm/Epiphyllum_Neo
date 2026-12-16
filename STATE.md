@@ -8,11 +8,11 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
 - Ação: N0.A2 — Escolher a licença do Neo
-- Microação: N0.A2.M3 — Materializar a licença do Neo
-- Ponto de parada: `N0.A2.M2` concluída e commitada; `N0.A2.M3` em execução. A
-  licença escolhida é **`MIT OR Apache-2.0`**; a auditoria confirmou que o
-  licenciamento do Neo e os artefatos do AMD FSR SDK devem ser mantidos
-  separados. `N0.A3` continua pendente nesta fase.
+- Microação: N0.A2.M4 — Validar e concluir a ação
+- Ponto de parada: `N0.A2.M3` concluída e commitada; `N0.A2.M4` em execução. A
+  licença materializada é **`MIT OR Apache-2.0`**, com titularidade `N0.A2`,
+  textos oficiais, `NOTICE`, política de SPDX e auditoria do AMD FSR SDK
+  registrada. `N0.A3` continua pendente nesta fase.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -185,7 +185,8 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | Microação | Resultado | Commit |
 |---|---|---|
 | N0.A2.M1 | Ação aberta; licença `MIT OR Apache-2.0` e titularidade `N0.A2` registradas; auditoria obrigatória definida | `a6f43ec` |
-| N0.A2.M2 | Auditoria do AMD FSR SDK registrada; fontes MIT, DLLs assinadas e obrigação do loader separadas; impacto em Linux/Android documentado | neste commit |
+| N0.A2.M2 | Auditoria do AMD FSR SDK registrada; fontes MIT, DLLs assinadas e obrigação do loader separadas; impacto em Linux/Android documentado | `e1c887d` |
+| N0.A2.M3 | Licença materializada: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `docs/licenses.md` e seção de licença no README | neste commit |
 
 ## Pendências e riscos
 

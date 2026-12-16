@@ -21,6 +21,26 @@ arquitetura (`N0.A3`) continuam pendentes antes da primeira linha de emulação.
 - [`STATE.md`](STATE.md) — estado real, decisões e ponto de parada.
 - [`.local_todo.md`](.local_todo.md) — microações da ação ativa.
 
+## Licença
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([`LICENSE-APACHE`](LICENSE-APACHE) or
+  <http://www.apache.org/licenses/LICENSE-2.0>);
+- MIT license ([`LICENSE-MIT`](LICENSE-MIT) or
+  <http://opensource.org/licenses/MIT>);
+
+at your option.
+
+SPDX: `MIT OR Apache-2.0`.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted
+for inclusion in the work by you shall be licensed as above, without any
+additional terms or conditions.
+
+A política detalhada de proveniência, contribuição, AMD FSR e redistribuição
+está em [`docs/licenses.md`](docs/licenses.md).
+
 ## Relação com o Epiphyllum C++
 
 - Repositório C++: `~/Projetos/C++/Epiphyllum` — o **repositório Legacy**, base
