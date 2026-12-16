@@ -11,9 +11,9 @@ migração de dados documentada.
 ## Estado
 
 Governança inicializada em 2026-12-16 (fase `N0`). Nenhum código ainda: a
-proveniência está fechada em clean-room e a licença está fechada em
-`MIT OR Apache-2.0`; a arquitetura (`N0.A3`) continua pendente antes da
-primeira linha de emulação.
+proveniência está fechada em clean-room, a licença está fechada em
+`MIT OR Apache-2.0` e a arquitetura-alvo está definida. A implementação
+executável começa na `N1`.
 
 ## Documentos de governança
 
@@ -41,6 +41,16 @@ additional terms or conditions.
 
 A política detalhada de proveniência, contribuição, AMD FSR e redistribuição
 está em [`docs/licenses.md`](docs/licenses.md).
+
+## Documentos de arquitetura
+
+- [`docs/architecture.md`](docs/architecture.md) — camadas, crates alvo e stack.
+- [`docs/presentation.md`](docs/presentation.md) — apresentação, filas, interposer e frame generation.
+- [`docs/testing.md`](docs/testing.md) — vertical slice, teste diferencial e métricas.
+- [`docs/migration.md`](docs/migration.md) — migração de dados, convivência e cutover.
+- [`docs/architecture_research.md`](docs/architecture_research.md) — pesquisa de stack.
+- [`docs/fsr3_frame_generation.md`](docs/fsr3_frame_generation.md) — pesquisa de frame generation.
+- [`docs/fsr3_license_audit.md`](docs/fsr3_license_audit.md) — auditoria legal do AMD FSR SDK.
 
 ## Relação com o Epiphyllum C++
 

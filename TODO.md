@@ -36,7 +36,7 @@ com entregas próprias:
 **Objetivo:** estabelecer o workflow do Neo, fechar as decisões de proveniência
 e licença e desenhar a vertical slice que define o que "substituir" significa.
 
-**Estado da fase:** em andamento.
+**Estado da fase:** ações `N0.A1`–`N0.A3` concluídas; fechamento pendente.
 
 - [x] **N0.A1 — Inicializar a governança do Neo**
   - Criar `AGENTS.md`, `TODO.md`, `.local_todo.md` e `STATE.md`.
@@ -53,7 +53,7 @@ e licença e desenhar a vertical slice que define o que "substituir" significa.
   - Licença escolhida: **`MIT OR Apache-2.0`**, titularidade `N0.A2`.
   - Auditoria do AMD FSR SDK registrada em `docs/fsr3_license_audit.md`.
 
-- [ ] **N0.A3 — Definir a arquitetura-alvo e a vertical slice**
+- [x] **N0.A3 — Definir a arquitetura-alvo e a vertical slice**
   - Escolher backends gráficos, frontend, áudio e a divisão em crates.
   - Definir a vertical slice: boot → homescreen → um jogo jogável.
   - Definir a arquitetura do interposer de apresentação com frame generation
@@ -61,6 +61,10 @@ e licença e desenhar a vertical slice que define o que "substituir" significa.
     Linux/Android, binários assinados no Windows, sempre pela API de substituição
     de swapchain.
   - Definir o critério de "substituir" e o contrato de migração de dados.
+  - Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`,
+    `cpal`; frontends desacoplados para mobile futuro e libretro.
+  - Documentos: `docs/architecture.md`, `docs/presentation.md`,
+    `docs/testing.md` e `docs/migration.md`.
 
 ## N1 — Fundação técnica e ferramental
 

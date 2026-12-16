@@ -9,9 +9,10 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 - Fase: N0 — Governança, charter e arquitetura-alvo
 - Ação: N0.A3 — Definir a arquitetura-alvo e a vertical slice
 - Microação: N0.A3.M8 — Validar e concluir a ação
-- Ponto de parada: `N0.A3.M7` concluída e commitada; `N0.A3.M8` em execução. O
-  contrato de migração, convivência e cutover está definido em
-  `docs/migration.md`.
+- Ponto de parada: `N0.A3.M8` concluída e commitada. A arquitetura-alvo do Neo
+  está fechada: stack, crates, apresentação, vertical slice, testes e migração.
+  A fase `N0` tem todas as ações concluídas e aguarda confirmação do
+  desenvolvedor para fechamento e início da `N1`.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -23,13 +24,13 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
   `STATE.md`, `.local_todo.md`), adaptada a um projeto greenfield em Rust.
 - Proveniência decidida: **clean-room**; teste diferencial por execução do
   binário C++.
-- Ação ativa: `N0.A3` — arquitetura-alvo e vertical slice, autorizada em
-  2026-12-16.
+- Ação ativa: nenhuma — `N0.A1`, `N0.A2` e `N0.A3` concluídas.
 - Licença fechada: `MIT OR Apache-2.0`; titularidade `N0.A2`.
 - Arquivos legais criados: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` e
   `docs/licenses.md`.
-- `N0.A1` e `N0.A2` concluídas; `N0.A3` em execução.
-- Nenhum commit de código: a arquitetura executável ainda não começou.
+- Arquitetura fechada: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash` e
+  `cpal`; frontends desacoplados para mobile e libretro.
+- Nenhum commit de código: a fundação Rust começa na `N1`.
 
 ## Ambiente
 
@@ -144,6 +145,23 @@ Consequências permanentes:
   governança ainda limita o trabalho permitido a governança, arquitetura e
   ferramental de teste.
 
+### 2026-12-16 — Arquitetura-alvo do Neo (fechada)
+
+Decisão do desenvolvedor ao autorizar a `N0.A3`.
+
+- Janela e eventos: **`winit`**.
+- GUI: **`egui`** e **`egui-winit`**, sem usar `eframe` como controlador
+  principal.
+- OpenGL: **`glutin`** + **`glow`**.
+- Vulkan: **`ash`**, para controle de swapchain e filas exigidas pelo AMD FSR.
+- Áudio: **`cpal`**.
+- Plataforma: frontends desacoplados para mobile futuro e libretro.
+- Documentos normativos: `docs/architecture.md`, `docs/presentation.md`,
+  `docs/testing.md` e `docs/migration.md`.
+
+Consequência permanente: a apresentação é camada própria e o núcleo não depende
+de host, GUI, Vulkan, OpenGL ou Android.
+
 ### 2026-12-16 — Legacy como base absoluta e fluxo de dúvida
 
 Decisão do desenvolvedor, aplicada como emenda à `N0.A1` (governança). O
@@ -199,14 +217,14 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 ## Histórico da ação N0.A3
 
 | Microação | Resultado | Commit |
-|---|---|---|
 | N0.A3.M1 | Ação aberta; escopo arquitetural e decisões obrigatórias registradas | `71021e2` |
 | N0.A3.M2 | Pesquisa de stack registrada em `docs/architecture_research.md`; `wgpu` avaliado como insuficiente para o controle de swapchain exigido pelo interposer | `8ecec97` |
 | N0.A3.M3 | Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`, `cpal`; frontends desacoplados para mobile e libretro | `5f24022` |
 | N0.A3.M4 | Mapa de crates alvo e regras de dependência registrados em `docs/architecture.md`; nenhum crate criado | `b381a7f` |
 | N0.A3.M5 | Apresentação, filas explícitas, interposer AMD FSR, captura, fallback e métricas definidos em `docs/presentation.md` | `0bf16ce` |
 | N0.A3.M6 | Vertical slice, manifesto diferencial, métricas, artefatos proibidos e gates de qualidade definidos em `docs/testing.md` | `d947c88` |
-| N0.A3.M7 | Contrato de migração, convivência, save states, cache de shader e critério de cutover definidos em `docs/migration.md` | neste commit |
+| N0.A3.M7 | Contrato de migração, convivência, save states, cache de shader e critério de cutover definidos em `docs/migration.md` | `cc80d96` |
+| N0.A3.M8 | Validação final e conclusão da ação: roadmap, README e documentos arquiteturais coerentes; nenhum código criado | neste commit |
 
 ## Pendências e riscos
 
@@ -223,7 +241,7 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 
 ## Ponto exato de parada
 
-A `N0.A1` e a `N0.A2` estão concluídas. A ação ativa é `N0.A3`: arquitetura,
-backends, frontend, áudio, crates, **interposer de apresentação com frame
-generation**, vertical slice e contrato de migração de dados. O stack já está
-decidido e registrado em `docs/architecture.md`.
+A `N0.A1`, `N0.A2` e `N0.A3` estão concluídas. A arquitetura-alvo está
+fechada e registrada em `docs/architecture.md`. A fase `N0` está pronta para
+fechamento; sem remote, o fechamento será substituído por registro local. A
+próxima fase é `N1` — fundação técnica e ferramental.
