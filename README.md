@@ -1,28 +1,27 @@
 # Epiphyllum Neo
 
-**Epiphyllum Neo** é o rewrite moderno em Rust do emulador Epiphyllum
-(Emulador de Nintendo 3DS), mantido em paralelo — o Epiphyllum em C++ continua
-como produto de distribuição e não é abandonado.
+**Epiphyllum Neo** is the modern Rust rewrite of the Epiphyllum emulator
+(Nintendo 3DS emulator), maintained in parallel — the Epiphyllum C++ emulator
+continues as a distribution product and is not abandoned.
 
-O Neo roda no próprio ritmo, "devagar e sempre", com um objetivo de longo
-prazo: um dia funcionar o suficiente para substituir a codebase atual, com
-migração de dados documentada.
+Neo runs at its own pace, "slowly and steadily", with a long-term goal: one day
+work well enough to replace the current codebase, with documented data
+migration.
 
-## Estado
+## Status
 
-Governança inicializada em 2026-12-16 (fase `N0`). Nenhum código ainda: a
-proveniência está fechada em clean-room, a licença está fechada em
-`MIT OR Apache-2.0` e a arquitetura-alvo está definida. A implementação
-executável começa na `N1`.
+Governance initialized on 2026-12-16 (phase `N0`). No code yet: provenance is
+closed to clean-room, the license is closed to `MIT OR Apache-2.0`, and the
+target architecture is defined. Executable implementation starts in `N1`.
 
-## Documentos de governança
+## Governance documents
 
-- [`AGENTS.md`](AGENTS.md) — regras permanentes, workflow e restrições.
-- [`TODO.md`](TODO.md) — roadmap em fases e ações (`N0`–`N9`).
-- [`STATE.md`](STATE.md) — estado real, decisões e ponto de parada.
-- [`.local_todo.md`](.local_todo.md) — microações da ação ativa.
+- [`AGENTS.md`](AGENTS.md) — permanent rules, workflow and restrictions.
+- [`TODO.md`](TODO.md) — roadmap in phases and actions (`N0`–`N9`).
+- [`STATE.md`](STATE.md) — real state, decisions and stop point.
+- [`.local_todo.md`](.local_todo.md) — microactions of the active action.
 
-## Licença
+## License
 
 Licensed under either of
 
@@ -39,27 +38,32 @@ Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you shall be licensed as above, without any
 additional terms or conditions.
 
-A política detalhada de proveniência, contribuição, AMD FSR e redistribuição
-está em [`docs/licenses.md`](docs/licenses.md).
+The detailed provenance, contribution, AMD FSR and redistribution policy is in
+[`docs/licenses.md`](docs/licenses.md).
 
-## Documentos de arquitetura
+## Architecture documents
 
-- [`docs/architecture.md`](docs/architecture.md) — camadas, crates alvo e stack.
-- [`docs/presentation.md`](docs/presentation.md) — apresentação, filas, interposer e frame generation.
-- [`docs/testing.md`](docs/testing.md) — vertical slice, teste diferencial e métricas.
-- [`docs/migration.md`](docs/migration.md) — migração de dados, convivência e cutover.
-- [`docs/architecture_research.md`](docs/architecture_research.md) — pesquisa de stack.
-- [`docs/fsr3_frame_generation.md`](docs/fsr3_frame_generation.md) — pesquisa de frame generation.
-- [`docs/fsr3_license_audit.md`](docs/fsr3_license_audit.md) — auditoria legal do AMD FSR SDK.
+- [`docs/architecture.md`](docs/architecture.md) — layers, target crates and stack.
+- [`docs/presentation.md`](docs/presentation.md) — presentation, queues, interposer and frame generation.
+- [`docs/testing.md`](docs/testing.md) — vertical slice, differential test and metrics.
+- [`docs/migration.md`](docs/migration.md) — data migration, coexistence and cutover.
+- [`docs/architecture_research.md`](docs/architecture_research.md) — stack research.
+- [`docs/fsr3_frame_generation.md`](docs/fsr3_frame_generation.md) — frame generation research.
+- [`docs/fsr3_license_audit.md`](docs/fsr3_license_audit.md) — legal audit of the AMD FSR SDK.
+- [`docs/language_policy.md`](docs/language_policy.md) — repository language policy.
 
-## Relação com o Epiphyllum C++
+## Relationship with Epiphyllum C++
 
-- Repositório C++: `~/Projetos/C++/Epiphyllum` — o **repositório Legacy**, base
-  filosófica e técnica absoluta do Neo. Em qualquer dúvida, o fluxo é:
-  pesquisar no Legacy → pesquisar na Web → perguntar ao desenvolvedor
-  (detalhes em `AGENTS.md` §4; a leitura é de conhecimento, nunca de
-  transcrição de código).
-- O binário do C++ é o **oráculo de teste diferencial** do Neo: mesmas ROMs,
-  mesma entrada, comparação de frames e saída de áudio.
-- O Neo não bloqueia nenhuma entrega do C++, e nenhuma entrega do C++ depende
-  do Neo.
+- C++ repository: `~/Projetos/C++/Epiphyllum` — the **Legacy repository**,
+  absolute philosophical and technical base of Neo. When in doubt, the flow is:
+  Legacy → Web → developer (details in `AGENTS.md` §4; reading is knowledge,
+  never source-code transcription).
+- The C++ binary is Neo's **differential test oracle**: same ROMs, same input,
+  comparing frames and audio output.
+- Neo does not block any C++ delivery, and no C++ delivery depends on Neo.
+
+## Repository language
+
+Repository files are written in international English. Chat output is always in
+Brazilian Portuguese.
+</content>

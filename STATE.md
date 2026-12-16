@@ -15,9 +15,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N0 — Governance, charter and target architecture
 - Action: N0.A4 — Migrate repository documentation to English
-- Microaction: N0.A4.M2 — Migrate the governance documents
-- Stop point: `N0.A4.M1` concluded and committed; `N0.A4.M2` in progress.
-  Governance migration must finish before resuming `N1.A1`.
+- Microaction: N0.A4.M3 — Migrate the state record
+- Stop point: `N0.A4.M2` concluded and committed; `N0.A4.M3` in progress.
+  Governance documents are in international English; the state record is next.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16; current history pushed without `--force`.

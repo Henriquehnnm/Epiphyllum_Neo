@@ -1,70 +1,70 @@
-# TODO.md — Roadmap de implementação
+# TODO.md — Implementation roadmap
 
-Este arquivo define o roadmap macro do Neo em **Fases → Ações**. As microações
-da ação ativa pertencem exclusivamente a `.local_todo.md`.
+This file defines the Neo macro roadmap in **Phases → Actions**. The
+microactions of the active action belong exclusively to `.local_todo.md`.
 
-## Regras do roadmap
+## Roadmap rules
 
-- Uma ação só pode ser iniciada depois que a anterior for concluída e
-  confirmada pelo desenvolvedor.
-- Apenas uma ação fica ativa por vez.
-- Cada ação ativa tem suas microações atômicas registradas em `.local_todo.md`.
-- Uma ação é marcada como concluída somente após sua validação completa.
-- O fechamento de uma fase exige push e registro em `STATE.md`, conforme
-  `AGENTS.md`. Sem remote configurado, o push é substituído por registro local.
-- Este arquivo não contém microações nem listas de execução. Os detalhes de
-  execução pertencem a `.local_todo.md`; as decisões, a `STATE.md`.
+- An action may only start after the previous one is complete and confirmed by
+  the developer.
+- Only one action is active at a time.
+- Each active action has its atomic microactions recorded in `.local_todo.md`.
+- An action is marked complete only after its full validation.
+- Phase closing requires a push and a record in `STATE.md`, according to
+  `AGENTS.md`. Without a configured remote, the push is replaced by a local
+  record.
+- This file does not contain microactions or execution lists. Execution details
+  belong to `.local_todo.md`; decisions belong to `STATE.md`.
 
-## Alinhamento macro
+## Macro alignment
 
-O Neo reusa o alinhamento de Betas do Epiphyllum como espelho de qualidade,
-com entregas próprias:
+Neo reuses the Epiphyllum Beta alignment as a quality mirror, with its own
+deliverables:
 
-- **Neo Alpha/Beta 1**: núcleo confiável — boot, homescreen e um jogo comercial
-  jogável de ponta a ponta, com teste diferencial contra o C++, **Vulkan em
-  paridade de features com OpenGL e frame generation (linha FSR 3) integrada
-  pelo interposer de apresentação**.
-- **Neo Beta 2**: paridade medida nos títulos-alvo (Xenoblade Chronicles 3D e
-  Sonic & All-Stars Racing Transformed), com os mesmos limites de queda de
-  quadros do C++.
-- **Neo Beta 3**: distribuição multiplataforma e migração de dados do
+- **Neo Alpha/Beta 1**: reliable core — boot, homescreen and one commercial
+  game playable end to end, with differential testing against C++, **Vulkan at
+  feature parity with OpenGL and frame generation (FSR 3 line) integrated
+  through the presentation interposer**.
+- **Neo Beta 2**: measured parity on the target titles (Xenoblade Chronicles
+  3D and Sonic & All-Stars Racing Transformed), with the same frame-drop limits
+  as C++.
+- **Neo Beta 3**: multiplatform distribution and data migration from
   Epiphyllum.
-- **Neo RC/Stable**: candidato a substituição da codebase atual.
+- **Neo RC/Stable**: candidate to replace the current codebase.
 
-## N0 — Governança, charter e arquitetura-alvo
+## N0 — Governance, charter and target architecture
 
-**Objetivo:** estabelecer o workflow do Neo, fechar as decisões de proveniência
-e licença e desenhar a vertical slice que define o que "substituir" significa.
+**Objective:** establish the Neo workflow, close provenance and license
+decisions, and design the vertical slice that defines what "replace" means.
 
-**Estado da fase:** reopened for `N0.A4`.
+**Phase status:** open for `N0.A4`.
 
-- [x] **N0.A1 — Inicializar a governança do Neo**
-  - Criar `AGENTS.md`, `TODO.md`, `.local_todo.md` e `STATE.md`.
-  - Definir hierarquia Fases → Ações → Microações, regras de commit e o ritmo
-    "devagar e sempre".
-  - Registrar a decisão do desenvolvedor de criar o Neo em paralelo.
-  - Apresentar o charter; proveniência decidida em **clean-room** em
-    2026-12-16.
+- [x] **N0.A1 — Initialize Neo governance**
+  - Create `AGENTS.md`, `TODO.md`, `.local_todo.md` and `STATE.md`.
+  - Define the Phases → Actions → Microactions hierarchy, commit rules and the
+    "slowly and steadily" cadence.
+  - Record the developer decision to create Neo in parallel.
+  - Present the charter; provenance decided as **clean-room** on 2026-12-16.
 
-- [x] **N0.A2 — Escolher a licença do Neo**
-  - Definir a licença com o clean-room já fechado (ex.: MIT, Apache-2.0 ou
-    dual), e as atribuições de pesquisa de terceiros.
-  - Registrar o impacto em distribuição, empacotamento e integrações.
-  - Licença escolhida: **`MIT OR Apache-2.0`**, titularidade `N0.A2`.
-  - Auditoria do AMD FSR SDK registrada em `docs/fsr3_license_audit.md`.
+- [x] **N0.A2 — Choose the Neo license**
+  - Define the license with clean-room already closed (for example, MIT,
+    Apache-2.0 or dual), plus third-party research attributions.
+  - Record the impact on distribution, packaging and integrations.
+  - Chosen license: **`MIT OR Apache-2.0`**, owned by `N0.A2`.
+  - AMD FSR SDK audit recorded in `docs/fsr3_license_audit.md`.
 
-- [x] **N0.A3 — Definir a arquitetura-alvo e a vertical slice**
-  - Escolher backends gráficos, frontend, áudio e a divisão em crates.
-  - Definir a vertical slice: boot → homescreen → um jogo jogável.
-  - Definir a arquitetura do interposer de apresentação com frame generation
-    (linha FSR 3) e o caminho do SDK AMD: fontes MIT compilados em
-    Linux/Android, binários assinados no Windows, sempre pela API de substituição
-    de swapchain.
-  - Definir o critério de "substituir" e o contrato de migração de dados.
-  - Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`,
-    `cpal`; frontends desacoplados para mobile futuro e libretro.
-  - Documentos: `docs/architecture.md`, `docs/presentation.md`,
-    `docs/testing.md` e `docs/migration.md`.
+- [x] **N0.A3 — Define the target architecture and vertical slice**
+  - Choose graphics backends, frontend, audio and crate split.
+  - Define the vertical slice: boot → homescreen → one playable game.
+  - Define the presentation interposer architecture with frame generation
+    (FSR 3 line) and the AMD SDK path: MIT sources compiled on
+    Linux/Android, signed binaries on Windows, always through the swapchain
+    replacement API.
+  - Define the "replace" criterion and the data migration contract.
+  - Chosen stack: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`,
+    `cpal`; decoupled frontends for future mobile and libretro.
+  - Documents: `docs/architecture.md`, `docs/presentation.md`,
+    `docs/testing.md` and `docs/migration.md`.
 
 - [ ] **N0.A4 — Migrate repository documentation to English**
   - Adopt international English for all future repository files.
@@ -72,89 +72,91 @@ e licença e desenhar a vertical slice que define o que "substituir" significa.
   - Record the migration in `docs/language_policy.md`.
   - Require explicit developer confirmation before resuming `N1.A1`.
 
-## N1 — Fundação técnica e ferramental
+## N1 — Technical foundation and tooling
 
-**Objetivo:** workspace Rust, build, lint, CI, observabilidade e o harness de
-teste diferencial contra o C++.
+**Objective:** Rust workspace, build, lint, CI, observability and the
+differential test harness against C++.
 
-- [ ] **N1.A1 — Cargo workspace e build reproduzível**
-- [ ] **N1.A2 — Observabilidade: logging, métricas e o harness diferencial**
-- [ ] **N1.A3 — CLI mínimo e alvo de teste inicial**
-- [ ] **N1.A4 — Preparar o SDK de frame generation (AMD FSR) para Linux e Android**
-  - Avaliar o build dos fontes MIT do SDK 2.4+ para Linux e para o Android NDK,
-    com atribuição preservada e auditoria de licença.
-  - Definir os crates e a FFI da camada de apresentação que adotará a API de
-    substituição de swapchain.
-  - Pesquisa de referência: `docs/fsr3_frame_generation.md`.
+- [ ] **N1.A1 — Cargo workspace and reproducible build**
+- [ ] **N1.A2 — Observability: logging, metrics and differential harness**
+- [ ] **N1.A3 — Minimal CLI and initial test target**
+- [ ] **N1.A4 — Prepare the AMD FSR frame generation SDK for Linux and Android**
+  - Evaluate building the SDK 2.4+ MIT sources for Linux and the Android NDK,
+    with attribution preserved and license audit.
+  - Define the crates and the FFI of the presentation layer that will adopt the
+    swapchain replacement API.
+  - Reference research: `docs/fsr3_frame_generation.md`.
 
 ## N2 — CPU ARM11 MPCore
 
-**Objetivo:** interpretador correto e testado, base de todo o resto.
+**Objective:** correct and tested interpreter, the base for everything else.
 
-- [ ] **N2.A1 — Decoder ARM/Thumb e testes de vetores**
-- [ ] **N2.A2 — Interpretador, mapa de memória e MMU/MPU**
-- [ ] **N2.A3 — Timing, exceções e agendador cooperativo**
-- [ ] **N2.A4 — Coprocessador CP15 e periféricos essenciais**
+- [ ] **N2.A1 — ARM/Thumb decoder and vector tests**
+- [ ] **N2.A2 — Interpreter, memory map and MMU/MPU**
+- [ ] **N2.A3 — Timing, exceptions and cooperative scheduler**
+- [ ] **N2.A4 — CP15 coprocessor and essential peripherals**
 
-## N3 — Sistema, loader e boot
+## N3 — System, loader and boot
 
-**Objetivo:** carregar títulos e chegar à homescreen do 3DS.
+**Objective:** load titles and reach the 3DS homescreen.
 
-- [ ] **N3.A1 — Loader NCCH/CCI/ELF, title IDs e regiões**
-- [ ] **N3.A2 — Serviços HLE mínimos para o boot**
-- [ ] **N3.A3 — SDMC virtual e save data**
+- [ ] **N3.A1 — NCCH/CCI/ELF loader, title IDs and regions**
+- [ ] **N3.A2 — Minimal HLE services for boot**
+- [ ] **N3.A3 — Virtual SDMC and save data**
 
 ## N4 — GPU PICA200
 
-**Objetivo:** reproduzir o pipeline gráfico do New 3DS, com prova por teste
-diferencial de frames contra o C++.
+**Objective:** reproduce the New 3DS graphics pipeline, proven by differential
+frame testing against C++.
 
-- [ ] **N4.A1 — Processador de command lists e memoria de vídeo**
-- [ ] **N4.A2 — Rasterização e fixed-function (luz de vértice, blending)**
-- [ ] **N4.A3 — Tradução de shader para o backend alvo**
-- [ ] **N4.A4 — Apresentação e composição das telas**
-  - Duas viewports/olhos do 3DS e 3D slider no layout de saída.
-- [ ] **N4.A5 — Interposer de apresentação com frame generation**
-  - Adotar a API de substituição de swapchain da AMD: quatro filas (jogo,
-    compute assíncrono, apresentação, aquisição de imagem), pacing e composição
-    de UI em fila explícita.
-  - Fallback determinado quando GPU/API não suportar; frame interpolado nunca
-    contado como frame real nas métricas.
-  - Detalhamento: `docs/fsr3_frame_generation.md` e `AGENTS.md` §7.
+- [ ] **N4.A1 — Command list processor and video memory**
+- [ ] **N4.A2 — Rasterization and fixed-function (vertex lighting, blending)**
+- [ ] **N4.A3 — Shader translation to the target backend**
+- [ ] **N4.A4 — Presentation and screen composition**
+  - The two 3DS viewports/eyes and the 3D slider in the output layout.
+- [ ] **N4.A5 — Presentation interposer with frame generation**
+  - Adopt the AMD swapchain replacement API: four queues (game, asynchronous
+    compute, presentation, image acquisition), pacing and UI composition on an
+    explicit queue.
+  - Deterministic fallback when GPU/API is unsupported; an interpolated frame
+    is never counted as a real frame in metrics.
+  - Details: `docs/fsr3_frame_generation.md` and `AGENTS.md` §7.
 
-## N5 — Áudio, entrada e temporização
+## N5 — Audio, input and timing
 
-**Objetivo:** DSP de áudio, mistura, entrada e relógios.
+**Objective:** audio DSP, mixing, input and clocks.
 
-- [ ] **N5.A1 — DSP: ADPCM/AAC e mistura**
-- [ ] **N5.A2 — Entrada, timing e sincronização de áudio**
+- [ ] **N5.A1 — DSP: ADPCM/AAC and mixing**
+- [ ] **N5.A2 — Input, timing and audio synchronization**
 
-## N6 — Frontend e configuração
+## N6 — Frontend and configuration
 
-**Objetivo:** interface utilizável, configuração persistente e ajuste por jogo.
+**Objective:** usable interface, persistent configuration and per-game
+adjustments.
 
-- [ ] **N6.A1 — Frontend e configuração persistente**
-  - Inclui os controles de frame generation: liga/desliga, aviso de suporte e
-    indicação de latência, com o frame interpolado marcado no overlay.
-- [ ] **N6.A2 — Ajustes por jogo, hotkeys e ferramentas de debug**
+- [ ] **N6.A1 — Frontend and persistent configuration**
+  - Includes frame generation controls: on/off, support warning and latency
+    indication, with the interpolated frame marked in the overlay.
+- [ ] **N6.A2 — Per-game settings, hotkeys and debug tools**
 
-## N7 — Compatibilidade comercial
+## N7 — Commercial compatibility
 
-**Objetivo:** paridade nos títulos-alvo, medida e registrada.
+**Objective:** measured and recorded parity on the target titles.
 
-- [ ] **N7.A1 — Ledger de compatibilidade e primeiro título jogável**
-- [ ] **N7.A2 — Paridade nos títulos-alvo com metas de FPS**
+- [ ] **N7.A1 — Compatibility ledger and first playable title**
+- [ ] **N7.A2 — Parity on target titles with FPS targets**
 
-## N8 — Distribuição e migração
+## N8 — Distribution and migration
 
-**Objetivo:** empacotamento e o caminho de migração de dados do Epiphyllum.
+**Objective:** packaging and the data migration path from Epiphyllum.
 
-- [ ] **N8.A1 — Empacotamento desktop e Android**
-- [ ] **N8.A2 — Contrato de migração de dados do Epiphyllum**
+- [ ] **N8.A1 — Desktop and Android packaging**
+- [ ] **N8.A2 — Epiphyllum data migration contract**
 
-## N9 — Substituição da codebase
+## N9 — Codebase replacement
 
-**Objetivo:** decidir e executar o cutover, com convivência documentada.
+**Objective:** decide and execute the cutover, with documented coexistence.
 
-- [ ] **N9.A1 — Critério de cutover e plano de descontinuação do C++**
-- [ ] **N9.A2 — Execução do cutover**
+- [ ] **N9.A1 — Cutover criterion and C++ discontinuation plan**
+- [ ] **N9.A2 — Cutover execution**
+</content>
