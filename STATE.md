@@ -7,12 +7,11 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 ## Posição atual
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
-- Ação: N0.A2 — Escolher a licença do Neo (concluída)
-- Microação: N0.A2.M4 — Validar e concluir a ação
-- Ponto de parada: `N0.A2.M4` concluída e commitada. A licença do Neo está
-  fechada em **`MIT OR Apache-2.0`**. A próxima ação é `N0.A3` — arquitetura e
-  vertical slice, também nesta fase, e exige confirmação explícita do
-  desenvolvedor.
+- Ação: N0.A3 — Definir a arquitetura-alvo e a vertical slice
+- Microação: N0.A3.M1 — Abrir a ação e fixar o escopo arquitetural
+- Ponto de parada: `N0.A3.M1` em execução. A licença está fechada em
+  **`MIT OR Apache-2.0`**, mas frontend, backends gráficos, áudio e estratégia
+  de plataforma permanecem pendentes de escolha explícita do desenvolvedor.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -24,12 +23,13 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
   `STATE.md`, `.local_todo.md`), adaptada a um projeto greenfield em Rust.
 - Proveniência decidida: **clean-room**; teste diferencial por execução do
   binário C++.
-- Ação ativa: nenhuma — `N0.A2` concluída.
+- Ação ativa: `N0.A3` — arquitetura-alvo e vertical slice, autorizada em
+  2026-12-16.
 - Licença fechada: `MIT OR Apache-2.0`; titularidade `N0.A2`.
 - Arquivos legais criados: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` e
   `docs/licenses.md`.
-- `N0.A1` e `N0.A2` concluídas; `N0.A3` continua pendente.
-- Nenhum commit de código: ainda não foi iniciada a arquitetura executável.
+- `N0.A1` e `N0.A2` concluídas; `N0.A3` em execução.
+- Nenhum commit de código: a arquitetura executável ainda não começou.
 
 ## Ambiente
 
@@ -194,7 +194,13 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | N0.A2.M1 | Ação aberta; licença `MIT OR Apache-2.0` e titularidade `N0.A2` registradas; auditoria obrigatória definida | `a6f43ec` |
 | N0.A2.M2 | Auditoria do AMD FSR SDK registrada; fontes MIT, DLLs assinadas e obrigação do loader separadas; impacto em Linux/Android documentado | `e1c887d` |
 | N0.A2.M3 | Licença materializada: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `docs/licenses.md` e seção de licença no README | `2c27dde` |
-| N0.A2.M4 | Validação final e conclusão da ação: roadmap, documentos e arquivos legais coerentes; nenhum código criado | neste commit |
+| N0.A2.M4 | Validação final e conclusão da ação: roadmap, documentos e arquivos legais coerentes; nenhum código criado | `71f3ecf` |
+
+## Histórico da ação N0.A3
+
+| Microação | Resultado | Commit |
+|---|---|---|
+| N0.A3.M1 | Ação aberta; escopo arquitetural e decisões obrigatórias registradas | neste commit |
 
 ## Pendências e riscos
 
@@ -211,8 +217,6 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 
 ## Ponto exato de parada
 
-A `N0.A1` e a `N0.A2` estão concluídas. A licença do Neo é `MIT OR
-Apache-2.0`, com titularidade `N0.A2` e auditoria do AMD FSR SDK registrada.
-A próxima ação é `N0.A3` — arquitetura (backends, frontend, áudio, crates,
-**interposer de apresentação com frame generation**), vertical slice e
-contrato de migração de dados.
+A `N0.A1` e a `N0.A2` estão concluídas. A ação ativa é `N0.A3`: arquitetura,
+backends, frontend, áudio, crates, **interposer de apresentação com frame
+generation**, vertical slice e contrato de migração de dados.
