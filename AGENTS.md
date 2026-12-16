@@ -1,0 +1,176 @@
+# AGENTS.md — Epiphyllum Neo
+
+Este documento é a fonte da verdade para convenções, arquitetura, restrições e
+o workflow de execução do **Epiphyllum Neo**, o rewrite moderno em Rust do
+emulador Epiphyllum. Ele se aplica a todas as alterações deste repositório.
+
+## 1. Identidade e escopo
+
+- O nome apresentado é **Epiphyllum Neo**. Ele é um emulador de Nintendo 3DS
+  escrito em Rust, mantido em paralelo ao Epiphyllum em C++.
+- O Epiphyllum em C++ **não** é abandonado: continua como produto de
+  distribuição e segue o próprio roadmap. O Neo existe para, no longo prazo,
+  substituir a codebase atual.
+- Nenhuma fase, ação ou microação do Neo depende de Beta, RC ou push do
+  repositório C++, e nenhuma microação do C++ depende do Neo. A única regra de
+  acoplamento é a de coexistência: o Neo nunca bloqueia uma entrega do C++.
+- O Neo não deve ser apresentado como afiliado, endossado ou autorizado pela
+  Nintendo.
+
+## 2. Hierarquia da governança
+
+A hierarquia de trabalho é **Fases → Ações → Microações**:
+
+1. `AGENTS.md` define as regras permanentes e o workflow obrigatório.
+2. `TODO.md` define o roadmap macro em fases e ações.
+3. `.local_todo.md` define as microações da única ação em execução.
+4. `STATE.md` registra o estado real, as decisões e o ponto exato de parada.
+
+Uma inconsistência entre documentos não autoriza violar `AGENTS.md`.
+`STATE.md` não substitui `TODO.md`, e `.local_todo.md` não deve acumular
+microações de ações anteriores.
+
+### Regras de escopo
+
+- Apenas uma ação pode estar ativa por vez.
+- Durante o fechamento de uma fase, apenas ações essenciais entram: correção,
+  documentação, validação, licença/proveniência e fechamento. Melhorias
+  estéticas, vitrine e experimentos são adiados, salvo decisão explícita do
+  desenvolvedor.
+- Toda ação nova deve declarar como ajuda a fechar a fase ativa.
+- `.local_todo.md` deve ser reescrito do zero ao iniciar outra ação.
+- O histórico das microações concluídas permanece no histórico do Git e é
+  resumido em `STATE.md`.
+- Não implemente uma ação diferente da que está marcada como ativa sem decisão
+  explícita do desenvolvedor.
+- Avance automaticamente entre as microações da ação ativa. A execução só é
+  interrompida ao concluir a ação, salvo bloqueio ou decisão explícita do
+  desenvolvedor.
+
+### Ritmo do programa (regra permanente)
+
+O Neo roda "devagar e sempre": cadência baixa e constante, definida pelo
+desenvolvedor. Um trimestre sem microação concluída é sinal de drift e deve ser
+registrado em `STATE.md`, não ignorado. Nenhum prazo do Neo cria urgência
+artificial no C++.
+
+## 3. Workflow obrigatório de execução
+
+### Início de uma ação
+
+1. Confirmar com o desenvolvedor qual ação será executada.
+2. Reescrever `.local_todo.md` do zero com as microações atômicas da ação.
+3. Registrar em `STATE.md` a ação e a primeira microação.
+
+### Microação
+
+Cada microação deve:
+
+1. Ter um resultado único e verificável.
+2. Ser executada integralmente antes de qualquer microação posterior.
+3. Ser validada com os testes e verificações relevantes.
+4. Ter seu resultado registrado em `STATE.md`.
+5. Ser commitada com `STATE.md` no mesmo commit atômico.
+6. Prosseguir automaticamente para a próxima microação da ação ativa; se esta
+   foi a última, seguir para a conclusão da ação.
+
+Formato de commit:
+
+```text
+<componente>: <resumo imperativo em inglês>
+```
+
+Exemplos:
+
+```text
+docs: initialize Epiphyllum Neo governance
+cpu: decode the ARM Thumb instruction set
+gpu: translate PICA200 fixed-function lighting
+```
+
+Não inclua alterações não relacionadas na mesma microação.
+
+### Conclusão de uma ação
+
+1. Execute a validação completa prevista para a ação.
+2. Marque a ação como concluída no `TODO.md`.
+3. Atualize `STATE.md` com o resultado e as pendências.
+4. Commit e pare para confirmação do desenvolvedor.
+5. Após a confirmação, reescreva `.local_todo.md` para a próxima ação.
+
+### Conclusão de uma fase
+
+1. Confirme que todas as ações da fase estão concluídas.
+2. Execute as validações de fechamento da fase.
+3. Confirme o remote/upstream configurado. **Enquanto não houver remote, o
+   push é substituído por um registro local em `STATE.md`**; o push só passa a
+   ser permitido depois que o desenvolvedor configurar o remote.
+4. Faça `push` do branch atual para o upstream configurado, sem `--force`.
+5. Registre o resultado em `STATE.md`, incluindo a fase concluída.
+6. Pare para confirmação antes de iniciar a próxima fase.
+
+## 4. Decisões de arquitetura que são do charter
+
+Estas decisões são do desenvolvedor e ficam registradas em `STATE.md`; nenhuma
+delas pode ser "decidida" pelo assistente sozinho:
+
+- **Proveniência:** clean-room (sem ler código do emulador C++/Citra/Azahar,
+  apenas documentação, pesquisa publicada e testes) versus port diretamente do
+  código existente.
+- **Licença:** consequência direta da proveniência. Clean-room permite licença
+  própria (por exemplo MIT/Apache-2.0); port de código GPL mantém a derivação
+  GPL. A escolha precisa ser explícita antes da primeira linha de emulação.
+- **Escopo:** 3DS apenas, sem estender para outros consoles no Neo.
+- **Backends gráficos e frontend:** definidos nas ações de fundação.
+
+Enquanto essas decisões não estiverem fechadas, o trabalho permitido é
+governança, documentação, arquitetura e ferramental de teste — nunca código de
+emulação.
+
+## 5. Regras técnicas permanentes
+
+- Rust estável, edição definida no workspace; `rustfmt` e `clippy -D warnings`
+  limpos antes de qualquer commit.
+- Prefira tipos explícitos, `Result` sobre `panic`, recursos RAII e don't
+  allocate por frame no caminho quente.
+- Testes unitários por módulo e testes de integração por vertical slice; use
+  vetores de teste conhecidos quando existirem (ARM, tradução de shader).
+- **Teste diferencial é obrigatório** onde houver oráculo disponível: o
+  binário do Epiphyllum C++ é o oráculo de referência para comparar frames,
+  comandos e saída de áudio nas mesmas ROMs e na mesma entrada.
+- **Ledger de compatibilidade por título** desde o primeiro jogo executável:
+  cada jogo, cada quirk, cada workaround fica registrado em
+  `docs/compatibility.md`, sem depender de memória de conversa.
+- Não comite artefatos de build, caches, dumps de memória, saves, ROMs ou dados
+  de usuário.
+- A máquina de referência é a mesma do projeto C++ (7,4 GiB de RAM): builds
+  fracionados (`CARGO_BUILD_JOBS=2`, `nice`), sem trabalho pesado em paralelo.
+
+## 6. Cutover e convivência com o C++
+
+- O objetivo final é substituir a codebase atual. Isso exige um **contrato de
+  migração** definido cedo, não no fim: chaves de configuração, ajustes por
+  jogo, cache de shaders, save states, caminhos de dados (`EMU_DATA_DIR`),
+  `applicationId` Android e identidade de distribuição.
+- Enquanto o Neo não alcançar paridade nos títulos-alvo, os dois produtos
+  coexistem; nenhum anúncio de "substituição" é feito antes da paridade
+  medida.
+- Preservar atribuição e proveniência de pesquisa de terceiros usada no
+  desenvolvimento (documentação de hardware, papers, projetos de referência),
+  mesmo em clean-room.
+
+## 7. Definição de pronto
+
+Uma microação está pronta quando:
+
+1. O resultado solicitado está implementado ou documentado.
+2. As validações relevantes foram executadas e registradas.
+3. `STATE.md` reflete o estado real e o próximo ponto de parada.
+4. O commit contém somente as alterações da microação.
+
+Uma ação está pronta quando todas as suas microações foram concluídas, a
+validação da ação passou e o checkbox correspondente foi marcado no `TODO.md`.
+
+Uma fase está pronta quando todas as ações foram concluídas, as validações de
+fechamento passaram, o push (ou o registro local, sem remote) foi feito e
+`STATE.md` registra o resultado.

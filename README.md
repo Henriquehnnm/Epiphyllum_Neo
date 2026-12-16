@@ -1,0 +1,30 @@
+# Epiphyllum Neo
+
+**Epiphyllum Neo** é o rewrite moderno em Rust do emulador Epiphyllum
+(Emulador de Nintendo 3DS), mantido em paralelo — o Epiphyllum em C++ continua
+como produto de distribuição e não é abandonado.
+
+O Neo roda no próprio ritmo, "devagar e sempre", com um objetivo de longo
+prazo: um dia funcionar o suficiente para substituir a codebase atual, com
+migração de dados documentada.
+
+## Estado
+
+Governança inicializada em 2026-12-16 (fase `N0`). Nenhum código ainda: as
+decisões de proveniência e licença (`N0.A2`) precisam ser fechadas antes da
+primeira linha de emulação.
+
+## Documentos de governança
+
+- [`AGENTS.md`](AGENTS.md) — regras permanentes, workflow e restrições.
+- [`TODO.md`](TODO.md) — roadmap em fases e ações (`N0`–`N9`).
+- [`STATE.md`](STATE.md) — estado real, decisões e ponto de parada.
+- [`.local_todo.md`](.local_todo.md) — microações da ação ativa.
+
+## Relação com o Epiphyllum C++
+
+- Repositório C++: `~/Projetos/C++/Epiphyllum`.
+- O binário do C++ é o **oráculo de teste diferencial** do Neo: mesmas ROMs,
+  mesma entrada, comparação de frames e saída de áudio.
+- O Neo não bloqueia nenhuma entrega do C++, e nenhuma entrega do C++ depende
+  do Neo.
