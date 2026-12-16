@@ -8,10 +8,11 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
 - Ação: N0.A3 — Definir a arquitetura-alvo e a vertical slice
-- Microação: N0.A3.M5 — Desenhar apresentação, interposer e frame generation
-- Ponto de parada: `N0.A3.M4` concluída e commitada; `N0.A3.M5` em execução. O
-  mapa de crates e as regras de dependência estão definidos, sem criar crates
-  vazios.
+- Microação: N0.A3.M6 — Definir vertical slice, teste diferencial e
+  observabilidade
+- Ponto de parada: `N0.A3.M5` concluída e commitada; `N0.A3.M6` em execução. A
+  apresentação, as filas explícitas, o interposer, a captura e os fallbacks de
+  frame generation estão definidos em `docs/presentation.md`.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -203,7 +204,8 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | N0.A3.M1 | Ação aberta; escopo arquitetural e decisões obrigatórias registradas | `71021e2` |
 | N0.A3.M2 | Pesquisa de stack registrada em `docs/architecture_research.md`; `wgpu` avaliado como insuficiente para o controle de swapchain exigido pelo interposer | `8ecec97` |
 | N0.A3.M3 | Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`, `cpal`; frontends desacoplados para mobile e libretro | `5f24022` |
-| N0.A3.M4 | Mapa de crates alvo e regras de dependência registrados em `docs/architecture.md`; nenhum crate criado | neste commit |
+| N0.A3.M4 | Mapa de crates alvo e regras de dependência registrados em `docs/architecture.md`; nenhum crate criado | `b381a7f` |
+| N0.A3.M5 | Apresentação, filas explícitas, interposer AMD FSR, captura, fallback e métricas definidos em `docs/presentation.md` | neste commit |
 
 ## Pendências e riscos
 
