@@ -127,4 +127,3 @@ Direct consequences for Neo architecture (deeply coupled):
 - `FfxSwapchainReplacementFunctions` and
   `ffx_api_framegeneration_vk.h` (replacement pointers):
   https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/main/Kits/FidelityFX/framegeneration/include/vk/ffx_api_framegeneration_vk.h
-</content>

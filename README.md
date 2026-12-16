@@ -66,4 +66,3 @@ The detailed provenance, contribution, AMD FSR and redistribution policy is in
 
 Repository files are written in international English. Chat output is always in
 Brazilian Portuguese.
-</content>

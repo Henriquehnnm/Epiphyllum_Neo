@@ -257,4 +257,3 @@ The research reinforces the following principles:
 - [wgpu issue #2869 — presentation](https://github.com/gfx-rs/wgpu/issues/2869)
 - [AMD FSR — frame generation through swapchain](https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-swap-chain/)
 - [Previous frame generation research](fsr3_frame_generation.md)
-</content>

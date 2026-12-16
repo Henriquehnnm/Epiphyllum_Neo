@@ -243,4 +243,3 @@ Rules:
 - [`fsr3_license_audit.md`](fsr3_license_audit.md)
 - [AMD FSR — Frame Generation Swapchain](https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-swap-chain/)
 - [AMD FSR — Vulkan replacement functions](https://gpuopen.com/manuals/fsr_sdk/reference_documentation/structs/ffx_swapchain_replacement_functions/)
-</content>

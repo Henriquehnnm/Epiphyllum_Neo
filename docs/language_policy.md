@@ -48,4 +48,3 @@ continues. The action covers documents and future files, not the Git history.
 Before closing `N0.A4`, the repository is checked for common Portuguese
 markers in tracked files. The check is advisory: it must confirm that no
 author-facing prose remains in Portuguese.
-</content>

@@ -137,4 +137,3 @@ the Neo license.
 - [AMD FSR API — introduction](https://gpuopen.com/manuals/fsr_sdk/getting-started/ffx-api/)
 - [AMD FSR SDK — license](https://gpuopen.com/manuals/fsr_sdk/license/)
 - [Previous frame generation research](fsr3_frame_generation.md)
-</content>

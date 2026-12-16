@@ -115,4 +115,3 @@ sources and writing its own presentation layer over the public API.
 This document does not replace legal advice. It records the engineering
 decision and known technical restrictions so redistribution does not happen
 without information.
-</content>

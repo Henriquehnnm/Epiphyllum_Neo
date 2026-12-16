@@ -124,4 +124,3 @@ Discontinuation happens in phases:
 - [`fsr3_license_audit.md`](fsr3_license_audit.md)
 - Public Legacy documentation about distribution identity and migration.
 - [`../TODO.md`](../TODO.md)
-</content>

@@ -196,4 +196,3 @@ At the end of `N1`, the harness must be ready to:
 - [`presentation.md`](presentation.md)
 - [`../STATE.md`](../STATE.md)
 - [`licenses.md`](licenses.md)
-</content>

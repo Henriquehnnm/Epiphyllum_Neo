@@ -291,4 +291,3 @@ the result.
 - Proper nouns, third-party names, license texts and hardware names remain
   unchanged.
 - Details and exceptions: [`docs/language_policy.md`](docs/language_policy.md).
-</content>

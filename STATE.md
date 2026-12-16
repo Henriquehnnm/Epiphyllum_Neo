@@ -12,12 +12,11 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 ## Current position
 
-- Phase: N0 — Governance, charter and target architecture
-- Action: N0.A4 — Migrate repository documentation to English
-- Microaction: N0.A4.M5 — Validate the migration and close the action
-- Stop point: `N0.A4` concluded; phase `N0` is closed and pushed to
-  `origin/master` without `--force`. `N1.A1` may resume after explicit
-  confirmation.
+- Phase: N1 — Technical foundation and tooling
+- Action: N1.A1 — Cargo workspace and reproducible build
+- Microaction: N1.A1.M2 — Define the workspace, toolchain and central lints
+- Stop point: `N1.A1.R` concluded and committed; `N1.A1.M2` in progress.
+  Migration artifacts were removed before workspace validation.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -29,8 +28,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: none after `N0.A4`; phase `N0` is closed and pushed to
-  `origin/master`.
+- Active action: `N1.A1` — Cargo workspace and reproducible build.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -256,6 +254,7 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 | Action | Microaction | Result | Commit |
 |---|---|---|---|
 | N1.A1 | M1 | Action opened; workspace scope and build restrictions recorded | `472da4f` |
+| N1.A1 | R | Invalid migration artifacts removed from repository documents | this commit |
 
 ## N0.A4 history
 
@@ -291,7 +290,6 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
 ## Exact stop point
 
-`N0.A4` is concluded. All repository prose is in international English and phase
-`N0` is closed and pushed to `origin/master`. `N1.A1` may resume after explicit
-developer confirmation.
-</content>
+`N0.A4` and phase `N0` are concluded and pushed to `origin/master`. The active
+action is `N1.A1`. The current microaction is `N1.A1.M2`: define the Rust
+workspace, pinned toolchain and central lints.

@@ -247,4 +247,3 @@ crate enters when the corresponding action runs.
 - [`licenses.md`](licenses.md)
 - [`fsr3_frame_generation.md`](fsr3_frame_generation.md)
 - [`fsr3_license_audit.md`](fsr3_license_audit.md)
-</content>
