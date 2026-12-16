@@ -36,7 +36,7 @@ com entregas próprias:
 **Objetivo:** estabelecer o workflow do Neo, fechar as decisões de proveniência
 e licença e desenhar a vertical slice que define o que "substituir" significa.
 
-**Estado da fase:** concluída localmente sem push, por ausência de remote.
+**Estado da fase:** reopened for `N0.A4`.
 
 - [x] **N0.A1 — Inicializar a governança do Neo**
   - Criar `AGENTS.md`, `TODO.md`, `.local_todo.md` e `STATE.md`.
@@ -65,6 +65,12 @@ e licença e desenhar a vertical slice que define o que "substituir" significa.
     `cpal`; frontends desacoplados para mobile futuro e libretro.
   - Documentos: `docs/architecture.md`, `docs/presentation.md`,
     `docs/testing.md` e `docs/migration.md`.
+
+- [ ] **N0.A4 — Migrate repository documentation to English**
+  - Adopt international English for all future repository files.
+  - Translate governance, state records and technical documentation.
+  - Record the migration in `docs/language_policy.md`.
+  - Require explicit developer confirmation before resuming `N1.A1`.
 
 ## N1 — Fundação técnica e ferramental
 

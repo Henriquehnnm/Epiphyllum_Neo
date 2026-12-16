@@ -1,19 +1,26 @@
-# STATE.md — Estado atual (Epiphyllum Neo)
+# STATE.md — Current state (Epiphyllum Neo)
 
-Este arquivo registra o estado real do Neo, as decisões tomadas, as validações
-executadas e o ponto exato de retomada. Ele não substitui o roadmap em
-`TODO.md` nem as regras em `AGENTS.md`.
+This file records the actual state, decisions, validations and exact resume
+point. It does not replace the roadmap in `TODO.md` nor the rules in
+`AGENTS.md`.
 
-## Posição atual
+## 2026-12-16 — Repository language rule
 
-- Fase: N1 — Fundação técnica e ferramental
-- Ação: N1.A1 — Cargo workspace e build reproduzível
-- Microação: N1.A1.M2 — Definir workspace, toolchain e lints centrais
-- Ponto de parada: `N1.A1.M1` concluída e commitada; `N1.A1.M2` em execução. A
-  fase `N0` está fechada localmente; o workspace Rust começará agora.
-- Branch: `master` (local; **sem remote configurado**)
-- Situação: repositório criado em 2026-12-16, governança inicializada e
-  coerente, proveniência fechada em clean-room, nenhum código ainda.
+- All repository files must be written in international English.
+- Chat output remains in Brazilian Portuguese.
+- `N0.A4` is active; the historical Portuguese prose below is being migrated
+  in this action and will be fully replaced before its closure.
+
+## Current position
+
+- Phase: N0 — Governance, charter and target architecture
+- Action: N0.A4 — Migrate repository documentation to English
+- Microaction: N0.A4.M2 — Migrate the governance documents
+- Stop point: `N0.A4.M1` concluded and committed; `N0.A4.M2` in progress.
+  Governance migration must finish before resuming `N1.A1`.
+- Branch: `master`, upstream `origin/master`
+  (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
+- Remote: configured on 2026-12-16; current history pushed without `--force`.
 
 ## Progresso
 
