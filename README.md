@@ -10,9 +10,20 @@ migration.
 
 ## Status
 
-Governance initialized on 2026-12-16 (phase `N0`). No code yet: provenance is
-closed to clean-room, the license is closed to `MIT OR Apache-2.0`, and the
-target architecture is defined. Executable implementation starts in `N1`.
+Governance and target architecture are closed. Provenance is closed to
+clean-room and the license is closed to `MIT OR Apache-2.0`. The Rust workspace
+foundation is in progress in `N1`.
+
+## Build and validation
+
+- [`docs/build.md`](docs/build.md) — local commands, toolchain and CI rules.
+
+```bash
+cargo fmt --all --check
+CARGO_BUILD_JOBS=2 nice cargo clippy --workspace --all-targets --all-features -- -D warnings
+CARGO_BUILD_JOBS=2 nice cargo test --workspace
+CARGO_BUILD_JOBS=2 nice cargo build --workspace --locked --offline
+```
 
 ## Governance documents
 

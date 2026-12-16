@@ -79,7 +79,10 @@ decisions, and design the vertical slice that defines what "replace" means.
 **Objective:** Rust workspace, build, lint, CI, observability and the
 differential test harness against C++.
 
-- [ ] **N1.A1 — Cargo workspace and reproducible build**
+- [x] **N1.A1 — Cargo workspace and reproducible build**
+  - Root workspace manifest, pinned Rust toolchain and central lints.
+  - First `neo-core` crate with shared error, result and frame types.
+  - CI and local validation set defined in `docs/build.md`.
 - [ ] **N1.A2 — Observability: logging, metrics and differential harness**
 - [ ] **N1.A3 — Minimal CLI and initial test target**
 - [ ] **N1.A4 — Prepare the AMD FSR frame generation SDK for Linux and Android**

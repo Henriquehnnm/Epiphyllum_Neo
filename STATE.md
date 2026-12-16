@@ -13,10 +13,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 ## Current position
 
 - Phase: N1 — Technical foundation and tooling
-- Action: N1.A1 — Cargo workspace and reproducible build
+- Action: none after `N1.A1`
 - Microaction: N1.A1.M4 — Add CI, build documentation and close the action
-- Stop point: `N1.A1.M3` concluded and committed; `N1.A1.M4` in progress.
-  The first `neo-core` crate, its initial shared types and tests are validated.
+- Stop point: `N1.A1.M4` concluded and committed locally. The action is ready
+  to be pushed to `origin/master`; the next action is `N1.A2`.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -28,7 +28,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: `N1.A1` — Cargo workspace and reproducible build.
+- Active action: none after `N1.A1`; phase `N1` remains open for `N1.A2`.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -256,7 +256,8 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 | N1.A1 | M1 | Action opened; workspace scope and build restrictions recorded | `472da4f` |
 | N1.A1 | R | Invalid migration artifacts removed from repository documents | `51519bb` |
 | N1.A1 | M2 | Root workspace manifest, pinned toolchain, central lints, formatting and `.gitignore` created | `a2699ab` |
-| N1.A1 | M3 | First `neo-core` crate created with shared error, result and frame types; five unit tests pass and all quality gates pass | this commit |
+| N1.A1 | M3 | First `neo-core` crate created with shared error, result and frame types; five unit tests pass and all quality gates pass | `b2c0b03` |
+| N1.A1 | M4 | CI, build documentation and complete validation added; formatting, Clippy warnings, tests and locked offline build pass | this commit |
 
 ## N0.A4 history
 
@@ -292,6 +293,5 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
 ## Exact stop point
 
-`N0.A4` and phase `N0` are concluded and pushed to `origin/master`. The active
-action is `N1.A1`. The current microaction is `N1.A1.M2`: define the Rust
-workspace, pinned toolchain and central lints.
+`N1.A1` is concluded and committed locally. The active action is none; the next
+action is `N1.A2` — observability: logging, metrics and differential harness.
