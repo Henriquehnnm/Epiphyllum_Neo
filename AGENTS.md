@@ -148,7 +148,7 @@ A pesquisa no Legacy é de **conhecimento**, nunca de transcrição:
 - o resultado prático do fluxo é uma **especificação própria em Rust**, não um
   espelho do código C++.
 
-## 6. Decisões de arquitetura que são do charter
+## 5. Decisões de arquitetura que são do charter
 
 Estas decisões são do desenvolvedor e ficam registradas em `STATE.md`; nenhuma
 delas pode ser "decidida" pelo assistente sozinho:
