@@ -37,7 +37,7 @@ deliverables:
 **Objective:** establish the Neo workflow, close provenance and license
 decisions, and design the vertical slice that defines what "replace" means.
 
-**Phase status:** open for `N0.A4`.
+**Phase status:** closed after `N0.A4`.
 
 - [x] **N0.A1 — Initialize Neo governance**
   - Create `AGENTS.md`, `TODO.md`, `.local_todo.md` and `STATE.md`.
@@ -66,11 +66,13 @@ decisions, and design the vertical slice that defines what "replace" means.
   - Documents: `docs/architecture.md`, `docs/presentation.md`,
     `docs/testing.md` and `docs/migration.md`.
 
-- [ ] **N0.A4 — Migrate repository documentation to English**
+- [x] **N0.A4 — Migrate repository documentation to English**
   - Adopt international English for all future repository files.
   - Translate governance, state records and technical documentation.
   - Record the migration in `docs/language_policy.md`.
   - Require explicit developer confirmation before resuming `N1.A1`.
+  - Validation: Portuguese prose markers absent; `docs/compatibility.md`
+    recorded as a future `N7.A1` artifact.
 
 ## N1 — Technical foundation and tooling
 

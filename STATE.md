@@ -15,11 +15,11 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Phase: N0 — Governance, charter and target architecture
 - Action: N0.A4 — Migrate repository documentation to English
 - Microaction: N0.A4.M5 — Validate the migration and close the action
-- Stop point: `N0.A4.M4` concluded and committed; `N0.A4.M5` in progress.
-  Governance, state and technical documentation are in international English.
+- Stop point: `N0.A4` concluded; phase `N0` is closed locally. The configured
+  push to `origin/master` is required before resuming `N1.A1`.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
-- Remote: configured on 2026-12-16; current history pushed without `--force`.
+- Remote: configured on 2026-12-16.
 
 ## Progress
 
@@ -28,7 +28,8 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: `N0.A4` — repository documentation migration to English.
+- Active action: none after `N0.A4`; phase `N0` is closed locally and pending
+  push to `origin/master`.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -262,7 +263,14 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 | N0.A4.M1 | Action opened; language policy recorded in `docs/language_policy.md`; `TODO.md` and state updated | `21cf435` |
 | N0.A4.M2 | Governance documents migrated to international English: `AGENTS.md`, `README.md` and `TODO.md` | `2eb5885` |
 | N0.A4.M3 | State record migrated to international English | `20c3760` |
-| N0.A4.M4 | Technical documentation migrated to international English: architecture, presentation, testing, migration, licenses and FSR research/audit | this commit |
+| N0.A4.M4 | Technical documentation migrated to international English: architecture, presentation, testing, migration, licenses and FSR research/audit | `e9c74c1` |
+| N0.A4.M5 | Final validation and action conclusion: Portuguese prose markers absent; `docs/compatibility.md` recorded as a future `N7.A1` artifact; `N0` closed locally | this commit |
+
+## N0 closure update
+
+| Step | Result | Commit |
+|---|---|---|
+| N0 closure with remote | `N0.A4` concluded; phase `N0` closed locally; push to `origin/master` pending in the next commit | this commit |
 
 ## Pending items and risks
 
@@ -282,8 +290,7 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
 ## Exact stop point
 
-`N0.A4` is active. The state record is being migrated to international English.
-The next steps are `N0.A4.M4` — migrate the technical documentation — and
-`N0.A4.M5` — validate the migration and close the action. After that, `N1.A1`
-may resume.
+`N0.A4` is concluded. All repository prose is in international English and phase
+`N0` is closed locally. The configured push to `origin/master` must be recorded
+before resuming `N1.A1`.
 </content>
