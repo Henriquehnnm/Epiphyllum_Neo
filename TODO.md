@@ -36,7 +36,7 @@ com entregas próprias:
 **Objetivo:** estabelecer o workflow do Neo, fechar as decisões de proveniência
 e licença e desenhar a vertical slice que define o que "substituir" significa.
 
-**Estado da fase:** ações `N0.A1`–`N0.A3` concluídas; fechamento pendente.
+**Estado da fase:** concluída localmente sem push, por ausência de remote.
 
 - [x] **N0.A1 — Inicializar a governança do Neo**
   - Criar `AGENTS.md`, `TODO.md`, `.local_todo.md` e `STATE.md`.

@@ -6,13 +6,12 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 
 ## Posição atual
 
-- Fase: N0 — Governança, charter e arquitetura-alvo
-- Ação: N0.A3 — Definir a arquitetura-alvo e a vertical slice
-- Microação: N0.A3.M8 — Validar e concluir a ação
-- Ponto de parada: `N0.A3.M8` concluída e commitada. A arquitetura-alvo do Neo
-  está fechada: stack, crates, apresentação, vertical slice, testes e migração.
-  A fase `N0` tem todas as ações concluídas e aguarda confirmação do
-  desenvolvedor para fechamento e início da `N1`.
+- Fase: N0 — Governança, charter e arquitetura-alvo (em fechamento)
+- Ação: fechamento da fase `N0`, autorizado pelo desenvolvedor
+- Microação: N0.CLOSE — Validar e fechar a fase
+- Ponto de parada: `N0.CLOSE` em execução. Após o commit, a fase `N0` fica
+  concluída localmente, sem push, e a próxima fase será `N1` — fundação técnica
+  e ferramental.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -31,6 +30,8 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 - Arquitetura fechada: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash` e
   `cpal`; frontends desacoplados para mobile e libretro.
 - Nenhum commit de código: a fundação Rust começa na `N1`.
+- Fechamento da `N0`: validado localmente; push substituído por registro
+  enquanto não houver remote.
 
 ## Ambiente
 
@@ -241,7 +242,7 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 
 ## Ponto exato de parada
 
-A `N0.A1`, `N0.A2` e `N0.A3` estão concluídas. A arquitetura-alvo está
-fechada e registrada em `docs/architecture.md`. A fase `N0` está pronta para
-fechamento; sem remote, o fechamento será substituído por registro local. A
-próxima fase é `N1` — fundação técnica e ferramental.
+A fase `N0` está fechada localmente. `N0.A1`, `N0.A2` e `N0.A3` foram validadas
+sem push porque não há remote configurado; esse fechamento vale como registro
+local exigido por `AGENTS.md`. A próxima fase é `N1` — fundação técnica e
+ferramental.
