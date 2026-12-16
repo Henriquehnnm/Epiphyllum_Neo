@@ -14,9 +14,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N1 — Technical foundation and tooling
 - Action: N1.A2 — Observability: logging, metrics and differential harness
-- Microaction: N1.A2.M1 — Open the action and fix observability scope
-- Stop point: `N1.A2.M1` in progress. The telemetry and differential harness
-  crates are the first new foundations of this action.
+- Microaction: N1.A2.M2 — Create the telemetry crate
+- Stop point: paused by the developer on 2026-12-16, during `N1.A2.M2`.
+  Partial telemetry work is preserved in local stash
+  `N1.A2.M2 partial neo-telemetry`; `neo-core` tests pass at HEAD `ce184f9`.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -29,7 +30,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
 - Active action: `N1.A2` — observability: logging, metrics and differential
-  harness.
+  harness; paused at the end of 2026-12-16 during `N1.A2.M2`.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -264,7 +265,8 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
 | Microaction | Result | Commit |
 |---|---|---|
-| N1.A2.M1 | Action opened; telemetry and differential harness scope recorded | this commit |
+| N1.A2.M1 | Action opened; telemetry and differential harness scope recorded | `ce184f9` |
+| N1.A2.M2 | Paused by the developer on 2026-12-16; partial `neo-telemetry` foundation preserved in local stash `N1.A2.M2 partial neo-telemetry` | this commit |
 
 ## N0.A4 history
 
@@ -300,5 +302,7 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
 ## Exact stop point
 
-`N1.A1` is concluded and pushed. The active action is `N1.A2`. The current
-microaction is `N1.A2.M2`: create the telemetry crate.
+`N1.A2` is active and paused at the end of 2026-12-16 during `N1.A2.M2`. The
+partial telemetry work is preserved in local stash
+`N1.A2.M2 partial neo-telemetry`. Tomorrow, restore that stash, finish
+`metrics.rs` and `recorder.rs`, then run the complete validation set.
