@@ -7,12 +7,13 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 ## Posição atual
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
-- Ação: N0.A1 — Inicializar a governança do Neo (concluída nesta sessão,
-  aguardando confirmação do desenvolvedor)
-- Microação: N0.A1.M3 — Validar a coerência da governança
-- Ponto de parada: `N0.A1` concluída e commitada. A próxima ação é `N0.A2`
-  (licença do Neo), que exige decisão explícita do desenvolvedor; a `N0.A3`
-  (arquitetura e vertical slice) vem depois, também nesta fase.
+- Ação: N0.A1 — Inicializar a governança do Neo (correção documental autorizada
+  pelo desenvolvedor)
+- Microação: N0.A1.M4 — Saneamento dos registros da governança (concluída)
+- Ponto de parada: `N0.A1.M4` concluída e pronta para commit atômico. `N0.A1`
+  permanece concluída, aguardando confirmação do desenvolvedor. A próxima ação
+  é `N0.A2` (licença do Neo), que exige decisão explícita do desenvolvedor; a
+  `N0.A3` (arquitetura e vertical slice) vem depois, também nesta fase.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -24,7 +25,9 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
   `STATE.md`, `.local_todo.md`), adaptada a um projeto greenfield em Rust.
 - Proveniência decidida: **clean-room**; teste diferencial por execução do
   binário C++.
-- Ação ativa: nenhuma — `N0.A1` concluída, aguardando confirmação.
+- Ação ativa: `N0.A1.M4` — saneamento documental autorizado em 2026-12-16.
+- A `N0.A2` não foi iniciada: a licença `Dual MIT OR Apache-2.0` está
+  registrada apenas como intenção do desenvolvedor.
 - Nenhum commit de código: a licença (`N0.A2`) ainda não foi escolhida.
 
 ## Ambiente
@@ -128,6 +131,11 @@ fechado. Enquanto a licença não for escolhida, o trabalho permitido continua
 sendo governança, documentação, arquitetura e ferramental de teste — nunca
 código de emulação publicável.
 
+Em 2026-12-16, ao planejar o início do Neo, o desenvolvedor indicou
+**`Dual MIT OR Apache-2.0`** como licença desejada, mas **não autorizou** a
+abertura da `N0.A2`. A escolha fica registrada como intenção; a ação legal,
+auditoria e criação dos arquivos de licença permanecem pendentes.
+
 ### 2026-12-16 — Legacy como base absoluta e fluxo de dúvida
 
 Decisão do desenvolvedor, aplicada como emenda à `N0.A1` (governança). O
@@ -155,7 +163,8 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | N0.A1.M2 | Charter apresentado; proveniência decidida em clean-room; licença mantida em aberto para a `N0.A2` | `f55debb` |
 | N0.A1.M3 | Coerência `AGENTS.md` ↔ `TODO.md` ↔ `STATE.md` ↔ `.local_todo.md` verificada | `f55debb` |
 | N0.A1 (emenda 1) | Legacy definido como base filosófica e técnica absoluta; fluxo de dúvida Legacy → Web → desenvolvedor | `860ae04` |
-| N0.A1 (emenda 2) | Vulkan e frame generation (linha FSR 3) definidos como requisitos permanentes; pesquisa web registrada em `docs/fsr3_frame_generation.md`; roadmap ajustado | pendente |
+| N0.A1 (emenda 2) | Vulkan e frame generation (linha FSR 3) definidos como requisitos permanentes; pesquisa web registrada em `docs/fsr3_frame_generation.md`; roadmap ajustado | `0bd8021` |
+| N0.A1.M4 | Registros corrigidos: commit da emenda 2, status do README e intenção de licença para `N0.A2` | neste commit |
 
 ### Validação da N0.A1
 
@@ -166,6 +175,9 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 - Regra de push condicionada ao remote, e o registro local de fechamento
   aceito enquanto não há remote.
 - Nenhum código criado, coerente com o charter ainda incompleto (licença).
+- `N0.A1.M4`: `git diff --check` limpo; apenas `.local_todo.md`, `README.md` e
+  `STATE.md` alterados; `N0.A2` não iniciada; a licença `Dual MIT OR
+  Apache-2.0` permanece apenas como intenção registrada.
 
 ## Pendências e riscos
 

@@ -10,9 +10,9 @@ migração de dados documentada.
 
 ## Estado
 
-Governança inicializada em 2026-12-16 (fase `N0`). Nenhum código ainda: as
-decisões de proveniência e licença (`N0.A2`) precisam ser fechadas antes da
-primeira linha de emulação.
+Governança inicializada em 2026-12-16 (fase `N0`). Nenhum código ainda: a
+proveniência está fechada em clean-room, mas a licença (`N0.A2`) e a
+arquitetura (`N0.A3`) continuam pendentes antes da primeira linha de emulação.
 
 ## Documentos de governança
 
