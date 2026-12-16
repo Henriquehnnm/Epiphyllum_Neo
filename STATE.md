@@ -78,13 +78,33 @@ fechado. Enquanto a licença não for escolhida, o trabalho permitido continua
 sendo governança, documentação, arquitetura e ferramental de teste — nunca
 código de emulação publicável.
 
+### 2026-12-16 — Legacy como base absoluta e fluxo de dúvida
+
+Decisão do desenvolvedor, aplicada como emenda à `N0.A1` (governança). O
+repositório Legacy (Epiphyllum C++, `~/Projetos/C++/Epiphyllum`) é a base
+filosófica e técnica **absoluta** do Neo. Em qualquer dúvida, o fluxo
+obrigatório é, nesta ordem:
+
+1. pesquisar no repositório Legacy (`STATE.md`, `TODO.md`, `docs/`, testes,
+   chaves de configuração, histórico de commits);
+2. pesquisar na Web (documentação pública, pesquisa publicada, projetos de
+   referência);
+3. perguntar ao desenvolvedor.
+
+A emenda convive com o clean-room porque a pesquisa no Legacy é de
+**conhecimento**: ler documentação, decisões, testes, especificações e
+comportamento observado é permitido e obrigatório; transcrever código-fonte
+continua proibido. Dúvida que só se resolva lendo código-fonte vai direto para
+a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
+
 ## Histórico da ação N0.A1
 
 | Microação | Resultado | Commit |
 |---|---|---|
 | N0.A1.M1 | Estrutura de governança criada e repositório inicializado | `9b6aeb9` |
-| N0.A1.M2 | Charter apresentado; proveniência decidida em clean-room; licença mantida em aberto para a `N0.A2` | pendente |
-| N0.A1.M3 | Coerência `AGENTS.md` ↔ `TODO.md` ↔ `STATE.md` ↔ `.local_todo.md` verificada | pendente |
+| N0.A1.M2 | Charter apresentado; proveniência decidida em clean-room; licença mantida em aberto para a `N0.A2` | `f55debb` |
+| N0.A1.M3 | Coerência `AGENTS.md` ↔ `TODO.md` ↔ `STATE.md` ↔ `.local_todo.md` verificada | `f55debb` |
+| N0.A1 (emenda) | Legacy definido como base filosófica e técnica absoluta; fluxo de dúvida Legacy → Web → desenvolvedor registrado em `AGENTS.md` §4, `README.md` e `STATE.md` | pendente |
 
 ### Validação da N0.A1
 

@@ -23,7 +23,11 @@ primeira linha de emulação.
 
 ## Relação com o Epiphyllum C++
 
-- Repositório C++: `~/Projetos/C++/Epiphyllum`.
+- Repositório C++: `~/Projetos/C++/Epiphyllum` — o **repositório Legacy**, base
+  filosófica e técnica absoluta do Neo. Em qualquer dúvida, o fluxo é:
+  pesquisar no Legacy → pesquisar na Web → perguntar ao desenvolvedor
+  (detalhes em `AGENTS.md` §4; a leitura é de conhecimento, nunca de
+  transcrição de código).
 - O binário do C++ é o **oráculo de teste diferencial** do Neo: mesmas ROMs,
   mesma entrada, comparação de frames e saída de áudio.
 - O Neo não bloqueia nenhuma entrega do C++, e nenhuma entrega do C++ depende
