@@ -15,8 +15,8 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Phase: N1 — Technical foundation and tooling
 - Action: none after `N1.A1`
 - Microaction: N1.A1.M4 — Add CI, build documentation and close the action
-- Stop point: `N1.A1.M4` concluded and committed locally. The action is ready
-  to be pushed to `origin/master`; the next action is `N1.A2`.
+- Stop point: `N1.A1.M4` concluded, committed and pushed to `origin/master`
+  without `--force`. The next action is `N1.A2`.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -257,7 +257,7 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 | N1.A1 | R | Invalid migration artifacts removed from repository documents | `51519bb` |
 | N1.A1 | M2 | Root workspace manifest, pinned toolchain, central lints, formatting and `.gitignore` created | `a2699ab` |
 | N1.A1 | M3 | First `neo-core` crate created with shared error, result and frame types; five unit tests pass and all quality gates pass | `b2c0b03` |
-| N1.A1 | M4 | CI, build documentation and complete validation added; formatting, Clippy warnings, tests and locked offline build pass | this commit |
+| N1.A1 | M4 | CI, build documentation and complete validation added; formatting, Clippy warnings, tests and locked offline build pass | `51ff54e` |
 
 ## N0.A4 history
 
@@ -293,5 +293,6 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
 ## Exact stop point
 
-`N1.A1` is concluded and committed locally. The active action is none; the next
-action is `N1.A2` — observability: logging, metrics and differential harness.
+`N1.A1` is concluded, committed and pushed to `origin/master`. The active action
+is none; the next action is `N1.A2` — observability: logging, metrics and
+differential harness.
