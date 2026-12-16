@@ -167,14 +167,61 @@ O áudio do host precisa:
 - manter bufferização fora do caminho quente;
 - separar DSP do 3DS do transporte do host.
 
-## 6. Regras de dependência
+## 6. Mapa de crates alvo
 
-1. O núcleo pode depender de utilitários puros, mas nunca de host.
-2. A apresentação pode depender de `ash` ou `glutin`, mas o núcleo não.
-3. A GUI depende de `egui`, `egui-winit` e da malha de apresentação.
-4. Cada frontend pode depender do núcleo e da fachada de host.
-5. Nenhuma dependência gráfica entra no núcleo.
-6. Nenhuma dependência de UI entra no núcleo.
+Nenhum crate vazio deve ser criado antecipadamente. O mapa abaixo é alvo;
+cada crate entra quando a ação correspondente for executada.
+
+### 6.1 Núcleo e utilitários
+
+| Crate alvo | Responsabilidade | Pode depender de |
+|---|---|---|
+| `neo-core` | tipos, erros, traits e invariantes básicas | nada de emulação ou host |
+| `neo-config` | configuração global, por jogo, migração e defaults | `neo-core` |
+| `neo-input` | entrada determinística e mapeamento de dispositivos | `neo-core` |
+| `neo-telemetry` | logs, eventos, métricas e esquema de amostras | `neo-core` |
+| `neo-loader` | NCCH/CCI/ELF, title IDs e regiões | `neo-core` |
+| `neo-memory` | mapa de memória guest, MMU/MPU e barramentos | `neo-core` |
+| `neo-cpu-arm11` | ARM/Thumb, exceções, CP15 e periféricos essenciais | `neo-core`, `neo-memory` |
+| `neo-gpu` | processamento de command lists PICA200 e contratos de renderer | `neo-core` |
+| `neo-dsp` | DSP, áudio guest e mixer | `neo-core` |
+| `neo-hle` | serviços, loader de sistema e filesystem virtual | `neo-core`, `neo-memory`, `neo-loader` |
+| `neo-system` | scheduler, ciclo de sistema e API pública do emulador | núcleo listado acima |
+
+### 6.2 Host, renderers e apresentação
+
+| Crate alvo | Responsabilidade | Pode depender de |
+|---|---|---|
+| `neo-audio-host` | transporte de áudio do host, callback e latência | `neo-dsp`, `neo-core` |
+| `neo-fsr-sys` | fronteira FFI do SDK AMD FSR, `unsafe` isolado | nada do núcleo |
+| `neo-frame-generation` | política de frame generation, câmera, jitter e estado | `neo-core`, `neo-gpu` |
+| `neo-present` | composição, captura, filas, pacing e interposer | `neo-core`, `neo-gpu`, `neo-telemetry` |
+| `neo-renderer-gl` | backend OpenGL/GLES | `neo-gpu`, `neo-core`, `glutin`, `glow` |
+| `neo-renderer-vk` | backend Vulkan | `neo-gpu`, `neo-core`, `ash` |
+| `neo-frontend-facade` | fachada de host compartilhada por frontends | `neo-system`, `neo-present`, `neo-audio-host`, `neo-config`, `neo-input`, `neo-telemetry` |
+| `neo-frontend-desktop` | frontend desktop com `winit` e `egui` | `neo-frontend-facade`, renderers e apresentação |
+| `neo-frontend-android` | futuro adaptador Android | `neo-frontend-facade` e renderadores |
+| `neo-frontend-libretro` | futuro adaptador libretro | `neo-frontend-facade` |
+| `neo-cli` | CLI, smoke tests e utilidades | `neo-frontend-facade`, `neo-telemetry`, ferramentas de teste |
+| `neo-difftest` | execução do harness diferencial e comparação | `neo-frontend-facade`, `neo-telemetry` |
+
+### 6.3 Regras de dependência
+
+1. `neo-core` não depende de host, GUI, GPU API, áudio host ou emulação.
+2. O núcleo pode depender de utilitários puros, mas nunca de `winit`, `egui`,
+   `glutin`, `glow`, `ash`, `cpal`, Android ou libretro.
+3. `neo-renderer-gl` e `neo-renderer-vk` implementam contratos definidos em
+   `neo-gpu`; não podem ser dependências do núcleo.
+4. `neo-present` depende de abstrações de apresentação e telemetria; backends
+   concretos entram por traits, não por acoplamento direto ao núcleo.
+5. `neo-fsr-sys` é o único crate com FFI de SDK de terceiros e concentra
+   `unsafe`.
+6. Frontends dependem da fachada, nunca o contrário.
+7. `neo-difftest` executa o Neo e o Legacy como processos separados; não há
+   dependência de código C++.
+8. Nenhuma dependência gráfica ou de UI entra em `neo-system` ou nos crates de
+   emulação.
+9. Novos crates só podem ser criados quando uma ação precisar deles.
 
 ## 7. Alternativas rejeitadas
 
