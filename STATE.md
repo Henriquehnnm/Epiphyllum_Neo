@@ -14,9 +14,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N1 — Technical foundation and tooling
 - Action: N1.A1 — Cargo workspace and reproducible build
-- Microaction: N1.A1.M2 — Define the workspace, toolchain and central lints
-- Stop point: `N1.A1.R` concluded and committed; `N1.A1.M2` in progress.
-  Migration artifacts were removed before workspace validation.
+- Microaction: N1.A1.M3 — Create the first executable minimum crate
+- Stop point: `N1.A1.M2` concluded and committed; `N1.A1.M3` in progress.
+  The workspace manifest, pinned toolchain and central lints are defined.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -254,7 +254,8 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 | Action | Microaction | Result | Commit |
 |---|---|---|---|
 | N1.A1 | M1 | Action opened; workspace scope and build restrictions recorded | `472da4f` |
-| N1.A1 | R | Invalid migration artifacts removed from repository documents | this commit |
+| N1.A1 | R | Invalid migration artifacts removed from repository documents | `51519bb` |
+| N1.A1 | M2 | Root workspace manifest, pinned toolchain, central lints, formatting and `.gitignore` created | this commit |
 
 ## N0.A4 history
 
