@@ -1,129 +1,127 @@
-# Migração de dados, convivência e cutover
+# Data migration, coexistence and cutover
 
-Data: 2026-12-16.
+Date: 2026-12-16.
 
-Ação: `N0.A3`.
+Action: `N0.A3`.
 
-Este documento define como o Neo convive com o Epiphyllum C++ e como os dados
-do usuário serão tratados durante a transição.
+This document defines how Neo coexists with the Epiphyllum C++ emulator and how
+user data is treated during transition.
 
-## 1. Princípios
+## 1. Principles
 
-1. **Sem destruição.** O Neo nunca apaga nem sobrescreve dados do Legacy sem
-   confirmação explícita do usuário.
-2. **Diretórios separados na convivência.** Neo e Legacy não compartilham
-   estado interno, cache ou configuração ativa.
-3. **Leitura documental, não leitura de código.** A migração é derivada de
-   comportamento documentado, não de transcrição do código C++.
-4. **Save states não são migrados inicialmente.** O formato depende da máquina
-   interna e não pode comprometer o clean-room.
-5. **Rollback possível.** Remover o Neo não deve impedir o uso do Legacy.
-6. **Identidade final ainda é decidida antes da distribuição.** A `N8.A2`
-   decide os identificadores finais.
+1. **No destruction.** Neo never deletes or overwrites Legacy data without
+   explicit user confirmation.
+2. **Separate directories during coexistence.** Neo and Legacy do not share
+   internal state, cache or active configuration.
+3. **Documented reading, not code reading.** Migration derives from documented
+   behavior, not from C++ source transcription.
+4. **Save states are not migrated initially.** The format depends on internal
+   machine state and cannot compromise clean-room.
+5. **Rollback possible.** Removing Neo must not prevent using Legacy.
+6. **Final identity is still decided before distribution.** `N8.A2` decides the
+   final identifiers.
 
-## 2. Domínios de dados
+## 2. Data domains
 
-| Domínio | Origem Legacy | Destino Neo | Política |
+| Domain | Legacy source | Neo destination | Policy |
 |---|---|---|---|
-| Configuração global | diretório de dados do Legacy | diretório separado do Neo | importar por escolha do usuário, preservando origem |
-| Configuração por jogo | diretório de dados do Legacy | diretório separado do Neo | importar escopos, sem ressignificar chaves desconhecidas |
-| Saves de jogo 3DS | área de saves do Legacy | área de saves do Neo | importar somente quando o título for suportado; não sobrescrever sem confirmação |
-| NAND/system data | dados do Legacy | dados do Neo | importar se necessário para boot; versão e hashes registrados |
-| Cache de shader | cache do Legacy | cache do Neo | **não migrar**; começar vazio para evitar incompatibilidade |
-| Save states | estados do Legacy | estados do Neo | **não migrar** nesta fase |
-| Logs | logs do Legacy | logs do Neo | preservar leitura opcional para diagnóstico |
-| Configurações de frontend | frontend Legacy | frontend Neo | importar apenas preferências com equivalente documentado |
-| Lista de ROMs/caminhos | frontend Legacy | frontend Neo | importar caminhos, sem copiar ROMs |
+| Global configuration | Legacy user data | separate Neo directory | import by user choice, preserving source |
+| Per-game configuration | Legacy user data | separate Neo directory | import scopes, without re-signifying unknown keys |
+| 3DS game saves | Legacy save area | Neo save area | import only when the title is supported; no overwrite without confirmation |
+| NAND/system data | Legacy user data | Neo user data | import if required for boot; record version and hashes |
+| Shader cache | Legacy cache | Neo cache | **do not migrate**; start empty to avoid incompatibility |
+| Save states | Legacy states | Neo states | **do not migrate** in this phase |
+| Logs | Legacy logs | Neo logs | preserve optional read for diagnostics |
+| Frontend configuration | Legacy frontend | Neo frontend | import only preferences with documented equivalent |
+| ROM list/paths | Legacy frontend | Neo frontend | import paths, without copying ROMs |
 
-## 3. Configuração e ajuste por jogo
+## 3. Configuration and per-game adjustment
 
-O contrato de configuração do Neo deve:
+The Neo configuration contract must:
 
-- ter escopos global e por jogo;
-- permitir herança explícita, equivalente a `/use_global`;
-- validar valores e cair para default determinístico quando inválido;
-- não reutilizar chaves persistentes com significado diferente;
-- ler configuração antiga sem alterá-la;
-- registrar origem e versão de cada valor importado;
-- permitir desfazer a importação removendo o diretório do Neo.
+- have global and per-game scopes;
+- allow explicit inheritance, equivalent to `/use_global`;
+- validate values and fall back to deterministic default when invalid;
+- not reuse persistent keys with different meaning;
+- read old configuration without changing it;
+- record source and version of every imported value;
+- allow undoing the import by removing the Neo directory.
 
-A importação é um adaptador de frontend/host, não um processo do núcleo.
+Import is a frontend/host adapter, not a core process.
 
-## 4. Diretórios e identidade
+## 4. Directories and identity
 
-O Legacy usa atualmente a identidade documentada em seu projeto:
+Legacy currently uses the identity documented in its project:
 
-- diretório de dados `epiphyllum-emu`;
+- `epiphyllum-emu` data directory;
 - Android vanilla `org.epiphyllum.emu`;
-- macOS bundle `Epiphyllum.app`, identificador `org.epiphyllum.emu`;
-- sabor Google Play permanece `io.github.lime3ds.android` até a RC.
+- macOS bundle `Epiphyllum.app`, identifier `org.epiphyllum.emu`;
+- Google Play flavor remains `io.github.lime3ds.android` until RC.
 
-Para o Neo:
+For Neo:
 
-- a vertical slice deve usar um diretório separado e versionado;
-- o Neo deve conseguir detectar os diretórios documentados do Legacy para
-  importação opcional;
-- no Android, um `applicationId` igual substituiria o app do Legacy; a
-  identidade final exige decisão explícita do desenvolvedor na `N8.A2`;
-- nenhuma identidade final é anunciada antes do cutover.
+- the vertical slice must use a separate versioned directory;
+- Neo must detect the documented Legacy directories for optional import;
+- on Android, an identical `applicationId` would replace the Legacy app; final
+  identity requires explicit developer decision in `N8.A2`;
+- no final identity is announced before cutover.
 
-## 5. Comportamento de boot e migração
+## 5. Boot and migration behavior
 
-Quando o Neo encontrar dados do Legacy:
+When Neo finds Legacy data:
 
-1. não alterar o diretório de origem;
-2. oferecer importação explícita;
-3. registrar o que foi importado e o que foi ignorado;
-4. manter um modo "somente leitura" para diagnóstico;
-5. avisar quando save states ou cache de shader não forem migrados.
+1. do not change the source directory;
+2. offer explicit import;
+3. record what was imported and what was ignored;
+4. keep a read-only mode for diagnostics;
+5. warn when save states or shader cache are not migrated.
 
-Quando não encontrar dados do Legacy, o Neo cria seu próprio diretório.
+When Neo does not find Legacy data, it creates its own directory.
 
-## 6. Critério de paridade e substituição
+## 6. Parity and replacement criterion
 
-O cutover só pode ser considerado quando, no mínimo:
+Cutover may only be considered when, at minimum:
 
-- a vertical slice C1–C7 estiver completa;
-- os títulos-alvo medidos tiverem ledger de compatibilidade;
-- OpenGL e Vulkan tiverem paridade de features, testes e validação;
-- frame generation tiver caminho funcional e fallback validado;
-- o teste diferencial contra o Legacy tiver sido executado;
-- o contrato de dados estiver implementado;
-- a identidade de distribuição estiver decidida;
-- a licença e o inventário de terceiros estiverem auditados;
-- o desempenho atender às metas registradas.
+- vertical slice C1–C7 is complete;
+- measured target titles have a compatibility ledger;
+- OpenGL and Vulkan have feature, test and validation parity;
+- frame generation has a functional path and validated fallback;
+- differential testing against Legacy has run;
+- the data contract is implemented;
+- distribution identity is decided;
+- license and third-party inventory are audited;
+- performance meets recorded targets.
 
-Nenhum anúncio de "substituição" ocorre antes da paridade medida.
+No "replacement" announcement happens before measured parity.
 
-## 7. Plano de descontinuação do Legacy
+## 7. Legacy discontinuation plan
 
-A descontinuação será em fases:
+Discontinuation happens in phases:
 
-1. **Coexistência:** Legacy distribui, Neo se desenvolve em diretório separado.
-2. **Migração opcional:** usuários podem importar dados sem perder o Legacy.
-3. **Paridade medida:** títulos-alvo validados no Neo.
-4. **Cutover:** decisão do desenvolvedor após prova e validação de empacotamento.
-5. **Manutenção do Legacy:** encerramento definido no `N9.A1`, sem remoção
-   apressada de identidade ou dados.
+1. **Coexistence:** Legacy distributes, Neo develops in a separate directory.
+2. **Optional migration:** users can import data without losing Legacy.
+3. **Measured parity:** target titles validated in Neo.
+4. **Cutover:** developer decision after proof and packaging validation.
+5. **Legacy maintenance:** shutdown defined in `N9.A1`, without rushed removal
+   of identity or data.
 
-## 8. Riscos
+## 8. Risks
 
-- **Colisão de identidade Android:** usar o mesmo `applicationId` pode
-  substituir o app Legacy; a decisão final precisa considerar convivência.
-- **Cache incompatível:** migrar cache de shader pode causar falhas visuais.
-- **Save states incompatíveis:** prometer migração sem formato próprio
-  comprometeria depuração e confiança.
-- **Chave persistente:** reutilizar nome com outro significado quebra
-  configuração existente.
-- **Dados do usuário:** nenhum dado de usuário pode ser usado como artefato de
-  teste.
+- **Android identity collision:** using the same `applicationId` may replace
+  the Legacy app; final decision must consider coexistence.
+- **Incompatible cache:** migrating a shader cache can cause visual failures.
+- **Incompatible save states:** promising migration without an own format would
+  compromise debugging and trust.
+- **Persistent key:** reusing a name with different meaning breaks existing
+  configuration.
+- **User data:** no user data may be used as a test artifact.
 
-## 9. Fontes
+## 9. Sources
 
 - [`architecture.md`](architecture.md)
 - [`testing.md`](testing.md)
 - [`licenses.md`](licenses.md)
 - [`fsr3_license_audit.md`](fsr3_license_audit.md)
-- Documentação pública do Legacy sobre identidade de distribuição e migração.
+- Public Legacy documentation about distribution identity and migration.
 - [`../TODO.md`](../TODO.md)
 </content>

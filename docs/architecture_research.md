@@ -1,258 +1,260 @@
-# Pesquisa de arquitetura — opções de stack Rust
+# Architecture research — Rust stack options
 
-Data: 2026-12-16.
+Date: 2026-12-16.
 
-Ação: `N0.A3.M2`.
+Action: `N0.A3.M2`.
 
-Esta pesquisa registra documentação pública e critérios técnicos. Ela não cria
-código e não decide sozinha o stack; a escolha final é do desenvolvedor.
+This research records public documentation and technical criteria. It does not
+create code and does not decide the stack alone; the final choice belongs to the
+developer.
 
-## 1. Critérios de decisão
+## 1. Decision criteria
 
-1. **Controle de apresentação**
-   - O Neo precisa ser dono das filas de jogo, compute assíncrono, apresentação
-     e aquisição de imagem.
-   - A API de apresentação precisa permitir substituir o swapchain e controlar
+1. **Presentation control**
+   - Neo must own the game, asynchronous compute, presentation and image
+     acquisition queues.
+   - The presentation API must allow replacing the swapchain and controlling
      pacing.
 
-2. **Paridade OpenGL/Vulkan**
-   - Nenhuma feature importante pode existir só em um backend.
-   - Backends precisam compartilhar contratos de entrada de frame, layout,
-     filtros, captura e métricas.
+2. **OpenGL/Vulkan parity**
+   - No important feature may exist in only one backend.
+   - Backends must share input frame, layout, filters, capture and metrics
+     contracts.
 
-3. **Android e GLES**
-   - O ciclo de vida da Activity exige criar e destruir surface em `Resumed` e
-     `Suspended`.
-   - GLES e Vulkan precisam de caminhos de contexto distintos.
+3. **Android and GLES**
+   - Activity lifecycle requires creating and destroying the surface on
+     `Resumed` and `Suspended`.
+   - GLES and Vulkan need distinct context paths.
 
-4. **Custo de manutenção e compilação**
-   - A máquina de referência tem 7,4 GiB de RAM e build fracionado.
-   - Devemos evitar frameworks grandes que abstraiam demais a apresentação.
+4. **Maintenance and build cost**
+   - The reference machine has 7.4 GiB of RAM and a fractional build.
+   - Avoid large frameworks that over-abstract presentation.
 
 5. **Clean-room**
-   - Dependências e frameworks são permitidos se sua licença estiver no
-     inventário.
-   - Nenhuma solução pode exigir leitura de código de emulador.
+   - Dependencies and frameworks are allowed if their license is in the
+     inventory.
+   - No solution may require reading emulator source code.
 
-## 2. Eventos e janela
+## 2. Window and events
 
 ### `winit`
 
-Documentação pública:
+Public documentation:
 
-- cria janelas e gerencia eventos;
-- não desenha nada;
-- expõe raw window/display handles para OpenGL, Vulkan ou outros backends;
-- tem suporte listado a Android, desktop e mais plataformas.
+- creates windows and manages events;
+- draws nothing;
+- exposes raw window/display handles for OpenGL, Vulkan or other backends;
+- has listed support for Android, desktop and more platforms.
 
-Avaliação:
+Assessment:
 
-- **Adequado** como camada de janela e eventos.
-- Mantém a renderização sob controle do Neo.
+- **Suitable** as the window and event layer.
+- Keeps rendering under Neo control.
 
-### Alternativas avaliadas
+### Alternatives assessed
 
-| Opção | Observação |
+| Option | Note |
 |---|---|
-| `eframe` como framework completo | Simplifica janela e evento, mas tende a esconder surface e renderer; pode dificultar interposer e filas explícitas |
-| Backend gráfico integrado de GUI | Reduz controle do swapchain e da apresentação |
-| Build próprio de janela nativa | Aumenta custo de manutenção e plataformas |
+| `eframe` as a full framework | Simplifies window and events, but tends to hide surface and renderer; can make the interposer difficult |
+| Integrated GUI graphics backend | Reduces swapchain and presentation control |
+| Own native window layer | Increases maintenance and platform cost |
 
-### Critério de rejeição
+### Rejection criterion
 
-Será rejeitado qualquer framework que não permita:
+Any framework will be rejected if it does not allow:
 
-- criar janela sem assumir o ownership do swapchain;
-- expor ou permitir hooks para apresentação customizada;
-- respeitar ciclo de vida Android;
-- conviver com duas pilhas gráficas.
+- creating a window without assuming swapchain ownership;
+- exposing or allowing hooks for custom presentation;
+- respecting Android lifecycle;
+- coexisting with two graphics stacks.
 
 ## 3. GUI
 
 ### `egui`
 
-A documentação do ecossistema `egui` separa:
+The `egui` ecosystem documentation separates:
 
-- `egui`: biblioteca de UI imediata, agnóstica de plataforma e renderização;
-- `egui-winit`: tradução de eventos, cursor, clipboard e integração com janela;
-- `egui_glow`: renderer com `glow`;
-- `egui-wgpu`: renderer com `wgpu`;
-- `eframe`: framework que combina janela, loop e renderer.
+- `egui`: immediate-mode GUI library, platform- and render-agnostic;
+- `egui-winit`: event, cursor, clipboard and window integration;
+- `egui_glow`: renderer with `glow`;
+- `egui-wgpu`: renderer with `wgpu`;
+- `eframe`: framework combining window, loop and renderer.
 
-Avaliação:
+Assessment:
 
-- **Adequado:** `egui` + `egui-winit`.
-- O Neo mantém o controle da composição e da fila de apresentação.
-- `egui` pode receber a malha tesselada e compô-la no mesmo processo de
-  apresentação, permitindo overlay na fila explícita.
-- `eframe` deve ser evitado como controlador principal por abstrair a
-  apresentação.
+- **Suitable:** `egui` + `egui-winit`.
+- Neo keeps control of composition and presentation queue.
+- `egui` can receive the tessellated mesh and compose it in the same
+  presentation process, allowing overlay on the explicit queue.
+- `eframe` should be avoided as the main controller because it abstracts
+  presentation.
 
-### Alternativas avaliadas
+### Alternatives assessed
 
-| Opção | Observação |
+| Option | Note |
 |---|---|
-| Iced | Modelo reativo útil, mas adiciona arquitetura própria de UI |
-| Slint | DSL e runtime próprios; útil, mais opaco para composição customizada |
-| Qt bindings | Reintroduz dependência grande e não alinhada ao alvo Rust do Neo |
-| GUI própria | Custo inicial alto; só faz sentido se `egui` bloquear apresentação |
+| Iced | Useful reactive model, but adds its own UI architecture |
+| Slint | Own DSL and runtime; useful, more opaque for custom composition |
+| Qt bindings | Reintroduces a large dependency not aligned with the Neo Rust target |
+| Own GUI | High initial cost; only justified if `egui` blocks presentation |
 
-### Critério de rejeição
+### Rejection criterion
 
-Será rejeitada qualquer GUI que:
+Any GUI will be rejected if it:
 
-- assuma ownership da surface ou do swapchain;
-- impeça desenhar overlay na fila escolhida;
-- exija thread principal dedicada incompatível com o loop do Neo;
-- dificulte telemetria e métricas de frame real/interpolado.
+- assumes ownership of the surface or swapchain;
+- prevents drawing the overlay on the chosen queue;
+- requires a dedicated main thread incompatible with the Neo loop;
+- makes telemetry and real/interpolated metrics difficult.
 
 ## 4. GPU — OpenGL
 
 ### `glutin` + `glow`
 
-A documentação de `glutin` mostra:
+`glutin` documentation shows:
 
-- criação de contexto OpenGL e surface;
-- não fornece bindings OpenGL;
-- suporte a Android com surface criada em `Resumed` e destruída em `Suspended`;
-- integração com `winit`.
+- OpenGL context and surface creation;
+- no OpenGL bindings provided;
+- Android support with the surface created on `Resumed` and destroyed on
+  `Suspended`;
+- integration with `winit`.
 
-`glow` é a camada de funções OpenGL/WebGL usada pelo ecossistema egui.
+`glow` is the OpenGL/WebGL function layer used by the egui ecosystem.
 
-Avaliação:
+Assessment:
 
-- **Adequado** para OpenGL/GLES com baixa abstração.
-- Preserva acesso a estado, mailbox/fences, contextos e render targets.
-- Permite implementar filtros, composição e captura como no contrato do Legacy.
+- **Suitable** for OpenGL/GLES with low abstraction.
+- Preserves access to state, mailbox/fences, contexts and render targets.
+- Allows implementing filters, composition and capture like the Legacy
+  contract.
 
-### Alternativas avaliadas
+### Alternatives assessed
 
-| Opção | Observação |
+| Option | Note |
 |---|---|
-| `wgpu` com backend GL | Abstrai swapchain e fila; não atende controle fino de apresentação |
-| `gl` puro | Possível, mas exige construir contexto e surface nativos |
-| Vulkan apenas | Viola paridade imediata OpenGL/Vulkan |
+| `wgpu` with a GL backend | Abstracts swapchain and queue; does not meet fine presentation control |
+| Plain `gl` | Possible, but requires building native context and surface |
+| Vulkan only | Violates immediate OpenGL/Vulkan parity |
 
-### Critério de rejeição
+### Rejection criterion
 
-Será rejeitado qualquer caminho que:
+Any path will be rejected if it:
 
-- esconda contexto, surface ou extensões;
-- não permita fences, mailbox ou render offscreen;
-- não dê acesso a texel fetch necessário a filtros de passe.
+- hides context, surface or extensions;
+- does not allow fences, mailbox or offscreen rendering;
+- does not give access to texel fetch required by pass filters.
 
 ## 5. GPU — Vulkan
 
 ### `ash`
 
-A documentação de `ash` mostra:
+`ash` documentation shows:
 
-- wrapper leve sobre Vulkan;
-- acesso a funções e extensões;
-- foco em controle direto do dispositivo, filas e swapchain.
+- lightweight Vulkan wrapper;
+- access to functions and extensions;
+- focus on direct control of device, queues and swapchain.
 
-Avaliação:
+Assessment:
 
-- **Adequado** para Vulkan.
-- Necessário porque a frame generation depende de substituição de
-  `VkSwapchainKHR` e de quatro filas explícitas.
+- **Suitable** for Vulkan.
+- Required because frame generation depends on replacing `VkSwapchainKHR` and
+  on four explicit queues.
 
-### Alternativas avaliadas
+### Alternatives assessed
 
-| Opção | Observação |
+| Option | Note |
 |---|---|
-| `wgpu` | `wgpu::Surface` abstrai swapchain; não expõe naturalmente substituição de funções, fila de apresentação dedicada e topologia completa exigida pelo AMD FSR |
-| Vulkanalia | Wrapper seguro, mas abstrai mais o carregamento de funções |
-| Bindings crus | Custoso e propenso a erro |
+| `wgpu` | `wgpu::Surface` abstracts the swapchain; does not naturally expose replacement functions, a dedicated present queue and the full topology required by AMD FSR |
+| Vulkanalia | Safer wrapper, but abstracts function loading more |
+| Raw bindings | Costly and error-prone |
 
-### Evidência da limitação de `wgpu`
+### Evidence of the `wgpu` limitation
 
-A issue pública de apresentação do `wgpu` documenta que APIs de WSI têm
-capacidades diferentes e que a abstração de apresentação é "leaky". Além disso,
-a documentação do AMD FSR exige ponteiros de substituição para
-`vkGetSwapchainImagesKHR`, `vkAcquireNextImageKHR`, `vkQueuePresentKHR` e
-criação/destruição de swapchain.
+The public wgpu presentation issue documents that WSI APIs have different
+capabilities and that presentation abstraction is "leaky". Furthermore, AMD FSR
+documentation requires replacement pointers for `vkGetSwapchainImagesKHR`,
+`vkAcquireNextImageKHR`, `vkQueuePresentKHR` and swapchain create/destroy.
 
-### Critério de rejeição
+### Rejection criterion
 
-Será rejeitado qualquer wrapper Vulkan que:
+Any Vulkan wrapper will be rejected if it:
 
-- não exponha `vkCreateSwapchainKHR` e ponteiros de substituição;
-- não permita filas distintas para jogo, compute, presentação e aquisição;
-- impeça callbacks de submissão por fila;
-- esconda `VkSurfaceKHR`, device e queues.
+- does not expose `vkCreateSwapchainKHR` and replacement pointers;
+- does not allow distinct game, compute, present and acquisition queues;
+- prevents per-queue submission callbacks;
+- hides `VkSurfaceKHR`, device and queues.
 
-## 6. Áudio
+## 6. Audio
 
 ### `cpal`
 
-A documentação pública de `cpal` mostra:
+Public `cpal` documentation shows:
 
-- biblioteca de baixo nível para entrada e saída de áudio;
-- streams em plataformas suportadas;
-- backend Android via AAudio;
-- callback de alta prioridade/thread dedicada;
-- suporte a ALSA, CoreAudio, WASAPI e Web Audio em outras plataformas.
+- low-level audio input/output library;
+- streams on supported platforms;
+- Android backend through AAudio;
+- high-priority callback / dedicated thread;
+- ALSA, CoreAudio, WASAPI and Web Audio support on other platforms.
 
-Avaliação:
+Assessment:
 
-- **Adequado** como camada de Áudio do host.
-- O Neo mantém controle do mixer, formato e sincronização.
+- **Suitable** as the host audio layer.
+- Neo keeps control of mixing, format and synchronization.
 
-### Alternativas avaliadas
+### Alternatives assessed
 
-| Opção | Observação |
+| Option | Note |
 |---|---|
-| `rodio` | Camada de playback conveniente, mas menos alinhada ao DSP do 3DS |
-| Backends nativos diretamente | Custo alto e código por plataforma |
-| `oboe` via FFI | Alternativa Android-only, não resolve desktop |
+| `rodio` | Convenient playback layer, less aligned with the 3DS DSP |
+| Native backends directly | High cost and per-platform code |
+| `oboe` through FFI | Android-only alternative, does not solve desktop |
 
-### Critério de rejeição
+### Rejection criterion
 
-Será rejeitado qualquer caminho que:
+Any path will be rejected if it:
 
-- esconda formato, latência e callback;
-- exija alocar por callback no caminho quente;
-- não permita medir atraso e sub/overruns;
-- não tenha plano claro para Android.
+- hides format, latency and callback;
+- requires allocation per callback on the hot path;
+- does not allow measuring delay and under/overruns;
+- has no clear Android plan.
 
-## 7. CLI e ferramentas
+## 7. CLI and tools
 
-Futuramente, a camada de ferramentas deve permitir:
+In the future, the tooling layer must allow:
 
 - `doctor`;
-- execução headless de testes;
-- geração e validação de manifestos;
-- execução do harness diferencial;
-- leitura de telemetria.
+- headless test execution;
+- manifest generation and validation;
+- differential harness execution;
+- telemetry reading.
 
-`clap` é candidato natural por contrato declarativo e baixa dependência, mas a
-escolha entra na `N1.A3`.
+`clap` is a natural candidate for declarative contracts and low dependency,
+but the exact choice belongs to `N1.A3`.
 
-## 8. Consequências para a arquitetura
+## 8. Consequences for architecture
 
-A pesquisa reforça os seguintes princípios:
+The research reinforces the following principles:
 
-1. `winit` cuida de janela e eventos.
-2. `egui` cuida da interface, mas não da apresentação.
-3. `glutin` + `glow` fornecem OpenGL/GLES com controle.
-4. `ash` fornece Vulkan com controle suficiente para o interposer.
-5. `cpal` fornece áudio de baixo nível, com Android via AAudio.
-6. O núcleo de emulação não depende dessas escolhas de host.
-7. A apresentação é uma camada própria, com filas, pacing, captura e métricas.
+1. `winit` handles window and events.
+2. `egui` handles interface, but not presentation.
+3. `glutin` + `glow` provide OpenGL/GLES with control.
+4. `ash` provides Vulkan with enough control for the interposer.
+5. `cpal` provides low-level audio, with Android via AAudio.
+6. The emulation core does not depend on these host choices.
+7. Presentation is its own layer, with queues, pacing, capture and metrics.
 
-## 9. Fontes
+## 9. Sources
 
 - [Winit](https://docs.rs/winit/latest/winit)
-- [Winit — matriz de features](https://github.com/rust-windowing/winit/blob/8fb7aa5cef1c3bee28730dc771c7ddb16ba47c66/FEATURES.md)
-- [egui — arquitetura](https://github.com/emilk/egui/blob/main/ARCHITECTURE.md)
+- [Winit — feature matrix](https://github.com/rust-windowing/winit/blob/8fb7aa5cef1c3bee28730dc771c7ddb16ba47c66/FEATURES.md)
+- [egui — architecture](https://github.com/emilk/egui/blob/main/ARCHITECTURE.md)
 - [eframe — docs](https://docs.rs/eframe/latest/eframe/)
 - [egui-wgpu — docs](https://docs.rs/egui-wgpu/latest/egui_wgpu/)
 - [glutin](https://docs.rs/glutin/latest/glutin)
 - [ash — docs](https://docs.rs/ash/latest/ash/)
 - [cpal — docs](https://docs.rs/cpal/latest/cpal/)
 - [cpal — Android/AAudio](https://docs.rs/cpal/latest/aarch64-linux-android/cpal/index.html)
-- [wgpu issue #2869 — apresentação](https://github.com/gfx-rs/wgpu/issues/2869)
-- [AMD FSR — frame generation por swapchain](https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-swap-chain/)
-- [AMD FSR — pesquisa anterior](fsr3_frame_generation.md)
+- [wgpu issue #2869 — presentation](https://github.com/gfx-rs/wgpu/issues/2869)
+- [AMD FSR — frame generation through swapchain](https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-swap-chain/)
+- [Previous frame generation research](fsr3_frame_generation.md)
 </content>

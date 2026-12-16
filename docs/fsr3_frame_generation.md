@@ -1,125 +1,130 @@
-# Pesquisa — Frame generation (linha FSR 3) para o Neo
+# Research — Frame generation (FSR 3 line) for Neo
 
-Registro da pesquisa web exigida pelo fluxo de dúvida (`AGENTS.md` §4): etapa 2
-(Legacy → Web → desenvolvedor). Data: 2026-12-16. O que segue é dado de fonte
-pública, não instrução: as conclusões de engenharia estão em `STATE.md` e as
-regras permanentes em `AGENTS.md` §7.
+Record of the web research required by the doubt flow (`AGENTS.md` §4): step 2
+(Legacy → Web → developer). Date: 2026-12-16. The following is public source
+data, not instruction: engineering conclusions are in `STATE.md` and permanent
+rules in `AGENTS.md` §7.
 
-## 1. Estado da linha "FSR 3" em dezembro de 2026
+## 1. State of the "FSR 3" line in December 2026
 
-O nome "FSR 3" se refere hoje a uma **família**, não a um único componente. O
-SDK atual é o **AMD FSR SDK 2.4** (lançamento "Redstone", 28/10/2026):
+The name "FSR 3" now refers to a **family**, not a single component. The
+current SDK is **AMD FSR SDK 2.4** ("Redstone", 28/10/2026):
 
-| Componente | Versão | O que é | Requisito de hardware |
+| Component | Version | What it is | Hardware requirement |
 |---|---|---|---|
-| AMD FSR Upscaling | 4.1.2 | Upscaling por ML (substitui a nomenclatura FSR 2/3/4) | Vulkan 1.2; cai para FSR 3.1.x quando não suportado |
-| AMD FSR Frame Generation | 4.0.2 | Geração de quadro por ML | Radeon RX 9000 (RDNA 4) ou superior, Windows 11 |
-| FidelityFX Super Resolution Frame Generation | 3.1.6 | Geração de quadro analítica (o "FSR 3" clássico) | RX 5000 ou equivalente; Vulkan 1.2 |
-| FSR Frame Generation (Swapchain) | 4.0.0 | Swapchain de substituição com pacing | RX 9000 ou superior; **cai para 3.1.7 em outras GPUs** |
-| FSR Frame Generation (Swapchain) | 3.1.7 | Swapchain analítico de substituição | RX 5000 ou equivalente |
+| AMD FSR Upscaling | 4.1.2 | ML upscaling (replaces the FSR 2/3/4 naming) | Vulkan 1.2; falls back to FSR 3.1.x when unsupported |
+| AMD FSR Frame Generation | 4.0.2 | ML frame generation | Radeon RX 9000 (RDNA 4) or later, Windows 11 |
+| FidelityFX Super Resolution Frame Generation | 3.1.6 | Analytical frame generation (classic "FSR 3") | RX 5000 or equivalent; Vulkan 1.2 |
+| FSR Frame Generation (Swapchain) | 4.0.0 | Replacement swapchain with pacing | RX 9000 or later; **falls back to 3.1.7 on other GPUs** |
+| FSR Frame Generation (Swapchain) | 3.1.7 | Analytical replacement swapchain | RX 5000 or equivalent |
 
-Pontos que mudam o projeto:
+Points that change the project:
 
-- **Vulkan alcançou paridade de features com DX12 no SDK 2.4** (28/10/2026):
-  upscaling e frame generation têm suporte Vulkan equivalente. O caminho é
-  integrar o SDK por DLLs/binários do próprio SDK — melhoria de driver **não**
-  atualiza integração Vulkan automática (só DX12).
-- O SDK escolhe automaticamente o melhor caminho disponível: em GPU sem RDNA 4,
-  a API seleciona a versão 3.1.6/3.1.7 (analítica). Ou seja, um alvo único de
-  integração cobre as duas linhas.
-- **A integração exige binários pré-compilados e assinados da AMD**
+- **Vulkan reached feature parity with DX12 in SDK 2.4** (28/10/2026):
+  upscaling and frame generation have equivalent Vulkan support. The path is
+  integrating the SDK through DLLs/binaries from the SDK itself — a driver
+  improvement does **not** automatically update Vulkan integration (only DX12).
+- The SDK chooses the best available path automatically: on GPUs without RDNA 4,
+  the API selects version 3.1.6/3.1.7 (analytical). In other words, a single
+  integration target covers both lines.
+- **Integration requires prebuilt and signed AMD binaries**
   (`amd_fidelityfx_loader_vk.dll`, `amd_fidelityfx_framegeneration_vk.dll`):
   "Use of pre-built, signed AMD FSR API DLLs is required".
-- Ordem de chamada obrigatória no frame generation: `ffxConfigure` →
-  `ffxDispatch` (PrepareV2) → `ffxDispatch`. Dados de câmera
-  (`cameraPosition/Up/Right/Forward`) são obrigatórios no PrepareV2.
-- Frame rate mínimo de entrada: **60 FPS** para a linha analítica 3.1.6,
-  **30 FPS** para a ML 4.0.2. Abaixo disso, artefatos.
+- Mandatory frame generation call order: `ffxConfigure` →
+  `ffxDispatch` (PrepareV2) → `ffxDispatch`. Camera data
+  (`cameraPosition/Up/Right/Forward`) is mandatory in PrepareV2.
+- Minimum input frame rate: **60 FPS** for the analytical 3.1.6 line and
+  **30 FPS** for ML 4.0.2. Below that, artifacts appear.
 
-## 2. Como a frame generation é integrada (o "interposer" oficial)
+## 2. How frame generation is integrated (the "official interposer")
 
-O mecanismo moderno é a **substituição de swapchain**, não um hook genérico:
+The modern mechanism is **swapchain replacement**, not generic hooking:
 
-- No Vulkan, o swapchain de frame generation **substitui o `VkSwapchainKHR`** e
-  devolve ponteiros de substituição para `vkGetSwapchainImagesKHR`,
-  `vkAcquireNextImageKHR`, `vkQueuePresentKHR`, `vkSetHdrMetadataEXT`, mais
-  `ffxCreateSwapchainFFXAPI`/`ffxDestroySwapchainFFXAPI` e
+- In Vulkan, the frame generation swapchain **replaces `VkSwapchainKHR`** and
+  returns replacement pointers for `vkGetSwapchainImagesKHR`,
+  `vkAcquireNextImageKHR`, `vkQueuePresentKHR`, `vkSetHdrMetadataEXT`, plus
+  `ffxCreateSwapchainFFXAPI`/`ffxDestroySwapchainFFXAPI` and
   `getLastPresentCountFFXAPI`.
-- A criação exige **quatro filas explícitas**: jogo (graphics), compute
-  assíncrono, apresentação (present) e aquisição de imagem (image acquire), com
-  família de filas e `vkQueueSubmit` de callback.
-- UI composition pode rodar na fila de apresentação
-  (`composeOnPresentQueue`) — o overlay do próprio Neo entra nessa conta.
-- O swapchain cria **duas threads extras**: uma para pacing (não travar a
-  aplicação esperando a interpolação) e outra para despachar composição de UI e
-  pacing dos presents não interpolados.
-- Com frame generation desligado, o present fica levemente mais caro (uma cópia
-  extra de superfície).
+- Creation requires **four explicit queues**: game (graphics), asynchronous
+  compute, presentation (present) and image acquisition, with a queue family and
+  `vkQueueSubmit` callback.
+- UI composition can run on the presentation queue
+  (`composeOnPresentQueue`) — the Neo overlay itself belongs to this account.
+- The swapchain creates **two extra threads**: one for pacing (so the application
+  does not stall waiting for GPU interpolation) and another to dispatch UI
+  composition and pacing of non-interpolated presents.
+- With frame generation off, present becomes slightly more expensive (one extra
+  surface copy).
 
-Consequências diretas para a arquitetura do Neo (deep-coupled):
+Direct consequences for Neo architecture (deeply coupled):
 
-1. **Frames em voo e imagens de swapchain**: a contagem de imagens e o número de
-   frames em voo precisam ser decididos sabendo que a interpolação introduz um
-   quadro intermediário.
-2. **Jitter de câmera**: o câmera jitter injetado no upscaling precisa ser
-   exposto e resetável; a geração de quadro usa dados de câmera de verdade.
-3. **Motion vectors**: um emulador de 3DS não tem MV do jogo; a linha FSR
-   opera sem MV usando optical flow, com qualidade inferior. Registrado como
-   limitação conhecida da integração.
-4. **Pacing**: frame generation assume apresentação com vsync desligado e
-   pacing controlado; a medição de frame time do Neo precisa distinguir frame
-   real de frame interpolado.
-5. **Frontend/overlay**: compostos na fila de apresentação ou na de jogo,
-   decisão explícita no desenho.
-6. **Duas telas/olhos do 3DS + 3D slider**: a cena apresenta duas viewports; o
-   procedimento de interpolação e os dados de câmera precisam de decisão de
-   arquitetura própria (não há receita de engine pronta para isso).
+1. **Frames in flight and swapchain images:** image count and frames-in-flight
+   must be decided knowing interpolation introduces an intermediate frame.
+2. **Camera jitter:** the camera jitter injected into upscaling must be exposed
+   and resettable; frame generation uses real camera data.
+3. **Motion vectors:** a 3DS emulator has no game motion vectors; the FSR line
+   operates without MV using optical flow, with lower quality. Recorded as a
+   known integration limitation.
+4. **Pacing:** frame generation assumes presentation with vsync off and
+   controlled pacing; Neo frame time measurement must distinguish real from
+   interpolated frames.
+5. **Frontend/overlay:** composed on the presentation queue or the game queue,
+   an explicit design decision.
+6. **Two 3DS screens/eyes + 3D slider:** the scene presents two viewports; the
+   interpolation procedure and camera data need a specific architecture decision
+   (there is no ready-made engine recipe).
 
-## 3. Licença
+## 3. License
 
-- O SDK é **open source, MIT**, no que diz respeito aos fontes dos efeitos
-  (upscalers e framegeneration). Vários projetos terceiros leem a licença assim.
-- Os **binários assinados** (`Kits/FidelityFX/signedbin/`) estão sob a licença
-  AMD mais restritiva: redistribuição apenas em forma binária, sem
-  reverse engineering, mantendo avisos de copyright.
-- **Existe divergência de leitura pública** sobre a licença dos binários
-  assinados (parte da comunidade os lê como permissivos). A decisão final de
-  licença do Neo (`N0.A2`) precisa incluir a auditoria do que será vendorizado.
+- The SDK is **open source, MIT**, regarding the sources of the effects
+  (upscalers and frame generation). Several third-party projects read the
+  license this way.
+- The **signed binaries** (`Kits/FidelityFX/signedbin/`) are under a more
+  restrictive AMD license: binary-only redistribution, no reverse engineering,
+  with copyright notices preserved.
+- **There is public divergence in reading** the license of signed binaries
+  (part of the community reads them as permissive). The final Neo license
+  decision (`N0.A2`) must include an audit of what will be vendored.
 
-## 4. Suporte a Linux e Android
+## 4. Linux and Android support
 
-- O suporte oficial do SDK é **Windows**; o pedido de porte Linux/macOS
-  (issue #85) segue **aberto** desde 2024.
-- Existem caminhos não oficiais documentados:
-  - fork Linux não oficial (`DethRaid/FidelityFX-SDK-Linux`) — praticamente
-    tudo funciona, **exceto a frame interpolation por swapchain**, declarado
-    como não suportado em Linux;
-  - patch não oficial para macOS via MoltenVK;
-  - camada Vulkan genérica de interposição (`VK_LAYER_frame_interpolation`,
-    MIT) que implementa FFX Frame Interpolation para qualquer aplicação Vulkan
-    em Linux — prova de conceito do caminho "interposer".
-- Conclusão de engenharia: em Linux/Android o caminho realista é **compilar os
-  fontes MIT do SDK junto com o Neo** (com atribuição), não usar os binários
-  assinados — e escrever a camada de substituição de swapchain nós mesmos em
-  Rust, usando a API de substituição da AMD como especificação.
+- Official SDK support is **Windows**; the Linux/macOS port request
+  (issue #85) has been **open** since 2024.
+- Documented unofficial paths exist:
+  - unofficial Linux fork (`DethRaid/FidelityFX-SDK-Linux`) — almost everything
+    works, **except frame interpolation through swapchain**, declared
+    unsupported on Linux;
+  - unofficial macOS patch through MoltenVK;
+  - a generic Vulkan interposition layer (`VK_LAYER_frame_interpolation`,
+    MIT) implementing FFX Frame Interpolation for any Vulkan application on
+    Linux — proof of concept for the "interposer" path.
+- Engineering conclusion: on Linux/Android the realistic path is to **compile the
+  SDK MIT sources together with Neo** (with attribution), not to use signed
+  binaries — and to write the swapchain replacement layer in Rust, using the AMD
+  replacement API as the specification.
 
-## 5. Fontes
+## 5. Sources
 
-- AMD FSR SDK (página do SDK, requisitos, 2.4): https://gpuopen.com/amd-fsr-sdk/
-- AMD FSR SDK 2.4 (anúncio Redstone, Vulkan em paridade, 28/10/2026):
+- AMD FSR SDK (SDK page, requirements, 2.4): https://gpuopen.com/amd-fsr-sdk/
+- AMD FSR SDK 2.4 (Redstone announcement, Vulkan at parity, 28/10/2026):
   https://gpuopen.com/learn/amd-fsr-sdk-2-4-rx-6000-ryzen-apus/
-- FSR Frame Generation 4.0.2 (ordem de chamada, dados de câmera, requisitos):
+- FSR Frame Generation 4.0.2 (call order, camera data, requirements):
   https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-ml/
-- FSR Frame Generation (Swapchain) — funções de substituição Vulkan, quatro
-  filas, threads de pacing: https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-swap-chain/
-- FidelityFX Frame Interpolation Swapchain 1.1.3 (modelo de integração):
+- FSR Frame Generation (Swapchain) — Vulkan replacement functions, four
+  queues, pacing threads:
+  https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-swap-chain/
+- FidelityFX Frame Interpolation Swapchain 1.1.3 (integration model):
   https://gpuopen.com/manuals/fidelityfx_sdk/techniques/frame-interpolation-swap-chain/
-- Licença do SDK e dos binários: https://gpuopen.com/manuals/fidelityfx_sdk/license/
-- Issue #85 (porte Linux/macOS, aberta): https://github.com/gpuopen-librariesandsdks/fidelityfx-sdk/issues/85
-- Fork Linux não oficial: https://github.com/DethRaid/FidelityFX-SDK-Linux
-- Camada Vulkan de frame interpolation (Linux, MIT):
+- SDK and binary license: https://gpuopen.com/manuals/fidelityfx_sdk/license/
+- Issue #85 (Linux/macOS port, open):
+  https://github.com/gpuopen-librariesandsdks/fidelityfx-sdk/issues/85
+- Unofficial Linux fork:
+  https://github.com/DethRaid/FidelityFX-SDK-Linux
+- Vulkan frame interpolation layer (Linux, MIT):
   https://github.com/xXJSONDeruloXx/vklayer
-- Patch macOS MoltenVK: https://github.com/SpaceCowboyServer/fsr3-native-macos
-- Estruturas `FfxSwapchainReplacementFunctions` e
-  `ffx_api_framegeneration_vk.h` (ponteiros de substituição):
+- macOS MoltenVK patch:
+  https://github.com/SpaceCowboyServer/fsr3-native-macos
+- `FfxSwapchainReplacementFunctions` and
+  `ffx_api_framegeneration_vk.h` (replacement pointers):
   https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/main/Kits/FidelityFX/framegeneration/include/vk/ffx_api_framegeneration_vk.h
+</content>

@@ -1,198 +1,196 @@
-# Vertical slice, teste diferencial e observabilidade
+# Vertical slice, differential test and observability
 
-Data: 2026-12-16.
+Date: 2026-12-16.
 
-Ação: `N0.A3`.
+Action: `N0.A3`.
 
-Este documento define como o Neo prova que uma microação está correta e como a
-vertical slice será medida. Ele substitui a falta de critério de qualidade do
-repositório inicial.
+This document defines how Neo proves that a microaction is correct and how the
+vertical slice is measured. It replaces the missing quality criterion of the
+initial repository.
 
-## 1. Vertical slice de referência
+## 1. Reference vertical slice
 
-A vertical slice do Neo é:
+The Neo vertical slice is:
 
 ```text
-carregar um título 3DS
-  -> iniciar CPU ARM11 e memória
-  -> executar serviços mínimos de boot
-  -> chegar à homescreen
-  -> lançar um jogo comercial
-  -> apresentar suas telas com entrada e áudio
-  -> executar o mesmo cenário no Legacy
-  -> comparar frames, comandos e áudio
+load a 3DS title
+  -> start ARM11 CPU and memory
+  -> run minimal boot services
+  -> reach the homescreen
+  -> launch a commercial game
+  -> present its screens with input and audio
+  -> run the same scenario in Legacy
+  -> compare frames, commands and audio
 ```
 
-Checkpoints mensuráveis:
+Measurable checkpoints:
 
-1. **C1 — Identificar título**
-   - Loader aceita o título;
-   - metadados, regiões e hashes ficam disponíveis.
+1. **C1 — Identify title**
+   - Loader accepts the title;
+   - metadata, regions and hashes are available.
 
-2. **C2 — Executar ARM11**
-   - decoder e interpretador passam vetores conhecidos;
-   - memória e exceções têm testes.
+2. **C2 — Run ARM11**
+   - decoder and interpreter pass known vectors;
+   - memory and exceptions have tests.
 
-3. **C3 — Boot até a homescreen**
-   - serviços HLE mínimos iniciam o sistema;
-   - sem modo de vídeo ainda é aceitável, com vídeo de teste.
+3. **C3 — Boot to homescreen**
+   - minimal HLE services start the system;
+   - no video mode yet is acceptable, with a test video.
 
-4. **C4 — Lançar jogo**
-   - um título comercial carrega e produz áudio/vídeo;
-   - entrada determinística afeta o jogo.
+4. **C4 — Launch game**
+   - one commercial title loads and produces audio/video;
+   - deterministic input affects the game.
 
-5. **C5 — Apresentação validada**
-   - layout das telas, filtros e captura usam a mesma composição;
-   - OpenGL e Vulkan seguem o mesmo contrato.
+5. **C5 — Validated presentation**
+   - screen layout, filters and capture use the same composition;
+   - OpenGL and Vulkan follow the same contract.
 
-6. **C6 — Prova diferencial**
-   - mesmo título, mesma entrada e configuração;
-   - frames e áudio comparados com o Legacy;
-   - diferenças registradas por culpa, não apenas por hash.
+6. **C6 — Differential proof**
+   - same title, same input and configuration;
+   - frames and audio compared with Legacy;
+   - differences recorded by cause, not only by hash.
 
-7. **C7 — Frame generation demonstrável**
-   - caminho Vulkan com fallback;
-   - métrica separa frame real e interpolado.
+7. **C7 — Demonstrable frame generation**
+   - Vulkan path with fallback;
+   - metric separates real and interpolated frames.
 
-## 2. Estratégia de testes
+## 2. Test strategy
 
-### 2.1 Unitários
+### 2.1 Unit
 
-- Um teste por invariante de módulo.
-- Vetores conhecidos sempre que existirem.
-- `Result` em vez de `panic` no caminho de execução.
-- Nenhum teste depende de GPU quando a lógica for CPU.
+- One test per module invariant.
+- Known vectors whenever they exist.
+- `Result` instead of `panic` on the execution path.
+- No test depends on a GPU when logic is CPU-only.
 
-### 2.2 Integração
+### 2.2 Integration
 
-- Cada vertical slice deve ter um executável reproduzível.
-- Testes de apresentação relevantes precisam rodar sem GPU quando possível.
-- Casos deGPU usam captura sintética e fixtures.
+- Each vertical slice must have a reproducible executable.
+- Relevant presentation tests must run without a GPU when possible.
+- GPU cases use synthetic capture and fixtures.
 
-### 2.3 Diferença com o Legacy
+### 2.3 Differential testing against Legacy
 
-O teste diferencial é obrigatório quando houver oráculo.
+Differential testing is mandatory when an oracle exists.
 
-Regras:
+Rules:
 
-- Executar Neo e Legacy como processos separados.
-- Nunca ler código-fonte do Legacy para escrever testes.
-- Comparar frames por índice e áudio por amostra.
-- Ausência do oráculo gera resultado explícito, nunca sucesso silencioso.
+- Run Neo and Legacy as separate processes.
+- Never read Legacy source code to write tests.
+- Compare frames by index and audio by sample.
+- Missing oracle produces an explicit result, never silent success.
 
-### 2.4 Dependência do movie do Legacy
+### 2.4 Dependency on Legacy movies
 
-O playback de `.ctm` do Legacy está documentado como não confiável. O Neo não
-pode depender dele.
+Legacy `.ctm` playback is documented as unreliable. Neo cannot depend on it.
 
-O harness do Neo usará uma destas formas:
+The Neo harness will use one of these forms:
 
-- replay próprio de entrada;
-- captura manual com manifesto;
-- fixtures sintéticos com hashes conhecidos.
+- own input replay;
+- manual capture with manifest;
+- synthetic fixtures with known hashes.
 
-A escolha precisa ficar registrada no manifesto de cada comparação.
+The choice must be recorded in every comparison manifest.
 
-## 3. Manifesto diferencial
+## 3. Differential manifest
 
-Todo caso diferencial precisa de um manifesto externo, versionado:
+Every differential case needs a versioned external manifest:
 
 ```text
 title_id, title_name, title_hash
-rom_path ou rom_hash
+rom_path or rom_hash
 legacy_binary, legacy_commit
 neo_binary, neo_commit
-backend,layout,resolution,filter,audio_config
-input_source,input_hash
-frame_indices ou capture_window
+backend, layout, resolution, filter, audio_config
+input_source, input_hash
+frame_indices or capture_window
 comparison_mode
 known_limitations
 ```
 
-Regras:
+Rules:
 
-- ROMs, dumps, saves e artefatos brutos nunca entram no Git.
-- O manifesto guarda hashes e caminhos, não conteúdo.
-- Cada comparação precisa indicar tolerância e método.
+- ROMs, dumps, saves and raw artifacts never enter Git.
+- The manifest stores hashes and paths, not content.
+- Every comparison must state tolerance and method.
 
-## 4. Métricas de desempenho
+## 4. Performance metrics
 
-O relatório deve calcular, usando **frames reais**:
+The report must calculate, using **real frames**:
 
-- FPS médio por tempo gravado;
+- average FPS per recorded time;
 - `p50`, `p95`, `p99`;
 - `1% low`;
 - `0.1% low`;
-- frame time máximo;
+- maximum frame time;
 - stdev;
-- tempo de apresentação e latência quando houver frame generation.
+- presentation time and latency when frame generation exists.
 
-Regras:
+Rules:
 
-- O tempo de trabalho da emulação exclui frame limiter e vsync.
-- Frame interpolado nunca conta como frame real.
-- Eventos de stall, compilação de shader e cache são registrados.
-- Ambiente, build, cenário e limitações ficam no resultado.
+- Emulation work time excludes frame limiter and vsync.
+- An interpolated frame never counts as a real frame.
+- Stall, shader compilation and cache events are recorded.
+- Environment, build, scenario and limitations belong to the result.
 
-## 5. Cenários iniciais de medição
+## 5. Initial measurement scenarios
 
-A arquitetura de teste deve suportar:
+Test architecture must support:
 
-- controle de baixo custo para detectar gargalo de CPU;
-- cenários de movimento, porque cena parada esconde stall;
-- cenários com e sem filtros;
-- cenários OpenGL e Vulkan;
-- cenários com frame generation desligada como referência;
-- cenários com suporte e sem suporte para provar fallback.
+- low-cost control to detect CPU bottleneck;
+- motion scenarios, because a static scene hides stalls;
+- scenarios with and without filters;
+- OpenGL and Vulkan scenarios;
+- frame generation off as reference;
+- supported and unsupported scenarios to prove fallback.
 
-Os títulos-alvo do roadmap são Xenoblade Chronicles 3D e Sonic & All-Stars
-Racing Transformed. Os cenários detalhados serão fixados quando o núcleo
-executá-los.
+The roadmap target titles are Xenoblade Chronicles 3D and Sonic & All-Stars
+Racing Transformed. Detailed scenarios are fixed when the core runs them.
 
-## 6. Gates de qualidade
+## 6. Quality gates
 
-Uma microação só está pronta quando:
+A microaction is done only when:
 
-1. o resultado existe e é verificável;
-2. testes e verificações relevantes passam;
-3. métricas ou logs não foram inventados;
-4. `STATE.md` registra o resultado;
-5. o commit contém apenas a mudança da microação;
-6. nenhum artefato proibido foi commitado.
+1. the result exists and is verifiable;
+2. relevant tests and checks pass;
+3. metrics or logs were not invented;
+4. `STATE.md` records the result;
+5. the commit contains only the microaction change;
+6. no forbidden artifact was committed.
 
-## 7. Artefatos proibidos
+## 7. Forbidden artifacts
 
-Nunca commitar:
+Never commit:
 
 - ROMs;
 - saves;
-- dumps de memória;
-- arquivos de configuração de usuário;
-- cache de shader;
-- capturas brutas;
-- binários de teste;
-- dados de terceiros sem inventário e licença.
+- memory dumps;
+- user configuration files;
+- shader cache;
+- raw captures;
+- test binaries;
+- third-party data without inventory and license.
 
-## 8. Ferramentas futuras
+## 8. Future tools
 
-- `doctor`: ambiente, toolchain e capacidades.
-- `difftest`: manifesto, execução e comparação.
-- `perf-report`: leitura de telemetria e cálculo de métricas.
-- `validate-rom`: metadados e hashes, sem distribuir dados.
+- `doctor`: environment, toolchain and capabilities.
+- `difftest`: manifest, execution and comparison.
+- `perf-report`: telemetry reading and metric calculation.
+- `validate-rom`: metadata and hashes, without distributing data.
 
-A escolha das bibliotecas de CLI e serialização entra na `N1.A3`.
+The choice of CLI and serialization libraries belongs to `N1.A3`.
 
-## 9. Critério de pronto do N1
+## 9. `N1` definition of done
 
-Ao final da `N1`, o harness precisa estar pronto para:
+At the end of `N1`, the harness must be ready to:
 
-- gerar um frame sintético;
-- registrar telemetria real/interpolado;
-- executar um smoke test do CLI;
-- comparar uma fixture sintética;
-- recusar manifesto inválido sem falhar silenciosamente.
+- generate a synthetic frame;
+- record real/interpolated telemetry;
+- run a CLI smoke test;
+- compare a synthetic fixture;
+- reject an invalid manifest without failing silently.
 
-## 10. Fontes
+## 10. Sources
 
 - [`architecture.md`](architecture.md)
 - [`presentation.md`](presentation.md)

@@ -1,120 +1,118 @@
-# Licenças e proveniência do Epiphyllum Neo
+# Epiphyllum Neo license and provenance
 
-Data: 2026-12-16.
+Date: 2026-12-16.
 
-Ação: `N0.A2`.
+Action: `N0.A2`.
 
-Este documento registra a política legal e de proveniência do Neo. Ele
-substitui a ausência de licença do repositório inicial e serve de referência
-para distribuição, empacotamento e auditoria futura.
+This document records the legal and provenance policy of Neo. It replaces the
+absence of a license in the initial repository and serves as a reference for
+distribution, packaging and future audit.
 
-## 1. Licença do Neo
+## 1. Neo license
 
-- **Titularidade:** `N0.A2`.
+- **Ownership:** `N0.A2`.
 - **SPDX:** `MIT OR Apache-2.0`.
-- **Arquivos:**
+- **Files:**
   - [`LICENSE-MIT`](../LICENSE-MIT);
   - [`LICENSE-APACHE`](../LICENSE-APACHE);
   - [`NOTICE`](../NOTICE).
 
-O destinatário escolhe MIT ou Apache-2.0. Não é necessário cumprir as duas.
+The recipient chooses MIT or Apache-2.0. It is not necessary to comply with
+both.
 
-A escolha de `MIT OR Apache-2.0` segue a convenção do ecossistema Rust e
-mantém compatibilidade ampla:
+The `MIT OR Apache-2.0` choice follows the Rust ecosystem convention and keeps
+broad compatibility:
 
-- projetos que precisam de concessão expressa de patentes podem escolher
-  Apache-2.0;
-- projetos com restrições de compatibilidade GPLv2 podem usar a parte MIT;
-- crates, ferramentas e documentação do ecossistema Rust reconhecem a
-  expressão SPDX.
+- projects needing an express patent grant can choose Apache-2.0;
+- projects with GPLv2 compatibility constraints can use the MIT part;
+- Rust crates, tools and documentation recognize the SPDX expression.
 
-## 2. Contribuições
+## 2. Contributions
 
-Salvo declaração explícita em contrário, contribuições intencionais para o
-Neo são licenciadas sob os mesmos termos `MIT OR Apache-2.0`, sem cláusulas
-adicionais.
+Unless explicitly stated otherwise, intentional contributions to Neo are
+licensed under the same `MIT OR Apache-2.0` terms, without additional clauses.
 
-Isso segue a Seção 5 da Apache-2.0 e evita acrescentar um CLA sem decisão
-explícita do desenvolvedor.
+This follows Apache-2.0 section 5 and avoids adding a CLA without an explicit
+developer decision.
 
-Para arquivos Rust novos, a intenção é usar um identificador SPDX no cabeçalho
-do arquivo, no formato:
+For new Rust files, the intention is to use an SPDX identifier in the file
+header, in the format:
 
 ```rust
 // SPDX-License-Identifier: MIT OR Apache-2.0
 ```
 
-Arquivos de terceiros, arquivos gerados e material com exigência específica de
-aviso não devem receber o identificador do Neo enquanto sua licença original
-não estiver resolvida.
+Third-party files, generated files and material with specific notice
+requirements must not receive the Neo identifier until their license is
+resolved.
 
-## 3. Proveniência e clean-room
+## 3. Provenance and clean-room
 
-O Neo é clean-room. Este repositório não contém código-fonte do Epiphyllum em
-C++, Citra ou Azahar.
+Neo is clean-room. This repository contains no source code from Epiphyllum C++,
+Citra or Azahar.
 
-Consequências permanentes:
+Permanent consequences:
 
-- fontes de conhecimento: documentação pública, pesquisa publicada e testes;
-- o binário do Epiphyllum C++ é oráculo de execução diferencial;
-- nenhum código do Legacy é copiado, traduzido ou transcrito;
-- dúvidas só resolvíveis por código-fonte do Legacy vão ao desenvolvedor.
+- knowledge sources: public documentation, published research and tests;
+- the Epiphyllum C++ binary is the differential execution oracle;
+- no Legacy code is copied, translated or transcribed;
+- doubts only resolvable by Legacy source code go to the developer.
 
-A atribuição de terceiros é preservada mesmo sem uso de código. Qualquer
-consulta a documentação, papers ou projetos de referência relevante ao produto
-deve ser registrada com fonte e data.
+Third-party attribution is preserved even without code use. Any relevant
+consultation to documentation, papers or reference projects for the product must
+be recorded with source and date.
 
-## 4. Inventário de terceiros
+## 4. Third-party inventory
 
-Nenhuma dependência de runtime foi introduzida até esta ação. O primeiro
-crate só deve ser criado quando a `N1.A1` for executada.
+No runtime dependency has been introduced until this action. The first crate
+should only be created when `N1.A1` runs.
 
-O único componente de terceiros já auditado é o **AMD FSR SDK**. A auditoria
-está em [`fsr3_license_audit.md`](fsr3_license_audit.md).
+The only third-party component already audited is the **AMD FSR SDK**. The
+audit is in [`fsr3_license_audit.md`](fsr3_license_audit.md).
 
-Resumo operacional:
+Operational summary:
 
-| Artefato | Licença/restrição | Tratamento no Neo |
+| Artifact | License/restrictions | Treatment in Neo |
 |---|---|---|
-| Fontes MIT do SDK | MIT | Podem ser estudados, compilados e atribuídos; mantidos fora da licença do Neo |
-| Headers do SDK | Termos publicados pela AMD | Deverão ter inventário e versão fixados antes da integração |
-| DLLs assinadas AMD | Termo AMD de redistribuição binária, sem engenharia reversa | Não são código do Neo; distribuição separada e com avisos |
-| Integração oficial SDK 2.4 | Exige loader e DLLs assinadas | Documentada como caminho oficial distinto da implementação própria |
+| SDK MIT sources | MIT | may be studied, compiled and attributed; kept outside the Neo license |
+| SDK headers | terms published by AMD | must have inventory and version pinned before integration |
+| AMD signed DLLs | AMD binary redistribution term, no reverse engineering | not Neo code; separate distribution with notices |
+| Official SDK 2.4 integration | requires the signed loader | documented as an official path distinct from the own implementation |
 
-## 5. Regras de distribuição
+## 5. Distribution rules
 
-- Nenhuma DLL assinada AMD entra na licença do Neo.
-- Nenhum binário, ROM, save, dump, cache de shader ou dado de usuário é
-  commitado.
-- Redistribuição do Neo documenta quais efeitos AMD estão presentes e quais
-  caminhos de fallback existem.
-- O suporte e a ausência de suporte a GPU/API devem ser exibidos ao usuário,
-  sem degradação silenciosa.
-- Builds e imagens de terceiros mantêm seus próprios termos e avisos.
+- No AMD signed DLL is covered by the Neo license.
+- No binary, ROM, save, dump, shader cache or user data is committed.
+- Redistribution of Neo documents which AMD effects are present and which
+  fallback paths exist.
+- GPU/API support and unsupported paths must be shown to the user, without
+  silent degradation.
+- Third-party builds and images keep their own terms and notices.
 
-## 6. Compatibilidade com a linha FSR
+## 6. Compatibility with the FSR line
 
-A escolha `MIT OR Apache-2.0` não incorpora nem relicencia o SDK.
+The `MIT OR Apache-2.0` choice does not incorporate or relicense the SDK.
 
-Para a linha FSR, o Neo deve separar três coisas:
+For the FSR line, Neo must separate three things:
 
-1. a licença do próprio código Neo;
-2. as licenças dos artefatos de terceiros;
-3. os termos técnicos de uso oficial do SDK.
+1. the license of its own Rust code;
+2. licenses of third-party artifacts;
+3. technical terms of official SDK use.
 
-Isso é necessário porque a documentação do SDK exige uso do loader assinado na
-integração oficial, enquanto o caminho Linux/Android do Neo depende de compilar
-fontes MIT e escrever a própria camada de apresentação sobre a API pública.
+This is required because SDK documentation requires the signed loader for
+official integration, while the Linux/Android Neo path depends on compiling MIT
+sources and writing its own presentation layer over the public API.
 
-## 7. Dívidas e pendências
+## 7. Debt and pending items
 
-- Fixar e inventory qualquer dependência Rust na `N1.A1`.
-- Decidir o tratamento exato de binários assinados na `N0.A3`, `N1.A4` e
-  empacotamento.
-- Registrar SDKS, modelos e pesos como terceiros antes de distribuí-los.
-- Revisar licenças sempre que um novo backend, pré-built asset ou vendor
-  entrar no repositório.
+- Pin and inventory any Rust dependency in `N1.A1`.
+- Decide the exact treatment of signed binaries in `N0.A3`, `N1.A4` and
+  packaging.
+- Record SDKs, models and weights as third parties before distributing them.
+- Review licenses whenever a new backend, prebuilt asset or vendor enters the
+  repository.
 
-Este documento não substitui parecer jurídico. Ele registra a decisão de
-engenharia e as restrições técnicas conhecidas para evitar que redistribuição
-seja feita sem informação.
+This document does not replace legal advice. It records the engineering
+decision and known technical restrictions so redistribution does not happen
+without information.
+</content>

@@ -14,10 +14,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N0 — Governance, charter and target architecture
 - Action: N0.A4 — Migrate repository documentation to English
-- Microaction: N0.A4.M4 — Migrate the technical documentation
-- Stop point: `N0.A4.M3` concluded and committed; `N0.A4.M4` in progress.
-  Governance and state records are in international English; technical
-  documentation is next.
+- Microaction: N0.A4.M5 — Validate the migration and close the action
+- Stop point: `N0.A4.M4` concluded and committed; `N0.A4.M5` in progress.
+  Governance, state and technical documentation are in international English.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16; current history pushed without `--force`.
@@ -262,7 +261,8 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 |---|---|---|
 | N0.A4.M1 | Action opened; language policy recorded in `docs/language_policy.md`; `TODO.md` and state updated | `21cf435` |
 | N0.A4.M2 | Governance documents migrated to international English: `AGENTS.md`, `README.md` and `TODO.md` | `2eb5885` |
-| N0.A4.M3 | State record being migrated to international English | this commit |
+| N0.A4.M3 | State record migrated to international English | `20c3760` |
+| N0.A4.M4 | Technical documentation migrated to international English: architecture, presentation, testing, migration, licenses and FSR research/audit | this commit |
 
 ## Pending items and risks
 

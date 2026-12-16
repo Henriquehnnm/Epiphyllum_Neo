@@ -1,142 +1,140 @@
-# Auditoria de licença e redistribuição — AMD FSR SDK
+# License and redistribution audit — AMD FSR SDK
 
-Data: 2026-12-16.
+Date: 2026-12-16.
 
-Ação: `N0.A2` — escolher a licença do Neo.
+Action: `N0.A2`.
 
-Esta auditoria é documental e de engenharia de distribuição. Ela registra
-termos públicos, obrigações técnicas de integração e consequências para o Neo.
-Ela não substitui parecer jurídico nem copia código-fonte de terceiros.
+This audit is documentation and distribution engineering. It records public
+terms, integration obligations and consequences for Neo. It does not replace
+legal advice and does not copy third-party source code.
 
-## 1. Escopo
+## 1. Scope
 
-A auditoria cobre os artefatos do **AMD FSR SDK 2.4** relevantes para o Neo:
+The audit covers the **AMD FSR SDK 2.4** artifacts relevant to Neo:
 
-- efeitos de upscaling de `AMD FSR™ Upscaling 4.1.2` e
+- effects from `AMD FSR™ Upscaling 4.1.2` and
   `AMD FidelityFX™ Super Resolution 3.1.6`;
-- efeitos de frame generation de `AMD FSR™ Frame Generation 4.0.2`,
+- frame generation effects from `AMD FSR™ Frame Generation 4.0.2`,
   `AMD FSR™ Frame Generation (Swapchain) 4.0.0`,
-  `AMD FidelityFX™ Super Resolution Frame Generation 3.1.6` e
+  `AMD FidelityFX™ Super Resolution Frame Generation 3.1.6` and
   `AMD FidelityFX™ Super Resolution Frame Generation (Swapchain) 3.1.7`;
-- loader e DLLs `amd_fidelityfx_loader_vk.dll`,
-  `amd_fidelityfx_upscaler_vk.dll` e
+- loader and DLLs `amd_fidelityfx_loader_vk.dll`,
+  `amd_fidelityfx_upscaler_vk.dll` and
   `amd_fidelityfx_framegeneration_vk.dll`.
 
-## 2. Estado público da linha FSR em 2026
+## 2. Public state of the FSR line in 2026
 
-A linha "FSR 3" continua sendo uma família dentro do **AMD FSR SDK 2.4**
-("Redstone"). Os componentes relevantes para o Neo são:
+The "FSR 3" line remains a family inside **AMD FSR SDK 2.4** ("Redstone").
+Components relevant to Neo are:
 
-| Componente | Versão | Observação |
+| Component | Version | Note |
 |---|---:|---|
-| AMD FSR Upscaling | 4.1.2 | ML; fallback automático para a linha 3.1.6 em hardware sem suporte |
-| AMD FSR Frame Generation | 4.0.2 | ML; Vulkan em paridade com DX12 no SDK 2.4 |
-| AMD FSR Frame Generation (Swapchain) | 4.0.0 | substituição de `VkSwapchainKHR` |
-| FidelityFX Frame Generation (Swapchain) | 3.1.7 | caminho analítico de fallback |
-| FidelityFX Frame Generation | 3.1.6 | caminho analítico de fallback |
+| AMD FSR Upscaling | 4.1.2 | ML; automatic fallback to 3.1.6 on unsupported hardware |
+| AMD FSR Frame Generation | 4.0.2 | ML; Vulkan at parity with DX12 in SDK 2.4 |
+| AMD FSR Frame Generation (Swapchain) | 4.0.0 | replaces `VkSwapchainKHR` |
+| FidelityFX Frame Generation (Swapchain) | 3.1.7 | analytical fallback path |
+| FidelityFX Frame Generation | 3.1.6 | analytical fallback path |
 
-A documentação confirma que o SDK 2.4 traz **Vulkan em paridade de features com
-DirectX 12** para upscaling e frame generation, com integração pelos binários
-do SDK. Em outras GPUs, a API seleciona a linha analítica 3.1.6/3.1.7.
+Documentation confirms that SDK 2.4 brings **Vulkan at feature parity with
+DirectX 12** for upscaling and frame generation, with integration through the
+SDK binaries. On other GPUs, the API selects the analytical 3.1.6/3.1.7 line.
 
-## 3. Termos de licença
+## 3. License terms
 
-A página oficial de licença do AMD FSR SDK apresenta dois blocos distintos:
+The official AMD FSR SDK license page presents two distinct blocks:
 
-1. Um termo de redistribuição em **forma binária**, com obrigação de manter
-   avisos e sem engenharia reversa.
-2. Um termo **MIT** para os arquivos fonte indicados no SDK.
+1. A **binary-only** redistribution term, requiring notices and prohibiting
+   reverse engineering.
+2. An **MIT** term for the source files indicated in the SDK.
 
-Consequência prática: a licença não pode ser tratada como se todo o pacote
-tivesse um único termo. Os arquivos fonte, os headers, os binários assinados e
-os binários gerados pelo Neo precisam permanecer separados no inventário de
-proveniência.
+Practical consequence: the license cannot be treated as if the entire package
+had a single term. Source files, headers, signed binaries and Neo-generated
+binaries must remain separate in the provenance inventory.
 
-Para o Neo:
+For Neo:
 
-- fontes MIT podem ser estudados, compilados e atribuídos;
-- DLLs assinadas da AMD não devem ser relicenciadas como código do Neo;
-- redistribuição de DLLs assinadas exige manter o termo AMD aplicável;
-- engenharia reversa de binários assinados não é permitida.
+- MIT sources may be studied, compiled and attributed;
+- AMD signed DLLs must not be relicensed as Neo code;
+- signed DLL redistribution requires keeping the applicable AMD term;
+- reverse engineering of signed binaries is not allowed.
 
-## 4. Obrigação técnica de integração
+## 4. Technical integration obligation
 
-A documentação do SDK informa que a integração oficial em SDK 2.4 usa o
-`ffxCreateContext` por meio de um **loader assinado** e que as aplicações devem
-usar as DLLs assinadas publicadas pela AMD. Em Vulkan, o loader é
-`amd_fidelityfx_loader_vk.dll`; os efeitos são fornecidos em
-`amd_fidelityfx_upscaler_vk.dll` e `amd_fidelityfx_framegeneration_vk.dll`.
+SDK documentation states that official integration in SDK 2.4 uses the
+`ffxCreateContext` path through a **signed loader** and that applications must
+use the AMD-published signed DLLs. On Vulkan, the loader is
+`amd_fidelityfx_loader_vk.dll`; effects are provided by
+`amd_fidelityfx_upscaler_vk.dll` and `amd_fidelityfx_framegeneration_vk.dll`.
 
-Isso é uma obrigação de integração oficial, não apenas um direito de licença.
+This is an official integration obligation, not merely a license right.
 
-Consequência para o Neo:
+Consequences for Neo:
 
-- Windows tem um caminho oficial claro: usar o loader assinado e publicar os
-  binários separadamente, com os termos AMD aplicáveis.
-- Linux e Android não têm suporte oficial equivalente nesta linha; a rota de
-  compilar fontes MIT e escrever a própria camada de apresentação continua sendo
-  a hipótese de trabalho do Neo.
-- A hipótese deixa de ser uma integração "oficial AMD" e passa a ser uma
-  implementação própria inspirada na API pública, com atribuição preservada.
+- Windows has a clear official path: use the signed loader and ship the
+  binaries separately, with the applicable AMD terms.
+- Linux and Android have no equivalent official support in this line; the
+  route of compiling MIT sources and writing the own presentation layer remains
+  the Neo working hypothesis.
+- The hypothesis is no longer an "official AMD" integration and becomes an own
+  implementation guided by the public API, with attribution preserved.
 
-Essa diferença precisa ficar explícita na arquitetura e no ledger de
-proveniência: usar a API como especificação é distinto de incorporar o SDK
-oficial.
+This distinction must remain explicit in architecture and provenance ledger:
+using the API as a specification is distinct from embedding the official SDK.
 
-## 5. Frame generation e swapchain
+## 5. Frame generation and swapchain
 
-A documentação do SDK 2.4 confirma que, em Vulkan, o swapchain de frame
-generation substitui o `VkSwapchainKHR` e devolve ponteiros de substituição
-para operações de criação, aquisição e apresentação.
+SDK 2.4 documentation confirms that, on Vulkan, the frame generation swapchain
+replaces `VkSwapchainKHR` and returns replacement pointers for creation,
+acquisition and presentation.
 
-Isso mantém as decisões permanentes do Neo em `AGENTS.md` §7:
+This keeps Neo permanent decisions in `AGENTS.md` §7:
 
-- quatro filas explícitas;
-- pacing próprio;
-- composição de UI em fila explícita;
-- frame interpolado nunca contado como frame real;
-- fallback claro quando o caminho não for suportado.
+- four explicit queues;
+- own pacing;
+- explicit-queue UI composition;
+- an interpolated frame never counted as a real frame;
+- clear fallback when the path is unsupported.
 
-A auditoria também confirma a relevância de camera data e ordem de chamada do
-`ffxConfigure` → `PrepareV2` → dispatch, já registrada em
+The audit also confirms the relevance of camera data and the `ffxConfigure` →
+`PrepareV2` → dispatch order, already recorded in
 [`fsr3_frame_generation.md`](fsr3_frame_generation.md).
 
-## 6. Consequências para a licença do Neo
+## 6. Consequences for the Neo license
 
-A licença escolhida para o Neo é **`MIT OR Apache-2.0`**.
+The chosen Neo license is **`MIT OR Apache-2.0`**.
 
-Ela é compatível com os termos MIT dos fontes do SDK, desde que:
+It is compatible with the MIT terms of the SDK sources, provided that:
 
-- o Neo não inclua binários assinados AMD em `LICENSE-MIT` ou
+- Neo does not include AMD signed binaries in `LICENSE-MIT` or
   `LICENSE-APACHE`;
-- cada dependência mantenha sua licença própria;
-- haja inventário de terceiros com versão, procedência, termos e arquivos;
-- redistribuição do Neo documente a presença e a ausência de efeitos AMD.
+- each dependency keeps its own license;
+- a third-party inventory with version, provenance, terms and files exists;
+- Neo distribution documents the presence and absence of AMD effects.
 
-Binários assinados, quando usados, serão tratados como artefatos de terceiros
-não cobertos pela licença do Neo.
+Signed binaries, when used, are treated as third-party artifacts not covered by
+the Neo license.
 
-## 7. Riscos e limitações
+## 7. Risks and limitations
 
-- **Suporte Linux/Android:** a documentação oficial consultada mantém a
-  exigência do loader e das DLLs assinadas e não apresenta um suporte completo
-  equivalente para Linux/Android. O caminho MIT compilado continua sendo uma
-  hipótese técnica, não uma promessa de suporte AMD.
-- **Automatic version selection:** a documentação descreve seleção automática de
-  implementações e atualização por driver em alguns cenários; o Neo deve
-  permitir fixar ou desativar efeitos quando isso afetar reprodutibilidade.
-- **Sem engenharia reversa:** o Neo não pode derivar comportamento destes
-  binários por engenharia reversa.
-- **Divergência pública:** permanece a divergência pública de leitura sobre
-  alguns binários assinados; o tratamento conservador deste projeto é separá-los
-  da licença do Neo.
+- **Linux/Android support:** official documentation consulted keeps the loader
+  and signed DLL requirement and does not present full equivalent support for
+  Linux/Android. The compiled MIT source path remains a technical hypothesis,
+  not an AMD support promise.
+- **Automatic version selection:** documentation describes automatic effect
+  selection and driver update in some scenarios; Neo must allow pinning or
+  disabling effects when reproducibility is affected.
+- **No reverse engineering:** Neo may not derive behavior from these binaries
+  through reverse engineering.
+- **Public divergence:** divergence remains in public reading of some signed
+  binaries; this project's conservative treatment separates them from the Neo
+  license.
 
-## 8. Fontes
+## 8. Sources
 
-- [AMD FSR SDK — página do SDK](https://gpuopen.com/amd-fsr-sdk/)
-- [AMD FSR SDK 2.4 — anúncio "Redstone"](https://gpuopen.com/learn/amd-fsr-sdk-2-4-rx-6000-ryzen-apus/)
-- [AMD FSR SDK — introdução](https://gpuopen.com/manuals/fsr_sdk/getting-started/)
-- [AMD FSR API — introdução](https://gpuopen.com/manuals/fsr_sdk/getting-started/ffx-api/)
-- [AMD FSR SDK — licença](https://gpuopen.com/manuals/fsr_sdk/license/)
-- [Pesquisa anterior de frame generation](fsr3_frame_generation.md)
+- [AMD FSR SDK — SDK page](https://gpuopen.com/amd-fsr-sdk/)
+- [AMD FSR SDK 2.4 — "Redstone" announcement](https://gpuopen.com/learn/amd-fsr-sdk-2-4-rx-6000-ryzen-apus/)
+- [AMD FSR SDK — introduction](https://gpuopen.com/manuals/fsr_sdk/getting-started/)
+- [AMD FSR API — introduction](https://gpuopen.com/manuals/fsr_sdk/getting-started/ffx-api/)
+- [AMD FSR SDK — license](https://gpuopen.com/manuals/fsr_sdk/license/)
+- [Previous frame generation research](fsr3_frame_generation.md)
 </content>

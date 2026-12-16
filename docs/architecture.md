@@ -1,86 +1,84 @@
-# Arquitetura do Epiphyllum Neo
+# Epiphyllum Neo architecture
 
-Data: 2026-12-16.
+Date: 2026-12-16.
 
-Ação: `N0.A3`.
+Action: `N0.A3`.
 
-Este documento define a arquitetura-alvo do Neo. Ele é normativo para as
-próximas ações: `N1` em diante deve implementar contratos compatíveis com ele.
+This document defines the target architecture of Neo. It is normative for the
+next actions: `N1` onward must implement contracts compatible with it.
 
-## 1. Princípios permanentes
+## 1. Permanent principles
 
-1. **Núcleo sem host.** O núcleo de emulação não conhece janela, GUI, Android
-   SDL, Vulkan ou OpenGL.
-2. **Apresentação própria.** A camada de apresentação pertence ao Neo e controla
-   filas, pacing, captura, overlay e fallback.
-3. **Paridade OpenGL/Vulkan.** Nenhuma feature essencial pode existir apenas em
-   um dos dois backends.
-4. **Frame generation desde o desenho.** Interpor apresentação e frame
-   generation no início evita refazer o pipeline.
-5. **Frontends desacoplados.** Desktop, mobile e libretro devem compartilhar o
-   mesmo núcleo por contratos estáveis.
-6. **Observabilidade desde o início.** Frame real e frame interpolado são
-   distintos em métricas.
-7. **Clean-room.** Frameworks e bibliotecas de terceiros são permitidos se
-   tiverem licença auditada.
+1. **Core without host.** The emulation core does not know window, GUI, Android
+   SDL, Vulkan or OpenGL.
+2. **Own presentation.** The presentation layer belongs to Neo and controls
+   queues, pacing, capture, overlay and fallback.
+3. **OpenGL/Vulkan parity.** No essential feature may exist in only one of the
+   two backends.
+4. **Frame generation from the design.** Integrating presentation and frame
+   generation early avoids redoing the pipeline later.
+5. **Decoupled frontends.** Desktop, mobile and libretro must share the same
+   core through stable contracts.
+6. **Observability from the start.** Real and interpolated frames are distinct
+   in metrics.
+7. **Clean-room.** Third-party frameworks and libraries are allowed if their
+   license is audited.
 
-## 2. Stack escolhido
+## 2. Chosen stack
 
-### 2.1 Janela e eventos
+### 2.1 Window and events
 
-- **`winit`** para criar janelas e traduzir eventos.
-- O Neo não usa nenhum framework de aplicação para controlar a apresentação.
+- **`winit`** to create windows and translate events.
+- Neo does not use any application framework to control presentation.
 
-### 2.2 Interface de usuário
+### 2.2 User interface
 
-- **`egui`** para interface imediata.
-- **`egui-winit`** para integração de eventos, cursor e clipboard.
-- O Neo compõe a malha da UI no próprio fluxo de apresentação.
-- **`eframe` não é usado como controlador principal**, porque tende a esconder
-  surface, loop e renderer.
+- **`egui`** for immediate-mode interface.
+- **`egui-winit`** for events, cursor and clipboard integration.
+- Neo composes the UI mesh in its own presentation flow.
+- **`eframe` is not used as the main controller**, because it tends to hide
+  surface, loop and renderer.
 
-### 2.3 Backend OpenGL
+### 2.3 OpenGL backend
 
-- **`glutin`** para contexto e surface OpenGL/GLES.
-- **`glow`** para funções OpenGL/WebGL.
-- A criação de surface em Android ocorre apenas em `Resumed` e é destruída em
+- **`glutin`** for OpenGL/GLES context and surface.
+- **`glow`** for OpenGL/WebGL functions.
+- On Android, the surface is created only on `Resumed` and destroyed on
   `Suspended`.
 
-### 2.4 Backend Vulkan
+### 2.4 Vulkan backend
 
-- **`ash`** para Vulkan.
-- O Neo precisa de controle direto de `VkSwapchainKHR`, filas, semáforos,
-  fences e ponteiros de substituição exigidos pelo AMD FSR.
-- **`wgpu` não é adotado** para a apresentação principal, porque abstrai demais
-  o swapchain e a topologia de filas.
+- **`ash`** for Vulkan.
+- Neo needs direct control of `VkSwapchainKHR`, queues, semaphores, fences and
+  the replacement pointers required by AMD FSR.
+- **`wgpu` is not adopted** for main presentation because it abstracts too much
+  of the swapchain and queue topology.
 
-### 2.5 Áudio
+### 2.5 Audio
 
-- **`cpal`** como camada de Áudio do host.
-- O Neo mantém controle do mixer, formato, callback e medição de latência.
+- **`cpal`** as the host audio layer.
+- Neo keeps control of mixing, format, callback and latency measurement.
 
-### 2.6 CLI e ferramentas
+### 2.6 CLI and tools
 
-- Futuramente, CLI e harness usarão contratos declarativos; a escolha exata de
-  biblioteca de CLI entra na `N1.A3`.
+- In the future, CLI and harness will use declarative contracts; the exact CLI
+  library choice belongs to `N1.A3`.
 
-## 3. Estratégia de plataformas
+## 3. Platform strategy
 
-Decisão do desenvolvedor: **interface desacoplada para mobile futuro e
-libretro**.
+Developer decision: **decoupled interface for future mobile and libretro**.
 
-Isso significa:
+This means:
 
-- a vertical slice inicial continua sendo validável em desktop;
-- os frontends são adaptadores finos sobre contratos de núcleo;
-- Android e libretro não podem fazer o núcleo conhecer detalhes de plataforma;
-- a UI e o pipeline de apresentação aceitam múltiplos destinos;
-- Android usa `winit` para janela, `glutin`/`glow` ou `ash` conforme o
-  renderer, e `cpal` para áudio;
-- libretro exigirá um adaptador de vídeo, áudio e entrada, mantendo o mesmo
-  núcleo.
+- the initial vertical slice remains verifiable on desktop;
+- frontends are thin adapters over core contracts;
+- Android and libretro cannot make the core know platform details;
+- the UI and presentation pipeline accept multiple destinations;
+- Android uses `winit` for windowing, `glutin`/`glow` or `ash` depending on the
+  renderer, and `cpal` for audio;
+- libretro will require a video, audio and input adapter, keeping the same core.
 
-## 4. Diagrama de camadas
+## 4. Layer diagram
 
 ```text
 frontends
@@ -88,163 +86,162 @@ frontends
       |
       v
 host facade
-  janela, eventos, áudio, relógio, captura, configuração persistente
+  window, events, audio, clock, capture, persistent configuration
       |
       v
-núcleo Neo
-  scheduler, CPU, mapa de memória, loader, HLE, GPU PICA200, DSP
+Neo core
+  scheduler, CPU, memory map, loader, HLE, PICA200 GPU, DSP
       |
       v
 renderers
   OpenGL via glutin/glow | Vulkan via ash
       |
       v
-apresentação
-  composição, captura, pacing, interposer, frame generation, overlay
+presentation
+  composition, capture, pacing, interposer, frame generation, overlay
 ```
 
-## 5. Contratos arquiteturais
+## 5. Architecture contracts
 
-### 5.1 Fronteira núcleo/host
+### 5.1 Core/host boundary
 
-O núcleo recebe:
+The core receives:
 
-- título carregado e caminhos de dados;
-- frame de entrada determinístico;
-- configuração validada;
-- relógio e agendador;
-- callbacks de vídeo e áudio.
+- loaded title and data paths;
+- deterministic input frame;
+- validated configuration;
+- clock and scheduler;
+- video and audio callbacks.
 
-O núcleo não recebe:
+The core does not receive:
 
-- `Window`, `WindowId`, eventos brutos de GUI;
-- instâncias de Vulkan/OpenGL;
-- objetos específicos de Android, SDL ou libretro.
+- `Window`, `WindowId`, raw GUI events;
+- Vulkan/OpenGL instances;
+- Android, SDL or libretro specific objects.
 
-### 5.2 Contrato de renderer
+### 5.2 Renderer contract
 
-Cada renderer precisa implementar um conjunto comum de operações:
+Each renderer must implement a common set of operations:
 
-- receber framebuffers guest por tela/olho;
-- produzir surfaces de tela ou olho;
-- aplicar filtros de adaptação;
-- compor layout;
-- capturar a mesma composição filtrada;
-- entregar o quadro composto à apresentação;
-- reportar capacidades, limites e fallback.
+- receive guest framebuffers per screen/eye;
+- produce screen or eye surfaces;
+- apply window adaptation filters;
+- compose layout;
+- capture the same filtered composition;
+- deliver the composed frame to presentation;
+- report capabilities, limits and fallback.
 
-### 5.3 Contrato de apresentação
+### 5.3 Presentation contract
 
-A apresentação precisa ser dona de:
+Presentation must own:
 
-- fila de jogo;
-- fila de compute assíncrono;
-- fila de apresentação;
-- fila de aquisição de imagem;
+- game queue;
+- asynchronous compute queue;
+- presentation queue;
+- image acquisition queue;
 - pacing;
 - overlay/UI;
-- contagem de imagens e frames em voo;
-- métricas de frame real e interpolado.
+- image count and frames in flight;
+- real and interpolated frame metrics.
 
-### 5.4 Contrato de telemetria
+### 5.4 Telemetry contract
 
-Todo frame precisa carregar:
+Every frame must carry:
 
-- sequência;
-- tipo real ou interpolado;
-- tempo de trabalho excluindo frame limiter e vsync;
-- tempo de apresentação e latência;
-- backend e resolução;
-- título e build.
+- sequence;
+- real or interpolated type;
+- emulation work time excluding frame limiter and vsync;
+- presentation time and latency;
+- backend and resolution;
+- title and build.
 
-### 5.5 Contrato de áudio
+### 5.5 Audio contract
 
-O áudio do host precisa:
+Host audio must:
 
-- expor callback de baixa latência;
-- permitir formato negociado;
-- medir sub/overruns;
-- manter bufferização fora do caminho quente;
-- separar DSP do 3DS do transporte do host.
+- expose a low-latency callback;
+- allow a negotiated format;
+- measure underruns/overruns;
+- keep buffering outside the hot path;
+- separate the 3DS DSP from host transport.
 
-## 6. Mapa de crates alvo
+## 6. Target crate map
 
-Nenhum crate vazio deve ser criado antecipadamente. O mapa abaixo é alvo;
-cada crate entra quando a ação correspondente for executada.
+No empty crate should be created in advance. The map below is a target; each
+crate enters when the corresponding action runs.
 
-### 6.1 Núcleo e utilitários
+### 6.1 Core and utilities
 
-| Crate alvo | Responsabilidade | Pode depender de |
+| Target crate | Responsibility | May depend on |
 |---|---|---|
-| `neo-core` | tipos, erros, traits e invariantes básicas | nada de emulação ou host |
-| `neo-config` | configuração global, por jogo, migração e defaults | `neo-core` |
-| `neo-input` | entrada determinística e mapeamento de dispositivos | `neo-core` |
-| `neo-telemetry` | logs, eventos, métricas e esquema de amostras | `neo-core` |
-| `neo-loader` | NCCH/CCI/ELF, title IDs e regiões | `neo-core` |
-| `neo-memory` | mapa de memória guest, MMU/MPU e barramentos | `neo-core` |
-| `neo-cpu-arm11` | ARM/Thumb, exceções, CP15 e periféricos essenciais | `neo-core`, `neo-memory` |
-| `neo-gpu` | processamento de command lists PICA200 e contratos de renderer | `neo-core` |
-| `neo-dsp` | DSP, áudio guest e mixer | `neo-core` |
-| `neo-hle` | serviços, loader de sistema e filesystem virtual | `neo-core`, `neo-memory`, `neo-loader` |
-| `neo-system` | scheduler, ciclo de sistema e API pública do emulador | núcleo listado acima |
+| `neo-core` | types, errors, traits and basic invariants | no emulation or host |
+| `neo-config` | global and per-game configuration, migration and defaults | `neo-core` |
+| `neo-input` | deterministic input and device mapping | `neo-core` |
+| `neo-telemetry` | logs, events, metrics and sample schema | `neo-core` |
+| `neo-loader` | NCCH/CCI/ELF, title IDs and regions | `neo-core` |
+| `neo-memory` | guest memory map, MMU/MPU and buses | `neo-core` |
+| `neo-cpu-arm11` | ARM/Thumb, exceptions, CP15 and essential peripherals | `neo-core`, `neo-memory` |
+| `neo-gpu` | PICA200 command list processing and renderer contracts | `neo-core` |
+| `neo-dsp` | DSP, guest audio and mixer | `neo-core` |
+| `neo-hle` | services, system loader and virtual filesystem | `neo-core`, `neo-memory`, `neo-loader` |
+| `neo-system` | scheduler, system loop and public emulator API | core crates listed above |
 
-### 6.2 Host, renderers e apresentação
+### 6.2 Host, renderers and presentation
 
-| Crate alvo | Responsabilidade | Pode depender de |
+| Target crate | Responsibility | May depend on |
 |---|---|---|
-| `neo-audio-host` | transporte de áudio do host, callback e latência | `neo-dsp`, `neo-core` |
-| `neo-fsr-sys` | fronteira FFI do SDK AMD FSR, `unsafe` isolado | nada do núcleo |
-| `neo-frame-generation` | política de frame generation, câmera, jitter e estado | `neo-core`, `neo-gpu` |
-| `neo-present` | composição, captura, filas, pacing e interposer | `neo-core`, `neo-gpu`, `neo-telemetry` |
-| `neo-renderer-gl` | backend OpenGL/GLES | `neo-gpu`, `neo-core`, `glutin`, `glow` |
-| `neo-renderer-vk` | backend Vulkan | `neo-gpu`, `neo-core`, `ash` |
-| `neo-frontend-facade` | fachada de host compartilhada por frontends | `neo-system`, `neo-present`, `neo-audio-host`, `neo-config`, `neo-input`, `neo-telemetry` |
-| `neo-frontend-desktop` | frontend desktop com `winit` e `egui` | `neo-frontend-facade`, renderers e apresentação |
-| `neo-frontend-android` | futuro adaptador Android | `neo-frontend-facade` e renderadores |
-| `neo-frontend-libretro` | futuro adaptador libretro | `neo-frontend-facade` |
-| `neo-cli` | CLI, smoke tests e utilidades | `neo-frontend-facade`, `neo-telemetry`, ferramentas de teste |
-| `neo-difftest` | execução do harness diferencial e comparação | `neo-frontend-facade`, `neo-telemetry` |
+| `neo-audio-host` | host audio transport, callback and latency | `neo-dsp`, `neo-core` |
+| `neo-fsr-sys` | AMD FSR SDK FFI boundary, isolated `unsafe` | nothing from the core |
+| `neo-frame-generation` | frame generation policy, camera, jitter and state | `neo-core`, `neo-gpu` |
+| `neo-present` | composition, capture, queues, pacing and interposer | `neo-core`, `neo-gpu`, `neo-telemetry` |
+| `neo-renderer-gl` | OpenGL/GLES backend | `neo-gpu`, `neo-core`, `glutin`, `glow` |
+| `neo-renderer-vk` | Vulkan backend | `neo-gpu`, `neo-core`, `ash` |
+| `neo-frontend-facade` | host facade shared by frontends | `neo-system`, `neo-present`, `neo-audio-host`, `neo-config`, `neo-input`, `neo-telemetry` |
+| `neo-frontend-desktop` | desktop frontend with `winit` and `egui` | `neo-frontend-facade`, renderers and presentation |
+| `neo-frontend-android` | future Android adapter | `neo-frontend-facade` and renderers |
+| `neo-frontend-libretro` | future libretro adapter | `neo-frontend-facade` |
+| `neo-cli` | CLI, smoke tests and tools | `neo-frontend-facade`, `neo-telemetry`, test tools |
+| `neo-difftest` | differential harness execution and comparison | `neo-frontend-facade`, `neo-telemetry` |
 
-### 6.3 Regras de dependência
+### 6.3 Dependency rules
 
-1. `neo-core` não depende de host, GUI, GPU API, áudio host ou emulação.
-2. O núcleo pode depender de utilitários puros, mas nunca de `winit`, `egui`,
-   `glutin`, `glow`, `ash`, `cpal`, Android ou libretro.
-3. `neo-renderer-gl` e `neo-renderer-vk` implementam contratos definidos em
-   `neo-gpu`; não podem ser dependências do núcleo.
-4. `neo-present` depende de abstrações de apresentação e telemetria; backends
-   concretos entram por traits, não por acoplamento direto ao núcleo.
-5. `neo-fsr-sys` é o único crate com FFI de SDK de terceiros e concentra
+1. `neo-core` does not depend on host, GUI, GPU API, host audio or emulation.
+2. The core may depend on pure utilities, but never on `winit`, `egui`,
+   `glutin`, `glow`, `ash`, `cpal`, Android or libretro.
+3. `neo-renderer-gl` and `neo-renderer-vk` implement contracts defined in
+   `neo-gpu`; they cannot be dependencies of the core.
+4. `neo-present` depends on presentation abstractions and telemetry; concrete
+   backends enter through traits, not through direct coupling to the core.
+5. `neo-fsr-sys` is the only crate with third-party SDK FFI and concentrates
    `unsafe`.
-6. Frontends dependem da fachada, nunca o contrário.
-7. `neo-difftest` executa o Neo e o Legacy como processos separados; não há
-   dependência de código C++.
-8. Nenhuma dependência gráfica ou de UI entra em `neo-system` ou nos crates de
-   emulação.
-9. Novos crates só podem ser criados quando uma ação precisar deles.
+6. Frontends depend on the facade, never the opposite.
+7. `neo-difftest` runs Neo and Legacy as separate processes; there is no C++
+   code dependency.
+8. No graphics or UI dependency enters `neo-system` or emulation crates.
+9. New crates may only be created when an action needs them.
 
-## 7. Alternativas rejeitadas
+## 7. Rejected alternatives
 
-| Alternativa | Motivo |
+| Alternative | Reason |
 |---|---|
-| `eframe` como controlador principal | Esconde surface, loop e renderer; dificulta interposer |
-| `wgpu` como caminho principal | Abstrai swapchain e filas; risco para substituição exigida pelo FSR |
-| Vulkan sem OpenGL | Viola a paridade permanente |
-| OpenGL sem Vulkan | Viola a paridade permanente |
-| Áudio nativo em cada plataforma | Custo inicial excessivo sem ganho de arquitetura |
-| GUI acoplada ao núcleo | Impede desktop, Android e libretro compartilharem o mesmo núcleo |
+| `eframe` as the main controller | Hides surface, loop and renderer; makes the interposer difficult |
+| `wgpu` as the main path | Abstracts swapchain and queues; risk for the replacement required by FSR |
+| Vulkan without OpenGL | Violates permanent parity |
+| OpenGL without Vulkan | Violates permanent parity |
+| Native audio on each platform | Excessive initial cost without architecture gain |
+| GUI coupled to the core | Prevents desktop, Android and libretro from sharing the same core |
 
-## 8. Riscos registrados
+## 8. Recorded risks
 
-- **Interoperabilidade OpenGL/Vulkan:** a frame generation depende do caminho
-  Vulkan; a arquitetura precisa separar renderer de apresentação e testar a
-  viabilidade da composição na `N1.A4` e `N4.A5`.
-- **Android:** a separação de frontends reduz retrabalho, mas o custo de ciclo
-  de vida e empacotamento continua sendo fase futura.
-- **libretro:** o adaptador não pode comprometer os contratos de apresentação
-  exigidos pelo primeiro alpha.
+- **OpenGL/Vulkan interoperability:** frame generation depends on the Vulkan
+  path; the architecture must separate renderer from presentation and test
+  feasibility in `N1.A4` and `N4.A5`.
+- **Android:** decoupled frontends reduce rework, but lifecycle and packaging
+  cost remain future work.
+- **libretro:** the adapter cannot compromise the presentation contracts
+  required by the first alpha.
 
-## 9. Fontes
+## 9. Sources
 
 - [`architecture_research.md`](architecture_research.md)
 - [`licenses.md`](licenses.md)
