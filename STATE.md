@@ -71,6 +71,56 @@ o código do emulador C++/Citra/Azahar**. Consequências permanentes:
 - atribuição: pesquisa de terceiros usada no desenvolvimento continua
   documentada e preservada, mesmo em clean-room.
 
+### 2026-12-16 — Vulkan e FSR 3 são requisitos permanentes (desenvolvedor)
+
+Decisão do desenvolvedor, aplicada como emenda à governança em 2026-12-16:
+
+- **Vulkan é cidadão de primeira classe** no Neo: paridade de features, testes
+  e validação com OpenGL. Divergência deliberada em relação ao Legacy, onde os
+  cenários Vulkan foram adiados ao RC.
+- **Frame generation da linha FSR 3 é requisito do primeiro alpha**, entregue
+  por um interposer de apresentação moderno e limpo. Justificativa do
+  desenvolvedor: a feature é extremamente atrelada ao código (apresentação,
+  pacing, filas, jitter, dados de câmera, composição de UI, contagem de
+  imagens) e encaixá-la depois significaria refazer a apresentação.
+- Regras permanentes em `AGENTS.md` §7; pesquisa em
+  `docs/fsr3_frame_generation.md`; roadmap ajustado (`N0.A3`, `N1.A4`,
+  `N4.A5`, `N6.A1` e a definição do Neo Alpha/Beta 1).
+
+### 2026-12-16 — Pesquisa web: linha FSR 3 em dezembro de 2026
+
+Etapa 2 do fluxo de dúvida (`AGENTS.md` §4). Fontes completas em
+`docs/fsr3_frame_generation.md`. Resumo do que foi apurado:
+
+- "FSR 3" é hoje uma família dentro do **AMD FSR SDK 2.4** ("Redstone",
+  28/10/2026): Upscaling 4.1.2 (ML), Frame Generation 4.0.2 (ML, exige RDNA 4 e
+  Windows 11) e a linha analítica **3.1.6/3.1.7** como fallback universal; a
+  API escolhe o caminho sozinha.
+- **Vulkan alcançou paridade de features com DX12 no SDK 2.4**; a integração em
+  Vulkan é por binários/SDK integrados à aplicação, não por melhoria de driver.
+- O mecanismo moderno é a **substituição de `VkSwapchainKHR`** com ponteiros
+  de substituição (`vkGetSwapchainImagesKHR`, `vkAcquireNextImageKHR`,
+  `vkQueuePresentKHR`, `vkSetHdrMetadataEXT`, `create/destroy FFXAPI`,
+  `getLastPresentCount`), **quatro filas explícitas** (jogo, compute assíncrono,
+  apresentação, aquisição de imagem), duas threads internas de pacing/UI e
+  composição de UI atribuída a uma fila.
+- Requisitos de dados: ordem de chamada obrigatória (`ffxConfigure` →
+  PrepareV2 → dispatch) e **dados de câmera obrigatórios** no PrepareV2.
+- Frame rate mínimo de entrada: 60 FPS (analítica) e 30 FPS (ML); abaixo disso
+  há artefatos — registrado como reforço de que frame generation não substitui
+  corrigir desempenho.
+- **Licença:** os fontes dos efeitos são MIT; os binários assinados do SDK
+  (`Kits/FidelityFX/signedbin/`) têm licença AMD mais restritiva (redistribuição
+  binária, sem reverse engineering). Há divergência pública de leitura sobre os
+  binários; a auditoria entra na `N0.A2`.
+- **Linux/Android:** sem suporte oficial (issue #85 aberta desde 2024). Caminhos
+  não oficiais documentados: fork Linux (frame interpolation por swapchain
+  explicitamente não suportada), patch macOS/MoltenVK e uma camada Vulkan
+  genérica de interposição (MIT) que prova o caminho "interposer".
+- Consequência para o Neo: em Linux/Android, compilar os **fontes MIT** do SDK
+  e escrever a própria camada de substituição de swapchain, usando a API da AMD
+  como especificação.
+
 ### 2026-12-16 — Licença do Neo: aberta (`N0.A2`)
 
 O desenvolvedor optou por decidir a licença depois, já com o clean-room
@@ -104,7 +154,8 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | N0.A1.M1 | Estrutura de governança criada e repositório inicializado | `9b6aeb9` |
 | N0.A1.M2 | Charter apresentado; proveniência decidida em clean-room; licença mantida em aberto para a `N0.A2` | `f55debb` |
 | N0.A1.M3 | Coerência `AGENTS.md` ↔ `TODO.md` ↔ `STATE.md` ↔ `.local_todo.md` verificada | `f55debb` |
-| N0.A1 (emenda) | Legacy definido como base filosófica e técnica absoluta; fluxo de dúvida Legacy → Web → desenvolvedor registrado em `AGENTS.md` §4, `README.md` e `STATE.md` | pendente |
+| N0.A1 (emenda 1) | Legacy definido como base filosófica e técnica absoluta; fluxo de dúvida Legacy → Web → desenvolvedor | `860ae04` |
+| N0.A1 (emenda 2) | Vulkan e frame generation (linha FSR 3) definidos como requisitos permanentes; pesquisa web registrada em `docs/fsr3_frame_generation.md`; roadmap ajustado | pendente |
 
 ### Validação da N0.A1
 
@@ -131,8 +182,9 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 
 ## Ponto exato de parada
 
-`N0.A1` concluída e commitada; `TODO.md` marcado. Aguardando confirmação do
-desenvolvedor para seguir. Próxima ação: `N0.A2` — escolher a licença do Neo,
-já com o clean-room fechado. Depois dela, `N0.A3` — arquitetura (backends,
-frontend, áudio, divisão em crates), vertical slice (boot → homescreen → um
-jogo jogável) e o contrato de migração de dados.
+Governança fechada para os requisitos permanentes (Legacy como base absoluta,
+clean-room, Vulkan e FSR 3). Próxima ação: `N0.A2` — escolher a licença do Neo,
+que agora inclui a **auditoria do SDK AMD FSR** (fontes MIT dos efeitos,
+binários assinados sob licença restritiva). Depois dela, `N0.A3` — arquitetura
+(backends, frontend, áudio, crates, **interposer de apresentação com frame
+generation**), vertical slice e contrato de migração de dados.

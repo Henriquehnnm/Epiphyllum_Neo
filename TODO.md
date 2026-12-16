@@ -20,8 +20,10 @@ da ação ativa pertencem exclusivamente a `.local_todo.md`.
 O Neo reusa o alinhamento de Betas do Epiphyllum como espelho de qualidade,
 com entregas próprias:
 
-- **Neo Beta 1**: núcleo confiável — boot, homescreen e um jogo comercial
-  jogável de ponta a ponta, com teste diferencial contra o C++.
+- **Neo Alpha/Beta 1**: núcleo confiável — boot, homescreen e um jogo comercial
+  jogável de ponta a ponta, com teste diferencial contra o C++, **Vulkan em
+  paridade de features com OpenGL e frame generation (linha FSR 3) integrada
+  pelo interposer de apresentação**.
 - **Neo Beta 2**: paridade medida nos títulos-alvo (Xenoblade Chronicles 3D e
   Sonic & All-Stars Racing Transformed), com os mesmos limites de queda de
   quadros do C++.
@@ -53,6 +55,10 @@ e licença e desenhar a vertical slice que define o que "substituir" significa.
 - [ ] **N0.A3 — Definir a arquitetura-alvo e a vertical slice**
   - Escolher backends gráficos, frontend, áudio e a divisão em crates.
   - Definir a vertical slice: boot → homescreen → um jogo jogável.
+  - Definir a arquitetura do interposer de apresentação com frame generation
+    (linha FSR 3) e o caminho do SDK AMD: fontes MIT compilados em
+    Linux/Android, binários assinados no Windows, sempre pela API de substituição
+    de swapchain.
   - Definir o critério de "substituir" e o contrato de migração de dados.
 
 ## N1 — Fundação técnica e ferramental
@@ -63,6 +69,12 @@ teste diferencial contra o C++.
 - [ ] **N1.A1 — Cargo workspace e build reproduzível**
 - [ ] **N1.A2 — Observabilidade: logging, métricas e o harness diferencial**
 - [ ] **N1.A3 — CLI mínimo e alvo de teste inicial**
+- [ ] **N1.A4 — Preparar o SDK de frame generation (AMD FSR) para Linux e Android**
+  - Avaliar o build dos fontes MIT do SDK 2.4+ para Linux e para o Android NDK,
+    com atribuição preservada e auditoria de licença.
+  - Definir os crates e a FFI da camada de apresentação que adotará a API de
+    substituição de swapchain.
+  - Pesquisa de referência: `docs/fsr3_frame_generation.md`.
 
 ## N2 — CPU ARM11 MPCore
 
@@ -90,6 +102,14 @@ diferencial de frames contra o C++.
 - [ ] **N4.A2 — Rasterização e fixed-function (luz de vértice, blending)**
 - [ ] **N4.A3 — Tradução de shader para o backend alvo**
 - [ ] **N4.A4 — Apresentação e composição das telas**
+  - Duas viewports/olhos do 3DS e 3D slider no layout de saída.
+- [ ] **N4.A5 — Interposer de apresentação com frame generation**
+  - Adotar a API de substituição de swapchain da AMD: quatro filas (jogo,
+    compute assíncrono, apresentação, aquisição de imagem), pacing e composição
+    de UI em fila explícita.
+  - Fallback determinado quando GPU/API não suportar; frame interpolado nunca
+    contado como frame real nas métricas.
+  - Detalhamento: `docs/fsr3_frame_generation.md` e `AGENTS.md` §7.
 
 ## N5 — Áudio, entrada e temporização
 
@@ -103,6 +123,8 @@ diferencial de frames contra o C++.
 **Objetivo:** interface utilizável, configuração persistente e ajuste por jogo.
 
 - [ ] **N6.A1 — Frontend e configuração persistente**
+  - Inclui os controles de frame generation: liga/desliga, aviso de suporte e
+    indicação de latência, com o frame interpolado marcado no overlay.
 - [ ] **N6.A2 — Ajustes por jogo, hotkeys e ferramentas de debug**
 
 ## N7 — Compatibilidade comercial

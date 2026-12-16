@@ -187,7 +187,77 @@ emulação.
 - A máquina de referência é a mesma do projeto C++ (7,4 GiB de RAM): builds
   fracionados (`CARGO_BUILD_JOBS=2`, `nice`), sem trabalho pesado em paralelo.
 
-## 7. Cutover e convivência com o C++
+## 7. Vulkan e FSR 3: requisitos permanentes
+
+Decisão do desenvolvedor em 2026-12-16, registrada como regra permanente.
+
+### 7.1 Vulkan é cidadão de primeira classe
+
+- Vulkan e OpenGL têm **paridade de features, testes e validação**. Nenhum
+  recurso pode existir "só em Vulkan" ou "só em OpenGL".
+- A validação dos dois backends é obrigatória (CI, testes e, quando disponível,
+  validation layers em Vulkan).
+- **Divergência deliberada em relação ao Legacy:** no C++ os cenários Vulkan
+  foram adiados ao RC; no Neo o Vulkan é de primeira classe desde o início,
+  porque a frame generation depende do caminho Vulkan.
+- Os dois renderers seguem as regras de caminho quente da seção 6 (sem alocação
+  por frame, sem `waitIdle` na apresentação, cache por destino e dimensões,
+  vida de frames em voo e barreiras corretas).
+
+### 7.2 Frame generation (linha FSR 3) é requisito do primeiro alpha
+
+- O **primeiro alpha do Neo precisa entregar frame generation funcional**, por
+  meio de um interposer de apresentação próprio, integrado à linha AMD FSR
+  (SDK 2.4+: Upscaling 4.x e Frame Generation 4.x, com a versão analítica
+  3.1.6/3.1.7 como fallback universal).
+- Justificativa registrada pelo desenvolvedor: a feature é extremamente atrelada
+  ao código — apresentação, pacing, filas, jitter, dados de câmera, composição
+  de UI e contagem de imagens de swapchain — e encaixá-la depois significaria
+  refazer a apresentação.
+- Pesquisa, requisitos e arquitetura de referência:
+  [`docs/fsr3_frame_generation.md`](docs/fsr3_frame_generation.md).
+
+### 7.3 Regras do interposer de apresentação
+
+- "Moderno e limpo" significa usar a **API oficial de substituição de swapchain
+  da AMD como especificação**: a camada do Neo é dona das suas filas (jogo,
+  compute assíncrono, apresentação, aquisição de imagem), do pacing e da
+  composição de UI.
+- Proibido: hooking genérico de processo, injeção global e caminhos que dependam
+  de binários assinados de uma única plataforma. Em Linux e Android, compilar os
+  fontes MIT do SDK junto com o Neo, com atribuição preservada.
+- Sempre existe caminho de fallback: GPU ou API sem suporte → frame generation
+  desligada, apresentação normal e aviso claro ao usuário. Nunca degradação
+  silenciosa.
+- Frame interpolado **não** conta como frame real nas medições de desempenho.
+
+### 7.4 Frame generation não é desculpa para emulador lento
+
+- As metas de desempenho do Neo valem para os frames reais. Frame generation é
+  feature de apresentação sobre um emulador que já cumpre os alvos; ela não
+  substitui a correção de stalls.
+- A linha analítica foi desenhada para entrada de pelo menos 60 FPS (30 FPS na
+  linha ML): abaixo disso há artefatos. O objetivo de desempenho continua sendo
+  eliminar as quedas para a casa dos 10 FPS.
+- O custo de latência da frame generation é medido e informado ao usuário
+  (configuração e overlay).
+
+### 7.5 Acoplamentos que o código respeita desde o início
+
+- filas explícitas: jogo, compute assíncrono, apresentação e aquisição de imagem;
+- contagem de imagens do swapchain e frames em voo coerentes com o quadro
+  intermediário gerado;
+- câmera jitter explícito e resetável; dados de câmera disponíveis para a
+  interpolação;
+- motion vectors: o 3DS não os produz — integração via optical flow, com a
+  limitação de qualidade registrada;
+- pacing: apresentação com vsync desligado e timing controlado; frame real e
+  frame interpolado distinguíveis nas métricas;
+- composição de UI/overlay atribuída a uma fila explícita;
+- as duas viewports/olhos do 3DS e o 3D slider têm decisão de arquitetura
+  própria para interpolação e dados de câmera.
+
+## 8. Cutover e convivência com o C++
 
 - O objetivo final é substituir a codebase atual. Isso exige um **contrato de
   migração** definido cedo, não no fim: chaves de configuração, ajustes por
@@ -202,7 +272,7 @@ emulação.
 - O Legacy continua sendo a referência quando o assunto for filosofia de
   produto, identidade, alvos de compatibilidade ou comportamento esperado.
 
-## 8. Definição de pronto
+## 9. Definição de pronto
 
 Uma microação está pronta quando:
 
