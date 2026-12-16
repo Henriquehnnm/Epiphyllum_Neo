@@ -8,11 +8,10 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 
 - Fase: N0 — Governança, charter e arquitetura-alvo
 - Ação: N0.A3 — Definir a arquitetura-alvo e a vertical slice
-- Microação: N0.A3.M3 — Escolher frontend, áudio e estratégia de plataforma
-- Ponto de parada: `N0.A3.M2` concluída e commitada; `N0.A3.M3` em execução. A
-  pesquisa de stack está registrada, mas frontend, backends gráficos, áudio e
-  estratégia de plataforma permanecem pendentes de escolha explícita do
-  desenvolvedor.
+- Microação: N0.A3.M4 — Definir crates e contratos entre host e núcleo
+- Ponto de parada: `N0.A3.M3` concluída e commitada; `N0.A3.M4` em execução.
+  Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash` e
+  `cpal`, com frontends desacoplados para mobile futuro e libretro.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -202,7 +201,8 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | Microação | Resultado | Commit |
 |---|---|---|
 | N0.A3.M1 | Ação aberta; escopo arquitetural e decisões obrigatórias registradas | `71021e2` |
-| N0.A3.M2 | Pesquisa de stack registrada em `docs/architecture_research.md`; `wgpu` avaliado como insuficiente para o controle de swapchain exigido pelo interposer | neste commit |
+| N0.A3.M2 | Pesquisa de stack registrada em `docs/architecture_research.md`; `wgpu` avaliado como insuficiente para o controle de swapchain exigido pelo interposer | `8ecec97` |
+| N0.A3.M3 | Stack escolhido: `winit`, `egui`/`egui-winit`, `glutin`/`glow`, `ash`, `cpal`; frontends desacoplados para mobile e libretro | neste commit |
 
 ## Pendências e riscos
 
@@ -221,4 +221,5 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 
 A `N0.A1` e a `N0.A2` estão concluídas. A ação ativa é `N0.A3`: arquitetura,
 backends, frontend, áudio, crates, **interposer de apresentação com frame
-generation**, vertical slice e contrato de migração de dados.
+generation**, vertical slice e contrato de migração de dados. O stack já está
+decidido e registrado em `docs/architecture.md`.
