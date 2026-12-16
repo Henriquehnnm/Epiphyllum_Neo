@@ -148,7 +148,7 @@ A pesquisa no Legacy é de **conhecimento**, nunca de transcrição:
 - o resultado prático do fluxo é uma **especificação própria em Rust**, não um
   espelho do código C++.
 
-## 5. Decisões de arquitetura que são do charter
+## 6. Decisões de arquitetura que são do charter
 
 Estas decisões são do desenvolvedor e ficam registradas em `STATE.md`; nenhuma
 delas pode ser "decidida" pelo assistente sozinho:
@@ -167,7 +167,7 @@ Enquanto essas decisões não estiverem fechadas, o trabalho permitido é
 governança, documentação, arquitetura e ferramental de teste — nunca código de
 emulação.
 
-## 5. Regras técnicas permanentes
+## 7. Regras técnicas permanentes
 
 - Rust estável, edição definida no workspace; `rustfmt` e `clippy -D warnings`
   limpos antes de qualquer commit.
@@ -187,7 +187,7 @@ emulação.
 - A máquina de referência é a mesma do projeto C++ (7,4 GiB de RAM): builds
   fracionados (`CARGO_BUILD_JOBS=2`, `nice`), sem trabalho pesado em paralelo.
 
-## 6. Cutover e convivência com o C++
+## 8. Cutover e convivência com o C++
 
 - O objetivo final é substituir a codebase atual. Isso exige um **contrato de
   migração** definido cedo, não no fim: chaves de configuração, ajustes por
@@ -202,7 +202,7 @@ emulação.
 - O Legacy continua sendo a referência quando o assunto for filosofia de
   produto, identidade, alvos de compatibilidade ou comportamento esperado.
 
-## 7. Definição de pronto
+## 9. Definição de pronto
 
 Uma microação está pronta quando:
 
