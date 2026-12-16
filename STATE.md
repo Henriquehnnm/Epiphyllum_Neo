@@ -6,12 +6,11 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
 
 ## Posição atual
 
-- Fase: N0 — Governança, charter e arquitetura-alvo (em fechamento)
-- Ação: fechamento da fase `N0`, autorizado pelo desenvolvedor
-- Microação: N0.CLOSE — Validar e fechar a fase
-- Ponto de parada: `N0.CLOSE` em execução. Após o commit, a fase `N0` fica
-  concluída localmente, sem push, e a próxima fase será `N1` — fundação técnica
-  e ferramental.
+- Fase: N1 — Fundação técnica e ferramental
+- Ação: N1.A1 — Cargo workspace e build reproduzível
+- Microação: N1.A1.M2 — Definir workspace, toolchain e lints centrais
+- Ponto de parada: `N1.A1.M1` concluída e commitada; `N1.A1.M2` em execução. A
+  fase `N0` está fechada localmente; o workspace Rust começará agora.
 - Branch: `master` (local; **sem remote configurado**)
 - Situação: repositório criado em 2026-12-16, governança inicializada e
   coerente, proveniência fechada em clean-room, nenhum código ainda.
@@ -23,7 +22,8 @@ executadas e o ponto exato de retomada. Ele não substitui o roadmap em
   `STATE.md`, `.local_todo.md`), adaptada a um projeto greenfield em Rust.
 - Proveniência decidida: **clean-room**; teste diferencial por execução do
   binário C++.
-- Ação ativa: nenhuma — `N0.A1`, `N0.A2` e `N0.A3` concluídas.
+- Ação ativa: `N1.A1` — Cargo workspace e build reproduzível.
+- Fase `N0` fechada localmente sem push, por ausência de remote.
 - Licença fechada: `MIT OR Apache-2.0`; titularidade `N0.A2`.
 - Arquivos legais criados: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` e
   `docs/licenses.md`.
@@ -227,6 +227,12 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 | N0.A3.M7 | Contrato de migração, convivência, save states, cache de shader e critério de cutover definidos em `docs/migration.md` | `cc80d96` |
 | N0.A3.M8 | Validação final e conclusão da ação: roadmap, README e documentos arquiteturais coerentes; nenhum código criado | neste commit |
 
+## Histórico da fase N1
+
+| Ação | Microação | Resultado | Commit |
+|---|---|---|---|
+| N1.A1 | M1 | Ação aberta; escopo do workspace e restrições de build registradas | neste commit |
+
 ## Pendências e riscos
 
 - **Paridade nunca fecha:** risco clássico de rewrite. Mitigação já registrada
@@ -242,7 +248,6 @@ a etapa 3. Registrada em `AGENTS.md` §4 e no `README.md`.
 
 ## Ponto exato de parada
 
-A fase `N0` está fechada localmente. `N0.A1`, `N0.A2` e `N0.A3` foram validadas
-sem push porque não há remote configurado; esse fechamento vale como registro
-local exigido por `AGENTS.md`. A próxima fase é `N1` — fundação técnica e
-ferramental.
+A fase `N0` está fechada localmente. A ação ativa é `N1.A1`: construir o
+workspace Rust, fixar toolchain e lint, criar o primeiro crate mínimo e fechar
+a ação com validação completa.
