@@ -14,10 +14,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N1 — Technical foundation and tooling
 - Action: N1.A3 — Minimal CLI and initial test target
-- Microaction: N1.A3.M4 — Add CLI smoke integration tests and fixtures
-- Stop point: `N1.A3.M3` concluded and committed; `N1.A3.M4` in progress.
-  Synthetic frame commands, telemetry report and `key=value` manifest
-  validation are validated.
+- Microaction: N1.A3.M5 — Document the CLI, run full validation and close the action
+- Stop point: `N1.A3.M4` concluded and committed; `N1.A3.M5` in progress.
+  CLI smoke integration tests and text manifest fixtures are validated.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
