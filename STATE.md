@@ -14,9 +14,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N1 — Technical foundation and tooling
 - Action: N1.A3 — Minimal CLI and initial test target
-- Microaction: N1.A3.M1 — Open the action and fix the CLI and test-target scope
-- Stop point: `N1.A3.M1` in progress. The CLI and serialization choice is
-  recorded before any crate is created.
+- Microaction: N1.A3.M3 — Implement the initial test-target commands
+- Stop point: `N1.A3.M2` concluded and committed; `N1.A3.M3` in progress.
+  The `neo-cli` crate, deterministic parser and `doctor` command are validated.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -302,7 +302,8 @@ Recorded in:
 
 | Microaction | Result | Commit |
 |---|---|---|
-| N1.A3.M1 | Action opened; CLI and test-target scope fixed with zero third-party dependencies and own deterministic `key=value` manifest format | this commit |
+| N1.A3.M1 | Action opened; CLI and test-target scope fixed with zero third-party dependencies and own deterministic `key=value` manifest format | `338da45` |
+| N1.A3.M2 | `neo-cli` crate created with deterministic parser, `doctor`, `version` and `help` commands; 9 unit tests pass and no third-party dependency introduced | this commit |
 
 ## N0.A4 history
 
