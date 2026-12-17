@@ -200,6 +200,22 @@ Developer decision when reopening phase `N0` as `N0.A4`:
 
 Policy: [`docs/language_policy.md`](docs/language_policy.md).
 
+### 2026-12-17 — Extreme performance as a first-class goal (developer)
+
+Developer decision, applied as a governance amendment: alongside modernity,
+Neo's focus is **extreme performance — host overhead as close to zero as
+possible; the better Neo leverages the hardware to run the game, the better**.
+It is a first-order design goal, not a later optimization pass.
+
+Recorded in:
+
+- `AGENTS.md` §1 (identity and scope) and §6 (permanent technical rules:
+  performance is part of correctness; measured, never guessed; hardware used as
+  fully as the platform allows, with deterministic fallbacks);
+- `docs/architecture.md` §1, permanent principle 8;
+- `TODO.md` (macro alignment), `README.md` and `.local_todo.md` (locked
+  decisions).
+
 ## N0.A1 history
 
 | Microaction | Result | Commit |
@@ -267,6 +283,7 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 |---|---|---|
 | N1.A2.M1 | Action opened; telemetry and differential harness scope recorded | `ce184f9` |
 | N1.A2.M2 | Paused by the developer on 2026-12-16; partial `neo-telemetry` foundation preserved in local stash `N1.A2.M2 partial neo-telemetry` | this commit |
+| N1.A2 (amendment) | Governance amended on 2026-12-17: extreme performance and near-zero overhead recorded as a permanent principle in `AGENTS.md`, `docs/architecture.md`, `TODO.md`, `README.md` and `.local_todo.md` | this commit |
 
 ## N0.A4 history
 
@@ -305,4 +322,6 @@ Policy: [`docs/language_policy.md`](docs/language_policy.md).
 `N1.A2` is active and paused at the end of 2026-12-16 during `N1.A2.M2`. The
 partial telemetry work is preserved in local stash
 `N1.A2.M2 partial neo-telemetry`. Tomorrow, restore that stash, finish
-`metrics.rs` and `recorder.rs`, then run the complete validation set.
+`metrics.rs` and `recorder.rs`, then run the complete validation set. The
+2026-12-17 governance amendment (extreme performance) does not change the stop
+point.

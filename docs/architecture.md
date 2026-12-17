@@ -23,6 +23,12 @@ next actions: `N1` onward must implement contracts compatible with it.
    in metrics.
 7. **Clean-room.** Third-party frameworks and libraries are allowed if their
    license is audited.
+8. **Extreme performance, near-zero overhead.** Modernity is not enough: Neo
+   must leave as much of the user's hardware as possible to the game. Host
+   overhead stays as close to zero as possible — no unnecessary allocations,
+   copies, locks, dynamic dispatch, synchronizations or host round-trips on
+   the hot path; hardware capabilities are exploited wherever they measurably
+   help, with deterministic fallbacks.
 
 ## 2. Chosen stack
 

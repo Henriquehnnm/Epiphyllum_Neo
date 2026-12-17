@@ -4,6 +4,11 @@
 (Nintendo 3DS emulator), maintained in parallel — the Epiphyllum C++ emulator
 continues as a distribution product and is not abandoned.
 
+Alongside modernity, Neo's goal is **extreme performance**: host overhead as
+close to zero as possible, so the user's hardware is spent on running the
+game. The closer to the metal the emulator goes, the better
+(`AGENTS.md` §1 and §6; [`docs/architecture.md`](docs/architecture.md) §1).
+
 Neo runs at its own pace, "slowly and steadily", with a long-term goal: one day
 work well enough to replace the current codebase, with documented data
 migration.

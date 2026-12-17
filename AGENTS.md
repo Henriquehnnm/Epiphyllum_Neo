@@ -16,6 +16,11 @@ Epiphyllum emulator. It applies to every change in this repository.
   coexistence: Neo never blocks a C++ delivery.
 - Neo must not be presented as affiliated with, endorsed by, or authorized by
   Nintendo.
+- Alongside modernity, Neo exists for **extreme performance**: host overhead as
+  close to zero as possible. The better Neo leverages the user's hardware to
+  run the game, the better. This is a first-order design goal, not a later
+  optimization pass; every layer on the execution path is judged by how much
+  hardware capacity it leaves to the game.
 
 ## 2. Governance hierarchy
 
@@ -171,6 +176,14 @@ them may be "decided" by the assistant alone:
   `clippy -D warnings` clean before any commit.
 - Prefer explicit types, `Result` over `panic`, RAII resources and no per-frame
   allocation on the hot path.
+- **Performance is part of correctness.** The hot path — CPU execution loop,
+  memory access, command processing, shader binding and presentation — carries
+  near-zero host overhead: no avoidable copy, lock, dynamic dispatch, host
+  round-trip or synchronization, and no allocation per frame. Decisions are
+  measured with real frames, never guessed; a measured regression is a defect.
+- Use the host hardware as fully as the platform allows (cores, vector units,
+  GPU compute where it measurably helps), with deterministic fallbacks where a
+  capability is absent.
 - Unit tests per module and integration tests per vertical slice; use known
   test vectors when they exist (ARM, shader translation).
 - **Differential testing is mandatory** wherever an oracle exists: the

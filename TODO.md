@@ -19,7 +19,9 @@ microactions of the active action belong exclusively to `.local_todo.md`.
 ## Macro alignment
 
 Neo reuses the Epiphyllum Beta alignment as a quality mirror, with its own
-deliverables:
+deliverables. Extreme performance is a first-class goal from the first line of
+code: host overhead as close to zero as possible, with the hardware used as
+fully as possible for the game (`AGENTS.md` §1 and §6).
 
 - **Neo Alpha/Beta 1**: reliable core — boot, homescreen and one commercial
   game playable end to end, with differential testing against C++, **Vulkan at
