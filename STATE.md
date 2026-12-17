@@ -14,10 +14,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N1 — Technical foundation and tooling
 - Action: N1.A2 — Observability: logging, metrics and differential harness
-- Microaction: N1.A2.M3 — Create the differential harness foundations
-- Stop point: `N1.A2.M2` concluded and committed; `N1.A2.M3` in progress.
-  The telemetry crate, metrics for real frames and bounded recorder are
-  validated.
+- Microaction: N1.A2.M4 — Wire validation and close the action
+- Stop point: `N1.A2.M3` concluded and committed; `N1.A2.M4` in progress.
+  The differential manifest model, SHA-256 hashing and synthetic comparison
+  primitives are validated.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -30,7 +30,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
 - Active action: `N1.A2` — observability: logging, metrics and differential
-  harness; `N1.A2.M2` completed on 2026-12-17.
+  harness; `N1.A2.M3` completed on 2026-12-17.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -284,7 +284,8 @@ Recorded in:
 | N1.A2.M1 | Action opened; telemetry and differential harness scope recorded | `ce184f9` |
 | N1.A2.M2 | Paused by the developer on 2026-12-16; partial `neo-telemetry` foundation preserved in local stash `N1.A2.M2 partial neo-telemetry` | `e4f2404` |
 | N1.A2 (amendment) | Governance amended on 2026-12-17: extreme performance and near-zero overhead recorded as a permanent principle in `AGENTS.md`, `docs/architecture.md`, `TODO.md`, `README.md` and `.local_todo.md` | `920a24f` |
-| N1.A2.M2 | Resumed on 2026-12-17; `neo-telemetry` completed with frame samples, logging boundary, real-frame metrics, deterministic text/CSV reports and bounded recorder; 18 tests pass and all quality gates pass | this commit |
+| N1.A2.M2 | Resumed on 2026-12-17; `neo-telemetry` completed with frame samples, logging boundary, real-frame metrics, deterministic text/CSV reports and bounded recorder; 18 tests pass and all quality gates pass | `ca83a2b` |
+| N1.A2.M3 | `neo-difftest` created with versioned manifest validation, pure-Rust SHA-256 with NIST vectors, deterministic synthetic frame/audio generators and comparison primitives; 28 tests pass and no third-party dependency introduced | this commit |
 
 ## N0.A4 history
 
@@ -320,6 +321,7 @@ Recorded in:
 
 ## Exact stop point
 
-`N1.A2` is active. `N1.A2.M2` was completed and committed on 2026-12-17 after
-restoring the daily-pause stash. The current microaction is `N1.A2.M3`: create
-the differential harness foundations in `neo-difftest`.
+`N1.A2` is active. `N1.A2.M3` was completed and committed on 2026-12-17. The
+current microaction is `N1.A2.M4`: wire validation documentation, run the
+complete `N1.A2` validation set, close the action in `TODO.md`, push to
+`origin/master` without `--force`, and stop for confirmation.

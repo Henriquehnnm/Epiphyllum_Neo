@@ -7,6 +7,14 @@ name = "neo-core"
 version = "0.1.0"
 
 [[package]]
+name = "neo-difftest"
+version = "0.1.0"
+dependencies = [
+ "neo-core",
+ "neo-telemetry",
+]
+
+[[package]]
 name = "neo-telemetry"
 version = "0.1.0"
 dependencies = [

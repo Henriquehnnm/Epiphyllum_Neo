@@ -64,8 +64,12 @@ be recorded with source and date.
 
 ## 4. Third-party inventory
 
-No runtime dependency has been introduced until this action. The first crate
-should only be created when `N1.A1` runs.
+No third-party runtime dependency has been introduced. The workspace currently
+contains only internal crates: `neo-core`, `neo-telemetry` and `neo-difftest`.
+
+`neo-difftest` implements SHA-256 directly from the public FIPS 180-4
+specification, so hashing adds no third-party crate, license or attribution
+obligation.
 
 The only third-party component already audited is the **AMD FSR SDK**. The
 audit is in [`fsr3_license_audit.md`](fsr3_license_audit.md).

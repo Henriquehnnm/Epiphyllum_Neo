@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/neo-core", "crates/neo-telemetry"]
+members = ["crates/neo-core", "crates/neo-telemetry", "crates/neo-difftest"]
 
 [workspace.package]
 version = "0.1.0"
