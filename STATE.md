@@ -15,8 +15,8 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Phase: N1 — Technical foundation and tooling
 - Action: none after `N1.A2`
 - Microaction: N1.A2.M4 — Wire validation and close the action
-- Stop point: `N1.A2.M4` concluded and committed locally. The action is ready
-  to be pushed to `origin/master`; the next action is `N1.A3`.
+- Stop point: `N1.A2.M4` concluded, committed and pushed to `origin/master`
+  without `--force`. The next action is `N1.A3`.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -284,7 +284,7 @@ Recorded in:
 | N1.A2 (amendment) | Governance amended on 2026-12-17: extreme performance and near-zero overhead recorded as a permanent principle in `AGENTS.md`, `docs/architecture.md`, `TODO.md`, `README.md` and `.local_todo.md` | `920a24f` |
 | N1.A2.M2 | Resumed on 2026-12-17; `neo-telemetry` completed with frame samples, logging boundary, real-frame metrics, deterministic text/CSV reports and bounded recorder; 18 tests pass and all quality gates pass | `ca83a2b` |
 | N1.A2.M3 | `neo-difftest` created with versioned manifest validation, pure-Rust SHA-256 with NIST vectors, deterministic synthetic frame/audio generators and comparison primitives; 28 tests pass and no third-party dependency introduced | `62ae2f1` |
-| N1.A2.M4 | New crates linked in `docs/build.md` and `docs/testing.md`; complete validation passed; action closed in `TODO.md` | this commit |
+| N1.A2.M4 | New crates linked in `docs/build.md` and `docs/testing.md`; complete validation passed; action closed in `TODO.md` | `89d23c8` |
 
 ### N1.A2 validation (2026-12-17)
 
@@ -332,6 +332,7 @@ Recorded in:
 
 ## Exact stop point
 
-`N1.A2.M4` is concluded and committed locally. The active action is none; the
-next action is `N1.A3` — minimal CLI and initial test target. The `N1.A2` action
-is ready to be pushed to `origin/master`.
+`N1.A2` is concluded, committed and pushed to `origin/master` without
+`--force` on 2026-12-17 (`c5cc7e9..89d23c8`). The active action is none; phase
+`N1` remains open. The next action is `N1.A3` — minimal CLI and initial test
+target, pending developer confirmation.
