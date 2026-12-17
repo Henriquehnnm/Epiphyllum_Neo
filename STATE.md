@@ -13,10 +13,11 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 ## Current position
 
 - Phase: N1 — Technical foundation and tooling
-- Action: N1.A3 — Minimal CLI and initial test target
+- Action: none after `N1.A3`
 - Microaction: N1.A3.M5 — Document the CLI, run full validation and close the action
-- Stop point: `N1.A3.M4` concluded and committed; `N1.A3.M5` in progress.
-  CLI smoke integration tests and text manifest fixtures are validated.
+- Stop point: `N1.A3.M5` concluded and committed locally. The action is closed
+  in `TODO.md` and ready to be pushed to `origin/master`; the next action is
+  `N1.A4`.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -28,7 +29,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: `N1.A3` — minimal CLI and initial test target.
+- Active action: none after `N1.A3`; phase `N1` remains open for `N1.A4`.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -214,6 +215,18 @@ Recorded in:
 - `TODO.md` (macro alignment), `README.md` and `.local_todo.md` (locked
   decisions).
 
+### 2026-12-17 — CLI and manifest serialization (`N1.A3`)
+
+Developer decision applied while opening `N1.A3`: the initial CLI uses an own
+deterministic command dispatcher and no third-party parser or serialization
+crate. The manifest format is deterministic UTF-8 `key=value` text: one entry
+per line, blank lines and `#` comments ignored, duplicate keys rejected except
+repeatable `known_limitations`, and typed validation delegated to
+`neo-difftest` after parsing. The workspace inventory remains internal-only:
+`neo-core`, `neo-telemetry`, `neo-difftest` and `neo-cli`, with zero
+third-party runtime dependencies. Revisit only with a measured or documented
+need.
+
 ## N0.A1 history
 
 | Microaction | Result | Commit |
@@ -304,7 +317,22 @@ Recorded in:
 |---|---|---|
 | N1.A3.M1 | Action opened; CLI and test-target scope fixed with zero third-party dependencies and own deterministic `key=value` manifest format | `338da45` |
 | N1.A3.M2 | `neo-cli` crate created with deterministic parser, `doctor`, `version` and `help` commands; 9 unit tests pass and no third-party dependency introduced | `6c02b51` |
-| N1.A3.M3 | `synthetic-frame`, `compare-frame`, `telemetry-report` and `manifest validate` implemented with deterministic `key=value` parser; 24 CLI unit tests and all workspace quality gates pass | this commit |
+| N1.A3.M3 | `synthetic-frame`, `compare-frame`, `telemetry-report` and `manifest validate` implemented with deterministic `key=value` parser; 24 CLI unit tests and all workspace quality gates pass | `b8de944` |
+| N1.A3.M4 | Valid and invalid text manifest fixtures added with 8 CLI smoke integration tests invoking the built binary; 83 workspace tests pass | `0f1bf51` |
+| N1.A3.M5 | CLI commands, manifest format and test-target usage documented in `docs/build.md` and `docs/testing.md`; complete validation passed; action closed in `TODO.md` | this commit |
+
+### N1.A3 validation (2026-12-17)
+
+- `cargo fmt --all --check`: passed.
+- `cargo clippy --workspace --all-targets --all-features -- -D warnings`:
+  passed.
+- `cargo test --workspace`: passed, 83 tests (5 in `neo-core`, 18 in
+  `neo-telemetry`, 28 in `neo-difftest`, 24 in `neo-cli` unit tests and 8 in
+  `neo-cli` smoke integration tests).
+- `cargo build --workspace --locked --offline`: passed.
+- `git diff --check`: clean.
+- No third-party dependency introduced; `docs/licenses.md` records the internal
+  crate inventory and command-line tooling provenance.
 
 ## N0.A4 history
 
@@ -340,6 +368,6 @@ Recorded in:
 
 ## Exact stop point
 
-`N1.A3` is active. The current microaction is `N1.A3.M4`: add CLI smoke
-integration tests and text manifest fixtures under
-`crates/neo-cli/tests/fixtures`.
+`N1.A3.M5` is concluded and committed locally. The active action is none; the
+next action is `N1.A4` — prepare the AMD FSR frame generation SDK for Linux and
+Android. The `N1.A3` action is ready to be pushed to `origin/master`.

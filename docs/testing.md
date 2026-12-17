@@ -121,6 +121,14 @@ selection exclusivity, `ComparisonMode` and capture windows. SHA-256 hashing is
 in [`crates/neo-difftest/src/hash.rs`](../crates/neo-difftest/src/hash.rs),
 built from FIPS 180-4 with known NIST vectors and no third-party crate.
 
+The CLI reads the manifest as deterministic `key=value` text (one entry per
+line, blank lines and `#` comments ignored, duplicate keys rejected except
+repeatable `known_limitations`) through
+[`crates/neo-cli/src/manifest_format.rs`](../crates/neo-cli/src/manifest_format.rs).
+Metadata-only valid and invalid fixtures live in
+[`crates/neo-cli/tests/fixtures`](../crates/neo-cli/tests/fixtures); invalid
+manifests must exit non-zero with an explicit error.
+
 ## 4. Performance metrics
 
 The report must calculate, using **real frames**:
@@ -199,7 +207,12 @@ Never commit:
   [`crates/neo-telemetry`](../crates/neo-telemetry).
 - `validate-rom`: metadata and hashes, without distributing data.
 
-The choice of CLI and serialization libraries belongs to `N1.A3`.
+The initial command-line targets are implemented in
+[`crates/neo-cli`](../crates/neo-cli): `doctor`, `synthetic-frame`,
+`compare-frame`, `telemetry-report` and `manifest validate`. The CLI uses an
+own deterministic parser and the `key=value` manifest format, with no
+third-party parser or serialization crate. CLI smoke tests invoke the built
+binary in [`crates/neo-cli/tests/cli_smoke.rs`](../crates/neo-cli/tests/cli_smoke.rs).
 
 ## 9. `N1` definition of done
 

@@ -1,8 +1,8 @@
 # Build and local validation
 
-Date: 2026-12-16. Updated: 2026-12-17 (`N1.A2`).
+Date: 2026-12-16. Updated: 2026-12-17 (`N1.A3`).
 
-Action: `N1.A1`; workspace state updated by `N1.A2`.
+Action: `N1.A1`; workspace state updated by `N1.A3`.
 
 This document defines the local commands used to validate the Neo Rust
 workspace on the reference machine.
@@ -73,7 +73,41 @@ are forbidden in the repository.
   model, pure-Rust SHA-256 hashing and deterministic synthetic frame/audio
   comparison primitives. See
   [`../crates/neo-difftest`](../crates/neo-difftest).
-- `neo-cli`: not created yet; the minimal CLI belongs to `N1.A3`.
+- `neo-cli`: executable crate with a deterministic command parser, synthetic
+  test-target commands, telemetry reports, text manifest validation and smoke
+  integration tests; see [`../crates/neo-cli`](../crates/neo-cli).
+
+## Minimal CLI and test targets
+
+`neo-cli` has no third-party parser or serialization dependency. Its
+`manifest validate` command reads the deterministic `key=value` format used by
+[`neo-difftest`](../crates/neo-difftest): one `key=value` per line, blank lines
+and `#` comments ignored, duplicate keys rejected except repeatable
+`known_limitations`. The manifest stores metadata, paths and hashes only —
+never ROM content.
+
+Commands:
+
+```bash
+cargo run -p neo-cli -- doctor
+cargo run -p neo-cli -- synthetic-frame <seed> [width height]
+cargo run -p neo-cli -- compare-frame <left_seed> <right_seed> [width height]
+cargo run -p neo-cli -- telemetry-report [--format text|csv]
+cargo run -p neo-cli -- manifest validate <path>
+```
+
+Test-target usage:
+
+- `doctor` reports package, version, OS and architecture.
+- `synthetic-frame` generates a deterministic RGBA8 `neo-difftest` frame and
+  prints its dimensions and SHA-256 digest.
+- `compare-frame` compares two synthetic frames and reports exactness, compared
+  and differing pixels and maximum channel delta.
+- `telemetry-report` records five real frames and one interpolated frame in
+  `neo-telemetry`, separating both kinds in the metrics report.
+- `manifest validate` exits with status `2` and an `error:` line on invalid
+  input. Valid and invalid metadata-only fixtures live under
+  [`../crates/neo-cli/tests/fixtures`](../crates/neo-cli/tests/fixtures).
 
 ## Automation
 

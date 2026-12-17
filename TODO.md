@@ -91,7 +91,14 @@ differential test harness against C++.
   - `neo-difftest` with versioned manifest validation, pure-Rust SHA-256 and
     synthetic frame/audio comparison primitives.
   - Validation documentation linked in `docs/build.md` and `docs/testing.md`.
-- [ ] **N1.A3 — Minimal CLI and initial test target**
+- [x] **N1.A3 — Minimal CLI and initial test target**
+  - `neo-cli` executable with deterministic parser, `doctor`, `version` and
+    `help` commands, no third-party dependency.
+  - Synthetic frame generation/comparison, separate real/interpolated telemetry
+    report and deterministic `key=value` manifest validation.
+  - Metadata-only manifest fixtures and 8 binary smoke integration tests;
+    CLI and manifest format documented in `docs/build.md` and
+    `docs/testing.md`.
 - [ ] **N1.A4 — Prepare the AMD FSR frame generation SDK for Linux and Android**
   - Evaluate building the SDK 2.4+ MIT sources for Linux and the Android NDK,
     with attribution preserved and license audit.
