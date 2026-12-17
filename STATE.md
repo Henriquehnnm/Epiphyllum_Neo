@@ -14,9 +14,11 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N2 — CPU ARM11 MPCore, in progress
 - Action: `N2.A1` — ARM/Thumb decoder and vector tests
-- Microaction: N2.A1.M2 — Create the `neo-cpu-arm11` crate and decoder types
-- Stop point: `N2.A1.M2` concluded and committed locally. The next microaction
-  is `N2.A1.M3` (implement the ARMv6K ARM decoder).
+- Microaction: `N2.A1.M3` — Implement the ARMv6K ARM decoder (paused)
+- Stop point: paused by the developer on 2026-12-17 during `N2.A1.M3`.
+  `N2.A1.M2` remains the last completed microaction (`5374467`); the partial
+  ARM decoder draft is preserved in local stash
+  `N2.A1.M3 partial ARM decoder` and is not validated.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -29,7 +31,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
 - Active action: `N2.A1` — ARM/Thumb decoder and vector tests; phase `N2` is
-  in progress.
+  in progress, paused on 2026-12-17 during `N2.A1.M3`.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -408,7 +410,8 @@ phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
 | Microaction | Result | Commit |
 |---|---|---|
 | N2.A1.M1 | Action opened; ARMv6K/Thumb-1 scope, decoder-only boundary, crate plan and no-third-party rule recorded in `.local_todo.md` and `STATE.md`; phase `N2` active | `18441ef` |
-| N2.A1.M2 | `neo-cpu-arm11` crate created with allocation-free shared IR (registers, conditions, shifts, operands, addressing, instruction set/size, decode error); 8 unit tests; `docs/licenses.md` inventory updated; no third-party dependency | this commit |
+| N2.A1.M2 | `neo-cpu-arm11` crate created with allocation-free shared IR (registers, conditions, shifts, operands, addressing, instruction set/size, decode error); 8 unit tests; `docs/licenses.md` inventory updated; no third-party dependency | `5374467` |
+| N2.A1.M3 (pause) | Paused by the developer on 2026-12-17 during M3; partial ARM decoder draft preserved in local stash `N2.A1.M3 partial ARM decoder`; M3 remains pending and unvalidated | this commit |
 
 ## N0.A4 history
 
@@ -451,5 +454,10 @@ phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
 
 ## Exact stop point
 
-`N2.A1.M2` is concluded and committed locally. Phase `N2` is active and the
-next microaction is `N2.A1.M3` — implement the ARMv6K ARM decoder.
+`N2.A1` is active and paused by the developer on 2026-12-17 during
+`N2.A1.M3` — implement the ARMv6K ARM decoder. `N2.A1.M2` is the last
+completed microaction (`5374467`). The partial `arm.rs` draft is preserved in
+local stash `N2.A1.M3 partial ARM decoder`; it has not been compiled,
+formatted, tested, exported from `lib.rs` or committed. On resume, restore that
+stash (or rewrite `arm.rs` from the recorded plan), complete `M3`, validate it
+and update `STATE.md`.
