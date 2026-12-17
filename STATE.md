@@ -14,10 +14,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N1 — Technical foundation and tooling
 - Action: N1.A2 — Observability: logging, metrics and differential harness
-- Microaction: N1.A2.M2 — Create the telemetry crate
-- Stop point: paused by the developer on 2026-12-16, during `N1.A2.M2`.
-  Partial telemetry work is preserved in local stash
-  `N1.A2.M2 partial neo-telemetry`; `neo-core` tests pass at HEAD `ce184f9`.
+- Microaction: N1.A2.M3 — Create the differential harness foundations
+- Stop point: `N1.A2.M2` concluded and committed; `N1.A2.M3` in progress.
+  The telemetry crate, metrics for real frames and bounded recorder are
+  validated.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -30,7 +30,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
 - Active action: `N1.A2` — observability: logging, metrics and differential
-  harness; paused at the end of 2026-12-16 during `N1.A2.M2`.
+  harness; `N1.A2.M2` completed on 2026-12-17.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -282,8 +282,9 @@ Recorded in:
 | Microaction | Result | Commit |
 |---|---|---|
 | N1.A2.M1 | Action opened; telemetry and differential harness scope recorded | `ce184f9` |
-| N1.A2.M2 | Paused by the developer on 2026-12-16; partial `neo-telemetry` foundation preserved in local stash `N1.A2.M2 partial neo-telemetry` | this commit |
-| N1.A2 (amendment) | Governance amended on 2026-12-17: extreme performance and near-zero overhead recorded as a permanent principle in `AGENTS.md`, `docs/architecture.md`, `TODO.md`, `README.md` and `.local_todo.md` | this commit |
+| N1.A2.M2 | Paused by the developer on 2026-12-16; partial `neo-telemetry` foundation preserved in local stash `N1.A2.M2 partial neo-telemetry` | `e4f2404` |
+| N1.A2 (amendment) | Governance amended on 2026-12-17: extreme performance and near-zero overhead recorded as a permanent principle in `AGENTS.md`, `docs/architecture.md`, `TODO.md`, `README.md` and `.local_todo.md` | `920a24f` |
+| N1.A2.M2 | Resumed on 2026-12-17; `neo-telemetry` completed with frame samples, logging boundary, real-frame metrics, deterministic text/CSV reports and bounded recorder; 18 tests pass and all quality gates pass | this commit |
 
 ## N0.A4 history
 
@@ -319,9 +320,6 @@ Recorded in:
 
 ## Exact stop point
 
-`N1.A2` is active and paused at the end of 2026-12-16 during `N1.A2.M2`. The
-partial telemetry work is preserved in local stash
-`N1.A2.M2 partial neo-telemetry`. Tomorrow, restore that stash, finish
-`metrics.rs` and `recorder.rs`, then run the complete validation set. The
-2026-12-17 governance amendment (extreme performance) does not change the stop
-point.
+`N1.A2` is active. `N1.A2.M2` was completed and committed on 2026-12-17 after
+restoring the daily-pause stash. The current microaction is `N1.A2.M3`: create
+the differential harness foundations in `neo-difftest`.
