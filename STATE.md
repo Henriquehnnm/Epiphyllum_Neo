@@ -15,9 +15,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Phase: N1 — Technical foundation and tooling, closed after `N1.A4`
 - Action: none after `N1.A4`
 - Microaction: N1.A4.M5 — Run full validation, close the action and push
-- Stop point: `N1.A4.M5` concluded and committed locally. Phase `N1` is closed
-  in `TODO.md` and ready to be pushed to `origin/master`; the next phase is
-  `N2`, pending developer confirmation.
+- Stop point: `N1.A4.M5` concluded, committed and pushed to `origin/master`
+  without `--force`; phase `N1` closed. The next phase is `N2`, pending
+  developer confirmation.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -362,7 +362,7 @@ locked decisions recorded in `.local_todo.md`:
 | N1.A4.M2 | `docs/fsr3_build_feasibility.md` records the pinned SDK 2.4 archive, toolchain/Vulkan availability, missing permutation headers and `miniz`, Win32 portability gaps, shader pipeline gaps and the out-of-tree build/patch strategy with deterministic fallback | `0d57537` |
 | N1.A4.M3 | `docs/fsr3_integration_contract.md` defines crate boundaries, the isolated FFI surface, version pinning, callbacks, queue/pacing/frame-lifetime rules, OpenGL/Vulkan shared-memory and fallback paths; `docs/presentation.md` and `docs/architecture.md` aligned; no crate created | `49f2081` |
 | N1.A4.M4 | `docs/fsr3_license_audit.md` records the pinned archive license structure (943 listed entries, 306 under `Kits\FidelityFX`, signed-binary divergence), attribution checklist and third-party notices; `docs/licenses.md` inventory updated; no SDK source, archive, binary or generated output committed | `4f91ee3` |
-| N1.A4.M5 | Full validation passed; FSR docs cross-checked; `N1.A4` closed in `TODO.md` and phase `N1` closed; no third-party or generated artifact added | this commit |
+| N1.A4.M5 | Full validation passed; FSR docs cross-checked; `N1.A4` closed in `TODO.md` and phase `N1` closed; no third-party or generated artifact added | `492d71d` |
 
 ### N1.A4 validation (2026-12-17)
 
@@ -375,10 +375,16 @@ locked decisions recorded in `.local_todo.md`:
 - `cargo build --workspace --locked --offline`: passed.
 - `git diff --check`: clean.
 - Local documentation links checked; no missing link introduced by `N1.A4`.
-- Repository inventory checked: no SDK archive, extracted source, permission
-  header, binary, generated shader output or `miniz` file committed; the
+- Repository inventory checked: no SDK archive, extracted source, generated
+  permutation header, binary, shader output or `miniz` file committed; the
   workspace still has zero third-party dependencies and the same four internal
   crates.
+
+## N1 closure
+
+| Step | Result | Commit |
+|---|---|---|
+| N1.CLOSE | Phase `N1` closed after `N1.A4`; actions `N1.A1`–`N1.A4` complete; full validation passed (83 tests); phase pushed to `origin/master` without `--force` (`42d38c9..492d71d`) | `492d71d` |
 
 ## N0.A4 history
 
@@ -418,6 +424,7 @@ locked decisions recorded in `.local_todo.md`:
 
 ## Exact stop point
 
-`N1.A4.M5` is concluded and committed locally. The active action is none;
-phase `N1` is closed and ready to be pushed to `origin/master`. The next phase
-is `N2` — CPU ARM11 MPCore, pending developer confirmation.
+`N1.A4` and phase `N1` are concluded, committed and pushed to `origin/master`
+without `--force` on 2026-12-17 (`42d38c9..492d71d`). The active action is
+none; the next phase is `N2` — CPU ARM11 MPCore, pending developer
+confirmation.
