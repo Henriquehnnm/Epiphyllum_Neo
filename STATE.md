@@ -13,10 +13,12 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 ## Current position
 
 - Phase: N1 — Technical foundation and tooling
-- Action: none after `N1.A3`
-- Microaction: N1.A3.M5 — Document the CLI, run full validation and close the action
-- Stop point: `N1.A3.M5` concluded, committed and pushed to `origin/master`
-  without `--force`. The next action is `N1.A4`.
+- Action: `N1.A4` — Prepare the AMD FSR frame generation SDK for Linux and
+  Android
+- Microaction: N1.A4.M1 — Open the action and fix the SDK build and FFI scope
+- Stop point: `N1.A4.M1` concluded and committed locally. The next
+  microaction is `N1.A4.M2` (record SDK 2.4 source build feasibility for Linux
+  and Android NDK).
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -28,7 +30,8 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: none after `N1.A3`; phase `N1` remains open for `N1.A4`.
+- Active action: `N1.A4` — prepare the AMD FSR frame generation SDK for Linux
+  and Android; phase `N1` remains open.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -226,6 +229,25 @@ repeatable `known_limitations`, and typed validation delegated to
 third-party runtime dependencies. Revisit only with a measured or documented
 need.
 
+### 2026-12-17 — FSR SDK build and presentation contract (`N1.A4`)
+
+Developer authorization to open `N1.A4` after closing `N1.A3`. Scope and
+locked decisions recorded in `.local_todo.md`:
+
+- The public AMD FidelityFX SDK `2.4.0` archive is pinned by SHA-256
+  `111f9b19c0c9b8a1f24d2a5104095b8e626f12deb4eca53cd0c29921aa1fd43a`; the
+  archive, extracted tree and build outputs stay outside version control.
+- The action evaluates compiling the SDK MIT sources on Linux and the Android
+  NDK and defines the crate/FFI/presentation contract. It does not vendor SDK
+  sources, commit binaries, adopt signed DLLs on Linux/Android or create empty
+  crates.
+- The workspace keeps zero third-party runtime dependencies in this action;
+  any new crate or dependency is introduced only when a later action needs it,
+  with license and provenance recorded in `docs/licenses.md`.
+- The presentation contract keeps the permanent rules of `AGENTS.md` §7:
+  four explicit queues, own pacing and UI composition, interpolated frames
+  distinct from real frames and a deterministic fallback with visible warning.
+
 ## N0.A1 history
 
 | Microaction | Result | Commit |
@@ -333,6 +355,12 @@ need.
 - No third-party dependency introduced; `docs/licenses.md` records the internal
   crate inventory and command-line tooling provenance.
 
+## N1.A4 history
+
+| Microaction | Result | Commit |
+|---|---|---|
+| N1.A4.M1 | Action opened; SDK archive pinned by SHA-256; build/FFI scope and evaluation boundaries recorded in `.local_todo.md` and `STATE.md`; no third-party artifact added | this commit |
+
 ## N0.A4 history
 
 | Microaction | Result | Commit |
@@ -367,7 +395,7 @@ need.
 
 ## Exact stop point
 
-`N1.A3` is concluded, committed and pushed to `origin/master` without
-`--force` on 2026-12-17 (`053bfa0..36b0fd4`). The active action is none; phase
-`N1` remains open. The next action is `N1.A4` — prepare the AMD FSR frame
-generation SDK for Linux and Android, pending developer confirmation.
+`N1.A4.M1` is concluded and committed locally. The active action is `N1.A4`
+(prepare the AMD FSR frame generation SDK for Linux and Android); phase `N1`
+remains open. The next microaction is `N1.A4.M2` — record SDK 2.4 source build
+feasibility for Linux and Android NDK.
