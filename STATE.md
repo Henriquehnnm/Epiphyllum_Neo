@@ -14,9 +14,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N1 — Technical foundation and tooling
 - Action: N1.A3 — Minimal CLI and initial test target
-- Microaction: N1.A3.M3 — Implement the initial test-target commands
-- Stop point: `N1.A3.M2` concluded and committed; `N1.A3.M3` in progress.
-  The `neo-cli` crate, deterministic parser and `doctor` command are validated.
+- Microaction: N1.A3.M4 — Add CLI smoke integration tests and fixtures
+- Stop point: `N1.A3.M3` concluded and committed; `N1.A3.M4` in progress.
+  Synthetic frame commands, telemetry report and `key=value` manifest
+  validation are validated.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -303,7 +304,8 @@ Recorded in:
 | Microaction | Result | Commit |
 |---|---|---|
 | N1.A3.M1 | Action opened; CLI and test-target scope fixed with zero third-party dependencies and own deterministic `key=value` manifest format | `338da45` |
-| N1.A3.M2 | `neo-cli` crate created with deterministic parser, `doctor`, `version` and `help` commands; 9 unit tests pass and no third-party dependency introduced | this commit |
+| N1.A3.M2 | `neo-cli` crate created with deterministic parser, `doctor`, `version` and `help` commands; 9 unit tests pass and no third-party dependency introduced | `6c02b51` |
+| N1.A3.M3 | `synthetic-frame`, `compare-frame`, `telemetry-report` and `manifest validate` implemented with deterministic `key=value` parser; 24 CLI unit tests and all workspace quality gates pass | this commit |
 
 ## N0.A4 history
 
@@ -339,5 +341,6 @@ Recorded in:
 
 ## Exact stop point
 
-`N1.A3` is active. The current microaction is `N1.A3.M2`: create the minimal
-`neo-cli` crate with a deterministic command parser and `doctor` command.
+`N1.A3` is active. The current microaction is `N1.A3.M4`: add CLI smoke
+integration tests and text manifest fixtures under
+`crates/neo-cli/tests/fixtures`.

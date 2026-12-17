@@ -9,3 +9,8 @@ publish.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+neo-core = { path = "../neo-core" }
+neo-telemetry = { path = "../neo-telemetry" }
+neo-difftest = { path = "../neo-difftest" }
