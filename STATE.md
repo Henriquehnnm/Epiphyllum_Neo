@@ -13,10 +13,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 ## Current position
 
 - Phase: N1 — Technical foundation and tooling
-- Action: none after `N1.A2`
-- Microaction: N1.A2.M4 — Wire validation and close the action
-- Stop point: `N1.A2.M4` concluded, committed and pushed to `origin/master`
-  without `--force`. The next action is `N1.A3`.
+- Action: N1.A3 — Minimal CLI and initial test target
+- Microaction: N1.A3.M1 — Open the action and fix the CLI and test-target scope
+- Stop point: `N1.A3.M1` in progress. The CLI and serialization choice is
+  recorded before any crate is created.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -28,7 +28,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: none after `N1.A2`; phase `N1` remains open for `N1.A3`.
+- Active action: `N1.A3` — minimal CLI and initial test target.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -298,6 +298,12 @@ Recorded in:
 - No third-party dependency introduced; `docs/licenses.md` records the internal
   crate inventory and pure-Rust SHA-256 provenance.
 
+## N1.A3 history
+
+| Microaction | Result | Commit |
+|---|---|---|
+| N1.A3.M1 | Action opened; CLI and test-target scope fixed with zero third-party dependencies and own deterministic `key=value` manifest format | this commit |
+
 ## N0.A4 history
 
 | Microaction | Result | Commit |
@@ -332,7 +338,5 @@ Recorded in:
 
 ## Exact stop point
 
-`N1.A2` is concluded, committed and pushed to `origin/master` without
-`--force` on 2026-12-17 (`c5cc7e9..89d23c8`). The active action is none; phase
-`N1` remains open. The next action is `N1.A3` — minimal CLI and initial test
-target, pending developer confirmation.
+`N1.A3` is active. The current microaction is `N1.A3.M2`: create the minimal
+`neo-cli` crate with a deterministic command parser and `doctor` command.
