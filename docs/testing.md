@@ -114,6 +114,13 @@ Rules:
 - The manifest stores hashes and paths, not content.
 - Every comparison must state tolerance and method.
 
+Foundations are implemented in
+[`crates/neo-difftest/src/manifest.rs`](../crates/neo-difftest/src/manifest.rs):
+version `1`, required-field validation, hash and path validation, frame
+selection exclusivity, `ComparisonMode` and capture windows. SHA-256 hashing is
+in [`crates/neo-difftest/src/hash.rs`](../crates/neo-difftest/src/hash.rs),
+built from FIPS 180-4 with known NIST vectors and no third-party crate.
+
 ## 4. Performance metrics
 
 The report must calculate, using **real frames**:
@@ -132,6 +139,16 @@ Rules:
 - An interpolated frame never counts as a real frame.
 - Stall, shader compilation and cache events are recorded.
 - Environment, build, scenario and limitations belong to the result.
+
+Foundations are implemented in
+[`crates/neo-telemetry/src/metrics.rs`](../crates/neo-telemetry/src/metrics.rs)
+(real-frame metrics and deterministic text/CSV reports),
+[`crates/neo-telemetry/src/recorder.rs`](../crates/neo-telemetry/src/recorder.rs)
+(bounded preallocated recorder) and
+[`crates/neo-telemetry/src/frame.rs`](../crates/neo-telemetry/src/frame.rs)
+(frame samples with real/interpolated identity, capture and fallback records).
+Synthetic frame and audio comparison primitives are in
+[`crates/neo-difftest/src/compare.rs`](../crates/neo-difftest/src/compare.rs).
 
 ## 5. Initial measurement scenarios
 
@@ -174,8 +191,12 @@ Never commit:
 ## 8. Future tools
 
 - `doctor`: environment, toolchain and capabilities.
-- `difftest`: manifest, execution and comparison.
-- `perf-report`: telemetry reading and metric calculation.
+- `difftest`: manifest, execution and comparison. Manifest validation, hashing
+  and synthetic comparison foundations live in
+  [`crates/neo-difftest`](../crates/neo-difftest).
+- `perf-report`: telemetry reading and metric calculation. Frame model, metrics
+  and bounded recorder live in
+  [`crates/neo-telemetry`](../crates/neo-telemetry).
 - `validate-rom`: metadata and hashes, without distributing data.
 
 The choice of CLI and serialization libraries belongs to `N1.A3`.

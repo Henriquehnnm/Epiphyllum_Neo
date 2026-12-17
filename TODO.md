@@ -85,7 +85,12 @@ differential test harness against C++.
   - Root workspace manifest, pinned Rust toolchain and central lints.
   - First `neo-core` crate with shared error, result and frame types.
   - CI and local validation set defined in `docs/build.md`.
-- [ ] **N1.A2 — Observability: logging, metrics and differential harness**
+- [x] **N1.A2 — Observability: logging, metrics and differential harness**
+  - `neo-telemetry` with frame samples, structured logging boundary, real-frame
+    metrics, deterministic text/CSV reports and bounded recorder.
+  - `neo-difftest` with versioned manifest validation, pure-Rust SHA-256 and
+    synthetic frame/audio comparison primitives.
+  - Validation documentation linked in `docs/build.md` and `docs/testing.md`.
 - [ ] **N1.A3 — Minimal CLI and initial test target**
 - [ ] **N1.A4 — Prepare the AMD FSR frame generation SDK for Linux and Android**
   - Evaluate building the SDK 2.4+ MIT sources for Linux and the Android NDK,

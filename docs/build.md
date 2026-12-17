@@ -1,8 +1,8 @@
 # Build and local validation
 
-Date: 2026-12-16.
+Date: 2026-12-16. Updated: 2026-12-17 (`N1.A2`).
 
-Action: `N1.A1`.
+Action: `N1.A1`; workspace state updated by `N1.A2`.
 
 This document defines the local commands used to validate the Neo Rust
 workspace on the reference machine.
@@ -49,7 +49,9 @@ Each command has a specific role:
 
 `Cargo.lock` is committed because the project plans binary artifacts and CI
 reproducibility. New dependencies must be added deliberately, with license and
-provenance recorded in [`licenses.md`](licenses.md).
+provenance recorded in [`licenses.md`](licenses.md). The current workspace has
+no third-party dependency; internal crates are the only entries in
+`Cargo.lock`.
 
 ## Artifacts and forbidden data
 
@@ -63,6 +65,14 @@ are forbidden in the repository.
 
 - `neo-core`: dependency-free foundation crate with shared core errors, result
   types and frame identity types.
+- `neo-telemetry`: observability crate with frame samples, structured logging
+  boundary, real-frame performance metrics, deterministic text/CSV reports and
+  a bounded frame recorder. See
+  [`../crates/neo-telemetry`](../crates/neo-telemetry).
+- `neo-difftest`: differential harness foundations with a versioned manifest
+  model, pure-Rust SHA-256 hashing and deterministic synthetic frame/audio
+  comparison primitives. See
+  [`../crates/neo-difftest`](../crates/neo-difftest).
 - `neo-cli`: not created yet; the minimal CLI belongs to `N1.A3`.
 
 ## Automation
