@@ -121,7 +121,7 @@ Errors never cross the public Rust API as raw integers and never panic.
   be passed to `ffxCreateContext` and `ffxDestroyContext`; otherwise the SDK
   default allocator is used. Allocation is permitted at initialization,
   resize and context recreation only, never per presented frame.
-- `ffx-fsr-sys` owns no user data and no global mutable state. Each context
+- `neo-fsr-sys` owns no user data and no global mutable state. Each context
   is an opaque handle with an explicit lifetime; destroying a context
   releases every callback registration and replacement pointer associated
   with it.

@@ -81,6 +81,8 @@ decisions, and design the vertical slice that defines what "replace" means.
 **Objective:** Rust workspace, build, lint, CI, observability and the
 differential test harness against C++.
 
+**Phase status:** closed after `N1.A4`.
+
 - [x] **N1.A1 — Cargo workspace and reproducible build**
   - Root workspace manifest, pinned Rust toolchain and central lints.
   - First `neo-core` crate with shared error, result and frame types.
@@ -99,12 +101,15 @@ differential test harness against C++.
   - Metadata-only manifest fixtures and 8 binary smoke integration tests;
     CLI and manifest format documented in `docs/build.md` and
     `docs/testing.md`.
-- [ ] **N1.A4 — Prepare the AMD FSR frame generation SDK for Linux and Android**
+- [x] **N1.A4 — Prepare the AMD FSR frame generation SDK for Linux and Android**
   - Evaluate building the SDK 2.4+ MIT sources for Linux and the Android NDK,
     with attribution preserved and license audit.
   - Define the crates and the FFI of the presentation layer that will adopt the
     swapchain replacement API.
-  - Reference research: `docs/fsr3_frame_generation.md`.
+  - Reference research: `docs/fsr3_frame_generation.md`,
+    `docs/fsr3_build_feasibility.md`,
+    `docs/fsr3_integration_contract.md` and
+    `docs/fsr3_license_audit.md`.
 
 ## N2 — CPU ARM11 MPCore
 

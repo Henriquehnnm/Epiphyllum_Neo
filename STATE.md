@@ -12,13 +12,12 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 ## Current position
 
-- Phase: N1 — Technical foundation and tooling
-- Action: `N1.A4` — Prepare the AMD FSR frame generation SDK for Linux and
-  Android
-- Microaction: N1.A4.M4 — Update the license audit and provenance inventory
-  for compiled SDK sources
-- Stop point: `N1.A4.M4` concluded and committed locally. The next
-  microaction is `N1.A4.M5` (run full validation, close the action and push).
+- Phase: N1 — Technical foundation and tooling, closed after `N1.A4`
+- Action: none after `N1.A4`
+- Microaction: N1.A4.M5 — Run full validation, close the action and push
+- Stop point: `N1.A4.M5` concluded and committed locally. Phase `N1` is closed
+  in `TODO.md` and ready to be pushed to `origin/master`; the next phase is
+  `N2`, pending developer confirmation.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -30,8 +29,8 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: `N1.A4` — prepare the AMD FSR frame generation SDK for Linux
-  and Android; phase `N1` remains open.
+- Active action: none after `N1.A4`; phase `N1` is closed (all actions
+  complete) and phase `N2` is pending developer confirmation.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -362,7 +361,24 @@ locked decisions recorded in `.local_todo.md`:
 | N1.A4.M1 | Action opened; SDK archive pinned by SHA-256; build/FFI scope and evaluation boundaries recorded in `.local_todo.md` and `STATE.md`; no third-party artifact added | `e854c35` |
 | N1.A4.M2 | `docs/fsr3_build_feasibility.md` records the pinned SDK 2.4 archive, toolchain/Vulkan availability, missing permutation headers and `miniz`, Win32 portability gaps, shader pipeline gaps and the out-of-tree build/patch strategy with deterministic fallback | `0d57537` |
 | N1.A4.M3 | `docs/fsr3_integration_contract.md` defines crate boundaries, the isolated FFI surface, version pinning, callbacks, queue/pacing/frame-lifetime rules, OpenGL/Vulkan shared-memory and fallback paths; `docs/presentation.md` and `docs/architecture.md` aligned; no crate created | `49f2081` |
-| N1.A4.M4 | `docs/fsr3_license_audit.md` records the pinned archive license structure (943 listed entries, 306 under `Kits\FidelityFX`, signed-binary divergence), attribution checklist and third-party notices; `docs/licenses.md` inventory updated; no SDK source, archive, binary or generated output committed | this commit |
+| N1.A4.M4 | `docs/fsr3_license_audit.md` records the pinned archive license structure (943 listed entries, 306 under `Kits\FidelityFX`, signed-binary divergence), attribution checklist and third-party notices; `docs/licenses.md` inventory updated; no SDK source, archive, binary or generated output committed | `4f91ee3` |
+| N1.A4.M5 | Full validation passed; FSR docs cross-checked; `N1.A4` closed in `TODO.md` and phase `N1` closed; no third-party or generated artifact added | this commit |
+
+### N1.A4 validation (2026-12-17)
+
+- `cargo fmt --all --check`: passed.
+- `cargo clippy --workspace --all-targets --all-features -- -D warnings`:
+  passed.
+- `cargo test --workspace`: passed, 83 tests (5 in `neo-core`, 18 in
+  `neo-telemetry`, 28 in `neo-difftest`, 24 in `neo-cli` unit tests and 8 in
+  `neo-cli` smoke integration tests).
+- `cargo build --workspace --locked --offline`: passed.
+- `git diff --check`: clean.
+- Local documentation links checked; no missing link introduced by `N1.A4`.
+- Repository inventory checked: no SDK archive, extracted source, permission
+  header, binary, generated shader output or `miniz` file committed; the
+  workspace still has zero third-party dependencies and the same four internal
+  crates.
 
 ## N0.A4 history
 
@@ -391,6 +407,10 @@ locked decisions recorded in `.local_todo.md`:
   recorded.
 - **Provenance contamination:** choosing provenance in the middle of the project
   is the worst case; the decision is binary and must be explicit.
+- **FSR SDK build prerequisites (`N1.A4`):** the shader compiler/permutation
+  generation tool, `miniz`/own inflater, Win32 swapchain port and
+  OpenGL/Vulkan shared-memory validation remain pending for the integration
+  action; no SDK artifact is in the repository yet.
 - **Data migration:** config, per-game adjustments, shader cache, save states
   and `EMU_DATA_DIR` need an early contract (`N0.A3`).
 - **Language migration:** the translation must preserve legal terms, roadmap
@@ -398,7 +418,6 @@ locked decisions recorded in `.local_todo.md`:
 
 ## Exact stop point
 
-`N1.A4.M4` is concluded and committed locally. The active action is `N1.A4`
-(prepare the AMD FSR frame generation SDK for Linux and Android); phase `N1`
-remains open. The next microaction is `N1.A4.M5` — run full validation, close
-the action and push.
+`N1.A4.M5` is concluded and committed locally. The active action is none;
+phase `N1` is closed and ready to be pushed to `origin/master`. The next phase
+is `N2` — CPU ARM11 MPCore, pending developer confirmation.
