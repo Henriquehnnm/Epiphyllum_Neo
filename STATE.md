@@ -15,9 +15,8 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Phase: N1 — Technical foundation and tooling
 - Action: none after `N1.A3`
 - Microaction: N1.A3.M5 — Document the CLI, run full validation and close the action
-- Stop point: `N1.A3.M5` concluded and committed locally. The action is closed
-  in `TODO.md` and ready to be pushed to `origin/master`; the next action is
-  `N1.A4`.
+- Stop point: `N1.A3.M5` concluded, committed and pushed to `origin/master`
+  without `--force`. The next action is `N1.A4`.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -319,7 +318,7 @@ need.
 | N1.A3.M2 | `neo-cli` crate created with deterministic parser, `doctor`, `version` and `help` commands; 9 unit tests pass and no third-party dependency introduced | `6c02b51` |
 | N1.A3.M3 | `synthetic-frame`, `compare-frame`, `telemetry-report` and `manifest validate` implemented with deterministic `key=value` parser; 24 CLI unit tests and all workspace quality gates pass | `b8de944` |
 | N1.A3.M4 | Valid and invalid text manifest fixtures added with 8 CLI smoke integration tests invoking the built binary; 83 workspace tests pass | `0f1bf51` |
-| N1.A3.M5 | CLI commands, manifest format and test-target usage documented in `docs/build.md` and `docs/testing.md`; complete validation passed; action closed in `TODO.md` | this commit |
+| N1.A3.M5 | CLI commands, manifest format and test-target usage documented in `docs/build.md` and `docs/testing.md`; complete validation passed; action closed in `TODO.md` | `36b0fd4` |
 
 ### N1.A3 validation (2026-12-17)
 
@@ -368,6 +367,7 @@ need.
 
 ## Exact stop point
 
-`N1.A3.M5` is concluded and committed locally. The active action is none; the
-next action is `N1.A4` — prepare the AMD FSR frame generation SDK for Linux and
-Android. The `N1.A3` action is ready to be pushed to `origin/master`.
+`N1.A3` is concluded, committed and pushed to `origin/master` without
+`--force` on 2026-12-17 (`053bfa0..36b0fd4`). The active action is none; phase
+`N1` remains open. The next action is `N1.A4` — prepare the AMD FSR frame
+generation SDK for Linux and Android, pending developer confirmation.
