@@ -115,7 +115,14 @@ differential test harness against C++.
 
 **Objective:** correct and tested interpreter, the base for everything else.
 
+**Phase status:** in progress; active action `N2.A1`.
+
 - [ ] **N2.A1 — ARM/Thumb decoder and vector tests**
+  - ARMv6K (ARM11 MPCore) ARM and Thumb-1 decoding, including the pre-ARMv6T2
+    `BL`/`BLX` pair; no Thumb-2 or Jazelle.
+  - Decoder-only crate and public test vectors; execution, memory and CP15
+    arrive in the following actions.
+  - Reference: `docs/cpu_arm11.md` (created by `N2.A1.M5`).
 - [ ] **N2.A2 — Interpreter, memory map and MMU/MPU**
 - [ ] **N2.A3 — Timing, exceptions and cooperative scheduler**
 - [ ] **N2.A4 — CP15 coprocessor and essential peripherals**

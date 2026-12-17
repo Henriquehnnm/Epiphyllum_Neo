@@ -12,12 +12,11 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 ## Current position
 
-- Phase: N1 — Technical foundation and tooling, closed after `N1.A4`
-- Action: none after `N1.A4`
-- Microaction: N1.A4.M5 — Run full validation, close the action and push
-- Stop point: `N1.A4.M5` concluded, committed and pushed to `origin/master`
-  without `--force`; phase `N1` closed. The next phase is `N2`, pending
-  developer confirmation.
+- Phase: N2 — CPU ARM11 MPCore, in progress
+- Action: `N2.A1` — ARM/Thumb decoder and vector tests
+- Microaction: N2.A1.M1 — Open the action and fix the decoder scope
+- Stop point: `N2.A1.M1` concluded and committed locally. The next microaction
+  is `N2.A1.M2` (create the `neo-cpu-arm11` crate and decoder types).
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -29,8 +28,8 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
   `TODO.md`, `STATE.md`, `.local_todo.md`), adapted to a greenfield Rust project.
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
-- Active action: none after `N1.A4`; phase `N1` is closed (all actions
-  complete) and phase `N2` is pending developer confirmation.
+- Active action: `N2.A1` — ARM/Thumb decoder and vector tests; phase `N2` is
+  in progress.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -247,6 +246,24 @@ locked decisions recorded in `.local_todo.md`:
   four explicit queues, own pacing and UI composition, interpolated frames
   distinct from real frames and a deterministic fallback with visible warning.
 
+### 2026-12-17 — CPU ARM11 decoder scope (`N2.A1`)
+
+Developer authorization to open phase `N2` and action `N2.A1` after closing
+phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
+`.local_todo.md`:
+
+- Target CPU is the ARM11 MPCore in the 3DS: ARMv6K with Jazelle, ARM and
+  Thumb-1 instruction sets, ARMv6K DSP/media extensions and the pre-ARMv6T2
+  32-bit `BL`/`BLX` Thumb pair. Thumb-2 and Jazelle bytecode are out of scope.
+- `N2.A1` implements a decoder only: no instruction semantics, register file,
+  memory map, exceptions, CP15 or scheduler. Those remain in `N2.A2`–`N2.A4`.
+- The new `neo-cpu-arm11` crate is allocation-free on the decode path, keeps
+  `#![forbid(unsafe_code)]` and adds no third-party dependency.
+- VFPv2 coprocessor encodings are classified for later execution; floating
+  point semantics are not implemented in this action.
+- Test vectors come from public ARM architecture documentation; the Legacy C++
+  binary remains a differential oracle only.
+
 ## N0.A1 history
 
 | Microaction | Result | Commit |
@@ -386,6 +403,12 @@ locked decisions recorded in `.local_todo.md`:
 |---|---|---|
 | N1.CLOSE | Phase `N1` closed after `N1.A4`; actions `N1.A1`–`N1.A4` complete; full validation passed (83 tests); phase pushed to `origin/master` without `--force` (`42d38c9..492d71d`) | `492d71d` |
 
+## N2.A1 history
+
+| Microaction | Result | Commit |
+|---|---|---|
+| N2.A1.M1 | Action opened; ARMv6K/Thumb-1 scope, decoder-only boundary, crate plan and no-third-party rule recorded in `.local_todo.md` and `STATE.md`; phase `N2` active | this commit |
+
 ## N0.A4 history
 
 | Microaction | Result | Commit |
@@ -419,12 +442,14 @@ locked decisions recorded in `.local_todo.md`:
   action; no SDK artifact is in the repository yet.
 - **Data migration:** config, per-game adjustments, shader cache, save states
   and `EMU_DATA_DIR` need an early contract (`N0.A3`).
+- **Decoder coverage (`N2.A1`):** ARMv6K includes media/DSP instructions and
+  VFPv2 coprocessor encodings; the decoder must classify all of them even
+  though execution arrives later. Thumb-2 must be rejected, not misdecoded.
 - **Language migration:** the translation must preserve legal terms, roadmap
   decisions, source URLs and history without losing meaning.
 
 ## Exact stop point
 
-`N1.A4` and phase `N1` are concluded, committed and pushed to `origin/master`
-without `--force` on 2026-12-17 (`42d38c9..492d71d`). The active action is
-none; the next phase is `N2` — CPU ARM11 MPCore, pending developer
-confirmation.
+`N2.A1.M1` is concluded and committed locally. Phase `N2` is active and the
+next microaction is `N2.A1.M2` — create the `neo-cpu-arm11` crate and decoder
+types.
