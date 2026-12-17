@@ -97,7 +97,10 @@ Neo uses `ash` because it needs:
 - interpolation recording callback;
 - support and capability inspection.
 
-No other crate may use the SDK FFI directly.
+It also owns the build of the pinned AMD SDK MIT sources, their versioned
+portability patches and the isolated `unsafe` layer. No other crate may use
+the SDK FFI directly. The binding contract is in
+[`fsr3_integration_contract.md`](fsr3_integration_contract.md).
 
 ### 4.3 Target integration sequence
 
@@ -115,7 +118,9 @@ No other crate may use the SDK FFI directly.
 ```
 
 The `ffxConfigure` → `PrepareV2` → dispatch order must respect the API
-requirement.
+requirement. Descriptor ownership, callbacks, queue rules, version pinning and
+fallback mapping are defined in
+[`fsr3_integration_contract.md`](fsr3_integration_contract.md).
 
 ### 4.4 Interpolation callback
 
@@ -151,12 +156,18 @@ Target design:
 5. Frame generation stays disabled in that case, with a clear warning and
    telemetry record.
 
-Interoperability is a research requirement of `N1.A4`:
+Interoperability research completed in `N1.A4` is recorded in
+[`fsr3_integration_contract.md`](fsr3_integration_contract.md) §4:
 
-- external memory/semaphore path;
-- copy cost recorded;
-- GPU and driver limitations documented;
-- deterministic fallback.
+- Linux: external memory/semaphore path on the same physical device
+  (`VK_KHR_external_memory_fd`/`VK_KHR_external_semaphore_fd` with GL
+  `GL_EXT_memory_object_fd`/`GL_EXT_semaphore_fd` or the supported pair);
+- Android: `AHardwareBuffer` shared-memory path on the same device;
+- without a supported shared-memory pair, a staged copy path only if measured
+  cost meets targets; otherwise normal OpenGL presentation with frame
+  generation off and a clear warning;
+- copy cost and GPU/driver limitations must be measured and recorded before
+  claiming parity.
 
 ### Parity rule
 
@@ -228,9 +239,12 @@ Rules:
 ## 11. Risks and mandatory research
 
 - **OpenGL/Vulkan interoperability:** feasibility and cost must be measured
-  before promising parity.
+  before promising parity; the selected shared-memory and fallback paths are in
+  [`fsr3_integration_contract.md`](fsr3_integration_contract.md) §4.
 - **Linux/Android:** the path requires compiled MIT sources and an own layer,
-  using the AMD API as the specification.
+  using the AMD API as the specification. The pinned SDK build evaluation and
+  patch strategy are in
+  [`fsr3_build_feasibility.md`](fsr3_build_feasibility.md).
 - **Determinism:** differential tests must be able to disable pacing and frame
   generation.
 - **Android lifecycle:** the surface is created on `Resumed` and destroyed on
@@ -240,6 +254,8 @@ Rules:
 
 - [`architecture.md`](architecture.md)
 - [`fsr3_frame_generation.md`](fsr3_frame_generation.md)
+- [`fsr3_build_feasibility.md`](fsr3_build_feasibility.md)
+- [`fsr3_integration_contract.md`](fsr3_integration_contract.md)
 - [`fsr3_license_audit.md`](fsr3_license_audit.md)
 - [AMD FSR — Frame Generation Swapchain](https://gpuopen.com/manuals/fsr_sdk/techniques/frame-interpolation-swap-chain/)
 - [AMD FSR — Vulkan replacement functions](https://gpuopen.com/manuals/fsr_sdk/reference_documentation/structs/ffx_swapchain_replacement_functions/)

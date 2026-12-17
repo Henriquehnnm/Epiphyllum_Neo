@@ -197,9 +197,9 @@ crate enters when the corresponding action runs.
 | Target crate | Responsibility | May depend on |
 |---|---|---|
 | `neo-audio-host` | host audio transport, callback and latency | `neo-dsp`, `neo-core` |
-| `neo-fsr-sys` | AMD FSR SDK FFI boundary, isolated `unsafe` | nothing from the core |
+| `neo-fsr-sys` | AMD FSR SDK FFI boundary and build integration, isolated `unsafe` | Vulkan ABI definitions only (for example `ash` once introduced); no core dependency |
 | `neo-frame-generation` | frame generation policy, camera, jitter and state | `neo-core`, `neo-gpu` |
-| `neo-present` | composition, capture, queues, pacing and interposer | `neo-core`, `neo-gpu`, `neo-telemetry` |
+| `neo-present` | composition, capture, queues, pacing and interposer | `neo-core`, `neo-gpu`, `neo-telemetry`, `neo-frame-generation`, `neo-fsr-sys` (safe wrapper), `ash` |
 | `neo-renderer-gl` | OpenGL/GLES backend | `neo-gpu`, `neo-core`, `glutin`, `glow` |
 | `neo-renderer-vk` | Vulkan backend | `neo-gpu`, `neo-core`, `ash` |
 | `neo-frontend-facade` | host facade shared by frontends | `neo-system`, `neo-present`, `neo-audio-host`, `neo-config`, `neo-input`, `neo-telemetry` |
@@ -219,12 +219,17 @@ crate enters when the corresponding action runs.
 4. `neo-present` depends on presentation abstractions and telemetry; concrete
    backends enter through traits, not through direct coupling to the core.
 5. `neo-fsr-sys` is the only crate with third-party SDK FFI and concentrates
-   `unsafe`.
+   `unsafe`; only `neo-present` may consume its safe wrapper. Renderers,
+   frontends and core crates never see SDK types. Details are in
+   [`fsr3_integration_contract.md`](fsr3_integration_contract.md).
 6. Frontends depend on the facade, never the opposite.
 7. `neo-difftest` runs Neo and Legacy as separate processes; there is no C++
    code dependency.
 8. No graphics or UI dependency enters `neo-system` or emulation crates.
 9. New crates may only be created when an action needs them.
+10. The SDK build is out-of-tree from the pinned archive; portability patches,
+   attribution and the pinned shader/permutation prerequisites follow
+   [`fsr3_build_feasibility.md`](fsr3_build_feasibility.md).
 
 ## 7. Rejected alternatives
 
@@ -240,8 +245,10 @@ crate enters when the corresponding action runs.
 ## 8. Recorded risks
 
 - **OpenGL/Vulkan interoperability:** frame generation depends on the Vulkan
-  path; the architecture must separate renderer from presentation and test
-  feasibility in `N1.A4` and `N4.A5`.
+  path; the architecture separates renderer from presentation. `N1.A4`
+  recorded the shared-memory and fallback paths in
+  [`fsr3_integration_contract.md`](fsr3_integration_contract.md); capability
+  probes, copy-cost measurement and parity validation remain for `N4.A5`.
 - **Android:** decoupled frontends reduce rework, but lifecycle and packaging
   cost remain future work.
 - **libretro:** the adapter cannot compromise the presentation contracts
@@ -252,4 +259,6 @@ crate enters when the corresponding action runs.
 - [`architecture_research.md`](architecture_research.md)
 - [`licenses.md`](licenses.md)
 - [`fsr3_frame_generation.md`](fsr3_frame_generation.md)
+- [`fsr3_build_feasibility.md`](fsr3_build_feasibility.md)
+- [`fsr3_integration_contract.md`](fsr3_integration_contract.md)
 - [`fsr3_license_audit.md`](fsr3_license_audit.md)

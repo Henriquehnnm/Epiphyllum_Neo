@@ -15,11 +15,11 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Phase: N1 — Technical foundation and tooling
 - Action: `N1.A4` — Prepare the AMD FSR frame generation SDK for Linux and
   Android
-- Microaction: N1.A4.M2 — Record SDK 2.4 source build feasibility for Linux
-  and Android NDK
-- Stop point: `N1.A4.M2` concluded and committed locally. The next
-  microaction is `N1.A4.M3` (define the crate boundaries and FFI contract of
-  the presentation layer).
+- Microaction: N1.A4.M3 — Define the crate boundaries and FFI contract of the
+  presentation layer
+- Stop point: `N1.A4.M3` concluded and committed locally. The next
+  microaction is `N1.A4.M4` (update the license audit and provenance
+  inventory for compiled SDK sources).
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -361,7 +361,8 @@ locked decisions recorded in `.local_todo.md`:
 | Microaction | Result | Commit |
 |---|---|---|
 | N1.A4.M1 | Action opened; SDK archive pinned by SHA-256; build/FFI scope and evaluation boundaries recorded in `.local_todo.md` and `STATE.md`; no third-party artifact added | `e854c35` |
-| N1.A4.M2 | `docs/fsr3_build_feasibility.md` records the pinned SDK 2.4 archive, toolchain/Vulkan availability, missing permutation headers and `miniz`, Win32 portability gaps, shader pipeline gaps and the out-of-tree build/patch strategy with deterministic fallback | this commit |
+| N1.A4.M2 | `docs/fsr3_build_feasibility.md` records the pinned SDK 2.4 archive, toolchain/Vulkan availability, missing permutation headers and `miniz`, Win32 portability gaps, shader pipeline gaps and the out-of-tree build/patch strategy with deterministic fallback | `0d57537` |
+| N1.A4.M3 | `docs/fsr3_integration_contract.md` defines crate boundaries, the isolated FFI surface, version pinning, callbacks, queue/pacing/frame-lifetime rules, OpenGL/Vulkan shared-memory and fallback paths; `docs/presentation.md` and `docs/architecture.md` aligned; no crate created | this commit |
 
 ## N0.A4 history
 
@@ -397,7 +398,7 @@ locked decisions recorded in `.local_todo.md`:
 
 ## Exact stop point
 
-`N1.A4.M2` is concluded and committed locally. The active action is `N1.A4`
+`N1.A4.M3` is concluded and committed locally. The active action is `N1.A4`
 (prepare the AMD FSR frame generation SDK for Linux and Android); phase `N1`
-remains open. The next microaction is `N1.A4.M3` — define the crate boundaries
-and FFI contract of the presentation layer.
+remains open. The next microaction is `N1.A4.M4` — update the license audit
+and provenance inventory for compiled SDK sources.
