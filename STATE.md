@@ -14,9 +14,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N2 — CPU ARM11 MPCore, in progress
 - Action: `N2.A1` — ARM/Thumb decoder and vector tests
-- Microaction: N2.A1.M1 — Open the action and fix the decoder scope
-- Stop point: `N2.A1.M1` concluded and committed locally. The next microaction
-  is `N2.A1.M2` (create the `neo-cpu-arm11` crate and decoder types).
+- Microaction: N2.A1.M2 — Create the `neo-cpu-arm11` crate and decoder types
+- Stop point: `N2.A1.M2` concluded and committed locally. The next microaction
+  is `N2.A1.M3` (implement the ARMv6K ARM decoder).
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -407,7 +407,8 @@ phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
 
 | Microaction | Result | Commit |
 |---|---|---|
-| N2.A1.M1 | Action opened; ARMv6K/Thumb-1 scope, decoder-only boundary, crate plan and no-third-party rule recorded in `.local_todo.md` and `STATE.md`; phase `N2` active | this commit |
+| N2.A1.M1 | Action opened; ARMv6K/Thumb-1 scope, decoder-only boundary, crate plan and no-third-party rule recorded in `.local_todo.md` and `STATE.md`; phase `N2` active | `18441ef` |
+| N2.A1.M2 | `neo-cpu-arm11` crate created with allocation-free shared IR (registers, conditions, shifts, operands, addressing, instruction set/size, decode error); 8 unit tests; `docs/licenses.md` inventory updated; no third-party dependency | this commit |
 
 ## N0.A4 history
 
@@ -450,6 +451,5 @@ phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
 
 ## Exact stop point
 
-`N2.A1.M1` is concluded and committed locally. Phase `N2` is active and the
-next microaction is `N2.A1.M2` — create the `neo-cpu-arm11` crate and decoder
-types.
+`N2.A1.M2` is concluded and committed locally. Phase `N2` is active and the
+next microaction is `N2.A1.M3` — implement the ARMv6K ARM decoder.

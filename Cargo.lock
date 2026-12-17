@@ -16,6 +16,10 @@ name = "neo-core"
 version = "0.1.0"
 
 [[package]]
+name = "neo-cpu-arm11"
+version = "0.1.0"
+
+[[package]]
 name = "neo-difftest"
 version = "0.1.0"
 dependencies = [

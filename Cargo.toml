@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/neo-core",
+    "crates/neo-cpu-arm11",
     "crates/neo-telemetry",
     "crates/neo-difftest",
     "crates/neo-cli",

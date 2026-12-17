@@ -65,8 +65,8 @@ be recorded with source and date.
 ## 4. Third-party inventory
 
 No third-party runtime dependency has been introduced. The workspace currently
-contains only internal crates: `neo-core`, `neo-telemetry`, `neo-difftest` and
-`neo-cli`.
+contains only internal crates: `neo-core`, `neo-cpu-arm11`, `neo-telemetry`,
+`neo-difftest` and `neo-cli`.
 
 `neo-difftest` implements SHA-256 directly from the public FIPS 180-4
 specification, so hashing adds no third-party crate, license or attribution

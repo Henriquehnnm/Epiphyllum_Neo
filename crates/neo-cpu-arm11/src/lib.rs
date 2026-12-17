@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+//! ARM11 `MPCore` (`ARMv6K`) decoder for Epiphyllum Neo.
+//!
+//! The crate decodes the 32-bit ARM instruction set and the 16-bit Thumb-1
+//! instruction set used by the Nintendo 3DS ARM11 `MPCore`. It is deliberately
+//! limited to decoding: instruction semantics, registers, memory, exceptions,
+//! CP15 and scheduling belong to the interpreter and system actions.
+//!
+//! The decoder is allocation-free and has no third-party dependency. Every
+//! decoded instruction preserves the raw encoding and the fields required by a
+//! later interpreter.
+
+#![forbid(unsafe_code)]
+
+pub mod ir;
+
+pub use ir::{
+    Addressing, Condition, DecodeError, DecodeResult, InstructionSet, InstructionSize, Offset,
+    Operand2, Register, Shift, ShiftType, ShiftedRegister,
+};
