@@ -73,16 +73,25 @@ specification, so hashing adds no third-party crate, license or attribution
 obligation.
 
 The only third-party component already audited is the **AMD FSR SDK**. The
-audit is in [`fsr3_license_audit.md`](fsr3_license_audit.md).
+audit is in [`fsr3_license_audit.md`](fsr3_license_audit.md); its source-build
+evaluation is in [`fsr3_build_feasibility.md`](fsr3_build_feasibility.md).
 
 Operational summary:
 
 | Artifact | License/restrictions | Treatment in Neo |
 |---|---|---|
-| SDK MIT sources | MIT | may be studied, compiled and attributed; kept outside the Neo license |
-| SDK headers | terms published by AMD | must have inventory and version pinned before integration |
-| AMD signed DLLs | AMD binary redistribution term, no reverse engineering | not Neo code; separate distribution with notices |
-| Official SDK 2.4 integration | requires the signed loader | documented as an official path distinct from the own implementation |
+| SDK MIT-listed sources | MIT text for the listed files in `Kits/FidelityFX/docs/license.md` | may be studied, compiled and attributed; kept outside the Neo license and out of the repository |
+| SDK headers | terms published by AMD | inventory and version pinned to the SDK `2.4.0` archive digest before integration |
+| Pinned SDK archive (`2.4.0`, SHA-256 `111f9b19c0c9b8a1f24d2a5104095b8e626f12deb4eca53cd0c29921aa1fd43a`) | contains the AMD license files above | consumed out-of-tree at build time; never committed |
+| Generated shader permutation headers/blobs | derived from MIT-listed HLSL sources | build outputs only; never committed; AMD attribution shipped with binaries |
+| `miniz` (required by `ffx_blob_decompress.h`) | not in the SDK archive or notice file; pending audit | not adopted; audit a pinned copy or implement an own inflater before compiling the backend |
+| AMD signed DLLs | AMD binary redistribution term; archive's MIT list also names these files, public reading diverges | not Neo code; never committed; separate distribution with notices, and not used on Linux/Android |
+| Official SDK 2.4 integration | requires the signed loader | documented as an official path distinct from the own Linux/Android source-build implementation |
+
+Neo-owned portability patches and the FFI/presentation contract are
+documented in [`fsr3_integration_contract.md`](fsr3_integration_contract.md);
+the repository contains no SDK source, archive, binary or generated shader
+output in `N1.A4`.
 
 ## 5. Distribution rules
 
@@ -111,8 +120,13 @@ sources and writing its own presentation layer over the public API.
 ## 7. Debt and pending items
 
 - Pin and inventory any Rust dependency in `N1.A1`.
-- Decide the exact treatment of signed binaries in `N0.A3`, `N1.A4` and
-  packaging.
+- Signed-binary treatment is fixed by `N1.A4` (see section 4): never
+  committed, not relicensed, not used on Linux/Android and kept as a separate
+  documented Windows distribution artifact.
+- Before compiling the SDK in the integration action: audit the shader
+  compiler/permutation-generation tool, resolve `miniz` (audited source or own
+  inflater), preserve AMD copyright/MIT notices in Neo patches and distribution
+  documents, and record every derived generated shader artifact.
 - Record SDKs, models and weights as third parties before distributing them.
 - Review licenses whenever a new backend, prebuilt asset or vendor enters the
   repository.

@@ -15,11 +15,10 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Phase: N1 — Technical foundation and tooling
 - Action: `N1.A4` — Prepare the AMD FSR frame generation SDK for Linux and
   Android
-- Microaction: N1.A4.M3 — Define the crate boundaries and FFI contract of the
-  presentation layer
-- Stop point: `N1.A4.M3` concluded and committed locally. The next
-  microaction is `N1.A4.M4` (update the license audit and provenance
-  inventory for compiled SDK sources).
+- Microaction: N1.A4.M4 — Update the license audit and provenance inventory
+  for compiled SDK sources
+- Stop point: `N1.A4.M4` concluded and committed locally. The next
+  microaction is `N1.A4.M5` (run full validation, close the action and push).
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -362,7 +361,8 @@ locked decisions recorded in `.local_todo.md`:
 |---|---|---|
 | N1.A4.M1 | Action opened; SDK archive pinned by SHA-256; build/FFI scope and evaluation boundaries recorded in `.local_todo.md` and `STATE.md`; no third-party artifact added | `e854c35` |
 | N1.A4.M2 | `docs/fsr3_build_feasibility.md` records the pinned SDK 2.4 archive, toolchain/Vulkan availability, missing permutation headers and `miniz`, Win32 portability gaps, shader pipeline gaps and the out-of-tree build/patch strategy with deterministic fallback | `0d57537` |
-| N1.A4.M3 | `docs/fsr3_integration_contract.md` defines crate boundaries, the isolated FFI surface, version pinning, callbacks, queue/pacing/frame-lifetime rules, OpenGL/Vulkan shared-memory and fallback paths; `docs/presentation.md` and `docs/architecture.md` aligned; no crate created | this commit |
+| N1.A4.M3 | `docs/fsr3_integration_contract.md` defines crate boundaries, the isolated FFI surface, version pinning, callbacks, queue/pacing/frame-lifetime rules, OpenGL/Vulkan shared-memory and fallback paths; `docs/presentation.md` and `docs/architecture.md` aligned; no crate created | `49f2081` |
+| N1.A4.M4 | `docs/fsr3_license_audit.md` records the pinned archive license structure (943 listed entries, 306 under `Kits\FidelityFX`, signed-binary divergence), attribution checklist and third-party notices; `docs/licenses.md` inventory updated; no SDK source, archive, binary or generated output committed | this commit |
 
 ## N0.A4 history
 
@@ -398,7 +398,7 @@ locked decisions recorded in `.local_todo.md`:
 
 ## Exact stop point
 
-`N1.A4.M3` is concluded and committed locally. The active action is `N1.A4`
+`N1.A4.M4` is concluded and committed locally. The active action is `N1.A4`
 (prepare the AMD FSR frame generation SDK for Linux and Android); phase `N1`
-remains open. The next microaction is `N1.A4.M4` — update the license audit
-and provenance inventory for compiled SDK sources.
+remains open. The next microaction is `N1.A4.M5` — run full validation, close
+the action and push.
