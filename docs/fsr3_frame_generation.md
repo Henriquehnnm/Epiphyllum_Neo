@@ -102,6 +102,12 @@ Direct consequences for Neo architecture (deeply coupled):
   SDK MIT sources together with Neo** (with attribution), not to use signed
   binaries — and to write the swapchain replacement layer in Rust, using the AMD
   replacement API as the specification.
+- Build evaluation (2026-12-17, `N1.A4`): the SDK 2.4 archive has no Linux/Android
+  build system, omits the generated shader permutation headers and `miniz`, and
+  the VK swapchain sources depend on Win32 threads/events. See
+  [`fsr3_build_feasibility.md`](fsr3_build_feasibility.md) for the pinned digest
+  and the accepted out-of-tree build/patch strategy; the crate and FFI contract
+  is in [`fsr3_integration_contract.md`](fsr3_integration_contract.md).
 
 ## 5. Sources
 
@@ -127,3 +133,7 @@ Direct consequences for Neo architecture (deeply coupled):
 - `FfxSwapchainReplacementFunctions` and
   `ffx_api_framegeneration_vk.h` (replacement pointers):
   https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/blob/main/Kits/FidelityFX/framegeneration/include/vk/ffx_api_framegeneration_vk.h
+- [`fsr3_build_feasibility.md`](fsr3_build_feasibility.md) — SDK 2.4 source
+  build evaluation for Linux and Android NDK (`N1.A4`).
+- [`fsr3_integration_contract.md`](fsr3_integration_contract.md) — crate
+  boundaries and FFI contract for the presentation layer (`N1.A4`).
