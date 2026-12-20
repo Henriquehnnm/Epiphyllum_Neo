@@ -13,8 +13,17 @@
 
 #![forbid(unsafe_code)]
 
+pub mod arm;
 pub mod ir;
 
+pub use arm::{
+    AluOp, ArmBarrier, ArmBlockTransfer, ArmBranch, ArmCoprocessor, ArmDataProcessing,
+    ArmExtraLoadStore, ArmHint, ArmInstruction, ArmKind, ArmLoadStore, ArmMedia, ArmMisc,
+    ArmMultiply, ArmMultiplyLong, ArmParallel, ArmSaturating, ArmSignedMultiply, ArmStatus,
+    ArmSync, BarrierOp, BlockMode, BlockOp, CoprocessorKind, CoprocessorOp, ExtraLoadStoreOp,
+    HalfwordMultiplyOp, Hint, MediaOp, MiscOp, MultiplyOp, ParallelOp, SaturatingOp,
+    SignedMultiplyOp, StatusOp, SyncOp,
+};
 pub use ir::{
     Addressing, Condition, DecodeError, DecodeResult, InstructionSet, InstructionSize, Offset,
     Operand2, Register, Shift, ShiftType, ShiftedRegister,
