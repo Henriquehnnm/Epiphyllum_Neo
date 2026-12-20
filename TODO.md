@@ -117,7 +117,7 @@ differential test harness against C++.
 
 **Phase status:** in progress; active action `N2.A1`.
 
-- [ ] **N2.A1 — ARM/Thumb decoder and vector tests**
+- [x] **N2.A1 — ARM/Thumb decoder and vector tests**
   - ARMv6K (ARM11 MPCore) ARM and Thumb-1 decoding, including the pre-ARMv6T2
     `BL`/`BLX` pair; no Thumb-2 or Jazelle.
   - Decoder-only crate and public test vectors; execution, memory and CP15

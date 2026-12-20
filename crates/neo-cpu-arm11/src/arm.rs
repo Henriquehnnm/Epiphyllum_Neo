@@ -2308,11 +2308,6 @@ fn decode_branch_or_block(word: u32) -> DecodeResult<ArmKind> {
     // `BLX` (immediate) is unconditional, so it never reaches this function.
     if bits(word, 25, 25) != 0 {
         let condition = condition_of(word);
-        // `B` with the always condition is the permanently undefined
-        // encoding; `BL` and `BLX` accept it.
-        if condition == Condition::Al && bits(word, 24, 24) == 0 {
-            return Err(undefined(word));
-        }
         let immediate = bits(word, 23, 0).cast_signed();
         return Ok(ArmKind::Branch(ArmBranch {
             condition,
@@ -3444,8 +3439,15 @@ mod tests {
             }
             other => panic!("unexpected {other:?}"),
         }
-        // `B` with the always condition is the permanently undefined encoding.
-        reject(0xEAFF_FFFE);
+        // `B` with the always condition is the normal unconditional branch.
+        match arm(0xEAFF_FFFE).kind {
+            ArmKind::Branch(branch) => {
+                assert_eq!(branch.condition, Condition::Al);
+                assert!(!branch.link && !branch.exchange);
+                assert_eq!(branch.offset, -8);
+            }
+            other => panic!("unexpected {other:?}"),
+        }
         // `BLX` with `H == 1` is UNDEFINED in ARM state.
         reject(0xFB00_0100);
     }
