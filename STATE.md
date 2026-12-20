@@ -14,8 +14,9 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 
 - Phase: N2 — CPU ARM11 MPCore, in progress
 - Action: `N2.A1` — ARM/Thumb decoder and vector tests
-- Microaction: `N2.A1.M3` — Implement the ARMv6K ARM decoder (completed)
-- Next microaction: `N2.A1.M4` — Implement the ARMv6K Thumb decoder.
+- Microaction: `N2.A1.M4` — Implement the ARMv6K Thumb decoder (completed)
+- Next microaction: `N2.A1.M5` — Add vector tests, document the decoder and
+  close the action.
 - Branch: `master`, upstream `origin/master`
   (`https://github.com/Henriquehnnm/Epiphyllum_Neo.git`)
 - Remote: configured on 2026-12-16.
@@ -28,7 +29,7 @@ point. It does not replace the roadmap in `TODO.md` nor the rules in
 - Provenance decided: **clean-room**; differential testing by running the C++
   binary.
 - Active action: `N2.A1` — ARM/Thumb decoder and vector tests; phase `N2` is
-  in progress; `N2.A1.M3` completed on 2026-12-20.
+  in progress; `N2.A1.M4` completed on 2026-12-20.
 - License closed: `MIT OR Apache-2.0`, owned by `N0.A2`.
 - Legal files created: `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE` and
   `docs/licenses.md`.
@@ -409,7 +410,8 @@ phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
 | N2.A1.M1 | Action opened; ARMv6K/Thumb-1 scope, decoder-only boundary, crate plan and no-third-party rule recorded in `.local_todo.md` and `STATE.md`; phase `N2` active | `18441ef` |
 | N2.A1.M2 | `neo-cpu-arm11` crate created with allocation-free shared IR (registers, conditions, shifts, operands, addressing, instruction set/size, decode error); 8 unit tests; `docs/licenses.md` inventory updated; no third-party dependency | `5374467` |
 | N2.A1.M3 (pause) | Paused by the developer on 2026-12-17 during M3; partial ARM decoder draft preserved in local stash `N2.A1.M3 partial ARM decoder`; M3 remains pending and unvalidated | previous commit |
-| N2.A1.M3 | ARMv6K ARM-state decoder completed in `crates/neo-cpu-arm11/src/arm.rs`: data processing (immediate, register and shifted register), multiply/long multiply/`UMAAL`, halfword and dual signed multiplies, saturating and parallel/media families, extra load/store and dual transfer, word/byte and halfword/signed transfers, block transfer, branches and exchange forms, status-register access, hints, barriers, `SETEND`, `CPS`, `PLD`, `SRS`/`RFE`, `SVC`, coprocessor classes and deterministic rejection of `ARMv6T2`/`ARMv7` encodings; 41 unit tests; exported from `lib.rs`; full validation passed | this commit |
+| N2.A1.M3 | ARMv6K ARM-state decoder completed in `crates/neo-cpu-arm11/src/arm.rs`: data processing (immediate, register and shifted register), multiply/long multiply/`UMAAL`, halfword and dual signed multiplies, saturating and parallel/media families, extra load/store and dual transfer, word/byte and halfword/signed transfers, block transfer, branches and exchange forms, status-register access, hints, barriers, `SETEND`, `CPS`, `PLD`, `SRS`/`RFE`, `SVC`, coprocessor classes and deterministic rejection of `ARMv6T2`/`ARMv7` encodings; 41 unit tests; exported from `lib.rs`; full validation passed | `fa113ed` |
+| N2.A1.M4 | ARMv6K Thumb-1 decoder completed in `crates/neo-cpu-arm11/src/thumb.rs`: immediate and register shifts, low-register add/subtract/move/compare and ALU operations, high-register operations and `BX`/`BLX`, sign/zero extension and byte reversal, register-offset and immediate load/store, PC- and SP-relative transfers, address generation and SP adjustment, `PUSH`/`POP`, `STMIA`/`LDMIA`, conditional/unconditional branches, `SVC`, `SETEND`, `CPS`, `BKPT`, and the pre-`ARMv6T2` `BL`/`BLX` halfword pair as one 32-bit instruction; instruction size and deterministic rejection of Thumb-2/reserved/`UNPREDICTABLE` encodings; 29 unit tests; exported from `lib.rs`; full validation passed | this commit |
 
 ## N0.A4 history
 
@@ -469,6 +471,7 @@ when they touch those registers, and are recorded here so they are not lost:
 
 ## Exact stop point
 
-`N2.A1` is active on 2026-12-20. `N2.A1.M3` (ARM decoder) is complete and
-committed; the next microaction is `N2.A1.M4` — implement the ARMv6K Thumb-1
-decoder and the pre-ARMv6T2 `BL`/`BLX` pair.
+`N2.A1` is active on 2026-12-20. `N2.A1.M4` (Thumb-1 decoder and `BL`/`BLX`
+pair) is complete and committed; the next microaction is `N2.A1.M5` — add
+table-driven ARM/Thumb vector tests, write `docs/cpu_arm11.md` and close the
+action.

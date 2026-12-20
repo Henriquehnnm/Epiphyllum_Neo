@@ -15,6 +15,7 @@
 
 pub mod arm;
 pub mod ir;
+pub mod thumb;
 
 pub use arm::{
     AluOp, ArmBarrier, ArmBlockTransfer, ArmBranch, ArmCoprocessor, ArmDataProcessing,
@@ -27,4 +28,10 @@ pub use arm::{
 pub use ir::{
     Addressing, Condition, DecodeError, DecodeResult, InstructionSet, InstructionSize, Offset,
     Operand2, Register, Shift, ShiftType, ShiftedRegister,
+};
+pub use thumb::{
+    ThumbAddress, ThumbBlockTransfer, ThumbBlockTransferOp, ThumbBranch, ThumbBranchExchange,
+    ThumbBreakpoint, ThumbCps, ThumbDataOp, ThumbDataProcessing, ThumbExtend, ThumbInstruction,
+    ThumbKind, ThumbLoadStore, ThumbLoadStoreOp, ThumbLongBranch, ThumbReverse, ThumbReverseOp,
+    ThumbSetEndianness, ThumbSupervisorCall,
 };
