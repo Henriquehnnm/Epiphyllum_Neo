@@ -414,7 +414,7 @@ phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
 | N2.A1.M3 (pause) | Paused by the developer on 2026-12-17 during M3; partial ARM decoder draft preserved in local stash `N2.A1.M3 partial ARM decoder`; M3 remains pending and unvalidated | previous commit |
 | N2.A1.M3 | ARMv6K ARM-state decoder completed in `crates/neo-cpu-arm11/src/arm.rs`: data processing (immediate, register and shifted register), multiply/long multiply/`UMAAL`, halfword and dual signed multiplies, saturating and parallel/media families, extra load/store and dual transfer, word/byte and halfword/signed transfers, block transfer, branches and exchange forms, status-register access, hints, barriers, `SETEND`, `CPS`, `PLD`, `SRS`/`RFE`, `SVC`, coprocessor classes and deterministic rejection of `ARMv6T2`/`ARMv7` encodings; 41 unit tests; exported from `lib.rs`; full validation passed | `fa113ed` |
 | N2.A1.M4 | ARMv6K Thumb-1 decoder completed in `crates/neo-cpu-arm11/src/thumb.rs`: immediate and register shifts, low-register add/subtract/move/compare and ALU operations, high-register operations and `BX`/`BLX`, sign/zero extension and byte reversal, register-offset and immediate load/store, PC- and SP-relative transfers, address generation and SP adjustment, `PUSH`/`POP`, `STMIA`/`LDMIA`, conditional/unconditional branches, `SVC`, `SETEND`, `CPS`, `BKPT`, and the pre-`ARMv6T2` `BL`/`BLX` halfword pair as one 32-bit instruction; instruction size and deterministic rejection of Thumb-2/reserved/`UNPREDICTABLE` encodings; 20 Thumb unit tests (61 crate total); exported from `lib.rs`; full validation passed | `30b07f7` |
-| N2.A1.M5 | `docs/cpu_arm11.md` documents ARMv6K scope, public sources, crate architecture, instruction model boundary, test-vector strategy, validation set, non-goals and the differential-oracle plan; `crates/neo-cpu-arm11/tests/vectors.rs` adds 11 table-driven vector groups with field-level assertions for ARM and Thumb and undefined-encoding batteries; the vectors exposed and fixed the mistaken rejection of `B` with condition `AL`; `N2.A1` marked complete in `TODO.md`; full validation passed; awaiting developer confirmation before `N2.A2` | this commit |
+| N2.A1.M5 | `docs/cpu_arm11.md` documents ARMv6K scope, public sources, crate architecture, instruction model boundary, test-vector strategy, validation set, non-goals and the differential-oracle plan; `crates/neo-cpu-arm11/tests/vectors.rs` adds 11 table-driven vector groups with field-level assertions for ARM and Thumb and undefined-encoding batteries; the vectors exposed and fixed the mistaken rejection of `B` with condition `AL`; `N2.A1` marked complete in `TODO.md`; full validation passed; awaiting developer confirmation before `N2.A2` | `4cd91b3` |
 
 ### N2.A1 validation (2026-12-20)
 
@@ -432,6 +432,12 @@ phase `N1` ("Pode prosseguir"). Scope and locked decisions recorded in
   when `cond == AL`; ARM ARM `A8.8.18` encoding A1 permits every `cond != 1111`
   and `1111` belongs to the unconditional space, so the guard was removed and
   the unit and integration vectors now assert `B` with condition `Al`.
+
+## N2.A1 closure
+
+| Step | Result | Commit |
+|---|---|---|
+| N2.A1.CLOSE | Action `N2.A1` concluded after M1–M5; full validation passed (155 tests); pushed to `origin/master` without `--force` (`4b5f340..4cd91b3`); phase `N2` remains in progress awaiting developer confirmation before `N2.A2` | `4cd91b3` |
 
 ## N0.A4 history
 
@@ -491,8 +497,9 @@ when they touch those registers, and are recorded here so they are not lost:
 
 ## Exact stop point
 
-`N2.A1` (ARM/Thumb decoder and vector tests) is complete on 2026-12-20:
-`N2.A1.M3`, `N2.A1.M4` and `N2.A1.M5` are committed, `N2.A1` is marked
-complete in `TODO.md`, and full workspace validation passed. Phase `N2`
-remains in progress. The next action is `N2.A2` — Interpreter, memory map and
-MMU/MPU — and it must not start until developer confirmation.
+`N2.A1` (ARM/Thumb decoder and vector tests) is complete and pushed on
+2026-12-20: `N2.A1.M3`, `N2.A1.M4` and `N2.A1.M5` are committed on
+`origin/master` without `--force`, `N2.A1` is marked complete in `TODO.md`, and
+full workspace validation passed. Phase `N2` remains in progress. The next
+action is `N2.A2` — Interpreter, memory map and MMU/MPU — and it must not start
+until developer confirmation.
